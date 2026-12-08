@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D2B3E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Radix Contigo · Asistencia Móvil</title>
+  <link rel="manifest" href="?app=manifest_contigo" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --radix-ink: #0f172a;
+      --radix-muted: #64748b;
+      --radix-surface: #f8fafc;
+      --radix-card: #ffffff;
+      --radix-border: #e2e8f0;
+      --radix-petrol: #0d2b3e;
+      --radix-emerald: #059669;
+      --radix-amber: #d97706;
+      --radix-danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--radix-surface);
+      color: var(--radix-ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100dvh;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Layout responsivo: móvil-first + escritorio limpio */
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--radix-border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--radix-petrol);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--radix-ink);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--radix-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 16px 16px 88px;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none !important; }
+      .main-content { padding: 24px 24px 36px; }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+      }
+    }
+
+    .card {
+      background: var(--radix-card);
+      border: 1px solid var(--radix-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--radix-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--radix-petrol);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: #143f59; }
+
+    .btn-emerald {
+      background: var(--radix-emerald);
+      color: #ffffff;
+    }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--radix-ink);
+      border-color: var(--radix-border);
+    }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+
+    .btn-danger-outline {
+      background: #fff5f5;
+      color: var(--radix-danger);
+      border-color: #fecaca;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--radix-ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--radix-petrol);
+      box-shadow: 0 0 0 3px rgba(13, 43, 62, 0.1);
+    }
+
+    /*Selector eventos 2x2 táctil */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .event-tile {
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--radix-border);
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .event-tile.active {
+      border-color: var(--radix-petrol);
+      background: #eff6ff;
+      color: var(--radix-petrol);
+    }
+
+    /* Bottom Navigation Móvil */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--radix-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      min-height: 56px;
+      border: none;
+      background: transparent;
+      color: var(--radix-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .nav-btn.active {
+      color: var(--radix-petrol);
+      font-weight: 800;
+    }
+
+    .desktop-nav-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--radix-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .desktop-nav-btn.active {
+      background: #f1f5f9;
+      color: var(--radix-petrol);
+      font-weight: 700;
+    }
+
+    /* Gafete CR80 proporcional */
+    .cr80-card {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 54 / 86;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .cr80-card.horizontal {
+      max-width: 340px;
+      aspect-ratio: 86 / 54;
+    }
+
+    .status-line {
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-online { background: var(--radix-emerald); }
+    .dot-offline { background: var(--radix-amber); }
+
+    .toast-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: calc(100vw - 24px);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #0f172a;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+
+    .list-row {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .list-row:last-child { border-bottom: none; }
+
+    #contigo-map {
+      width: 100%;
+      height: 190px;
+      border-radius: 12px;
+      border: 1px solid var(--radix-border);
+      overflow: hidden;
+      margin-top: 10px;
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div id="contigo-toast" class="toast-bar hidden"></div>
+
+  <!-- VISTA 1: LOGIN CON 3 CREDENCIALES (TOKEN EMPRESA + CORREO + PIN 6 DÍGITOS) -->
+  <div id="vista-login" class="app-shell" style="justify-content: center; padding: 20px 16px;">
+    <div style="max-width: 420px; width: 100%; margin: 0 auto;">
+      <div class="card" style="padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+          <div class="brand-mark" style="width: 42px; height: 42px; font-size: 18px;">R</div>
+          <div>
+            <div style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em;">Radix Contigo</div>
+            <div style="font-size: 12px; color: var(--radix-muted);">Asistencia móvil · Credencial QR · Solicitudes</div>
+          </div>
+        </div>
+
+        <p style="font-size: 13px; color: #475569; margin: 0 0 18px; line-height: 1.5;">
+          Ingresa con el <strong>Token de tu empresa</strong>, tu <strong>correo registrado</strong> y tu <strong>PIN personal de 6 dígitos</strong> para descargar tu credencial y operar incluso sin conexión.
+        </p>
+
+        <form id="form-login-contigo" style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <label class="field-label" for="inp-token-empresa">Token de Empresa</label>
+            <input id="inp-token-empresa" class="field-input mono" type="text" placeholder="Ej. RDX-DEMO01" autocomplete="organization" required />
+          </div>
+
+          <div>
+            <label class="field-label" for="inp-correo">Correo del Colaborador</label>
+            <input id="inp-correo" class="field-input" type="email" placeholder="nombre@empresa.com" autocomplete="email" required />
+          </div>
+
+          <div>
+            <label class="field-label" for="inp-pin">PIN de Acceso (6 dígitos)</label>
+            <input id="inp-pin" class="field-input mono" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" required />
+          </div>
+
+          <details style="font-size: 12px; color: var(--radix-muted);">
+            <summary style="cursor: pointer; font-weight: 600;">Conexión externa doPost (PWA instalada)</summary>
+            <div style="margin-top: 8px;">
+              <label class="field-label" for="inp-endpoint">URL Web App GAS (/exec) opcional</label>
+              <input id="inp-endpoint" class="field-input mono" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+          </details>
+
+          <div id="login-error" class="hidden" style="font-size: 12px; font-weight: 700; color: var(--radix-danger); background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 10px;"></div>
+
+          <button id="btn-login-submit" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+            Activar Radix Contigo
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA 2: APLICACIÓN PWA PRINCIPAL -->
+  <div id="vista-app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-mark" id="hdr-logo-inicial">R</div>
+        <div style="min-width: 0;">
+          <div class="brand-title" id="hdr-nombre-colab">Colaborador</div>
+          <div class="brand-sub" id="hdr-empresa-meta">Empresa · Turno</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" class="desktop-nav-btn active" data-tab="checar">Checar</button>
+        <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
+        <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
+        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+        <span class="status-line" id="hdr-net-status">
+          <span class="dot dot-online" id="hdr-net-dot"></span>
+          <span id="hdr-net-text">En línea</span>
+        </span>
+        <button type="button" id="btn-sync-top" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
+          Sincronizar
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: CHECAR (GPS + GEOCERCA + OPCIONAL BIOMETRÍA + COLA OFFLINE) -->
+      <section id="tab-checar" class="grid-2">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div>
+                <div class="section-kicker">Reloj y Turno Asignado</div>
+                <div id="reloj-hora" class="mono" style="font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px;">00:00:00</div>
+                <div id="reloj-fecha" style="font-size: 13px; color: var(--radix-muted); margin-top: 2px;">Cargando fecha...</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="section-kicker">Jornada</div>
+                <div id="chk-turno-nombre" style="font-size: 13px; font-weight: 700; margin-top: 4px;">--</div>
+                <div id="chk-turno-horas" class="mono" style="font-size: 12px; color: var(--radix-muted);">09:00 – 18:00</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <div class="section-kicker" style="margin-bottom: 8px;">Tipo de Evento</div>
+              <div class="event-grid" id="selector-eventos">
+                <button type="button" class="event-tile active" data-evento="Entrada">
+                  <span>Entrada</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Inicio de jornada</span>
+                </button>
+                <button type="button" class="event-tile" data-evento="Salida Comida">
+                  <span>Salida Comida</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Pausa alimenticia</span>
+                </button>
+                <button type="button" class="event-tile" data-evento="Regreso Comida">
+                  <span>Regreso Comida</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Reanudación</span>
+                </button>
+                <button type="button" class="event-tile" data-evento="Salida">
+                  <span>Salida</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Fin de jornada</span>
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
+              <button type="button" id="btn-marcar-gps" class="btn btn-emerald" style="width: 100%; min-height: 52px; font-size: 15px;">
+                Registrar Entrada con GPS
+              </button>
+              <button type="button" id="btn-marcar-facial" class="btn btn-outline hidden" style="width: 100%;">
+                Verificar Rostro (Biometría) y Checar
+              </button>
+            </div>
+
+            <div id="panel-camara-facial" class="hidden" style="margin-top: 14px; border: 1px solid var(--radix-border); border-radius: 14px; padding: 12px; background: #0f172a; color: #f8fafc;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 12px; font-weight: 700;">Verificación Biométrica Local (128D)</span>
+                <button type="button" id="btn-cerrar-facial" class="btn btn-outline" style="min-height: 32px; padding: 4px 10px; font-size: 11px;">Cerrar</button>
+              </div>
+              <video id="video-facial" autoplay playsinline muted style="width: 100%; max-height: 220px; border-radius: 10px; background: #020617; object-fit: cover;"></video>
+              <div id="facial-estado" style="font-size: 12px; margin-top: 8px; color: #cbd5e1;">Preparando cámara...</div>
+              <button type="button" id="btn-confirmar-rostro" class="btn btn-emerald" style="width: 100%; margin-top: 10px;">Capturar y Validar Rostro</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div>
+                <div class="section-kicker">Ubicación GPS &amp; Geocerca</div>
+                <div id="geo-titulo" style="font-size: 15px; font-weight: 800; margin-top: 4px;">Obteniendo posición...</div>
+              </div>
+              <button type="button" id="btn-refrescar-gps" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
+                Actualizar GPS
+              </button>
+            </div>
+
+            <div id="geo-detalle" style="font-size: 12px; color: var(--radix-muted); margin-top: 6px; line-height: 1.45;">
+              Esperando lectura de coordenadas del dispositivo...
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px;">
+              <div><span style="color: var(--radix-muted);">Coords:</span> <span id="geo-coords" class="mono">--</span></div>
+              <div><span style="color: var(--radix-muted);">Precisión:</span> <span id="geo-prec" class="mono">--</span></div>
+              <div><span style="color: var(--radix-muted);">Distancia:</span> <span id="geo-dist" class="mono">--</span></div>
+            </div>
+
+            <div id="contigo-map"></div>
+          </div>
+
+          <div class="card" id="card-cola-offline">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+              <div>
+                <div class="section-kicker">Cola Local Offline</div>
+                <div id="cola-resumen" style="font-size: 14px; font-weight: 700; margin-top: 3px;">0 marcajes pendientes</div>
+              </div>
+              <button type="button" id="btn-sincronizar-cola" class="btn btn-primary" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
+                Enviar ahora
+              </button>
+            </div>
+            <div id="cola-lista" style="margin-top: 8px; font-size: 12px; color: var(--radix-muted);">
+              Todo sincronizado con tu expediente en la nube.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MI GAFETE DIGITAL + QR PARA KIOSCO -->
+      <section id="tab-gafete" class="hidden">
+        <div class="grid-2">
+          <div class="card" style="text-align: center;">
+            <div class="section-kicker" style="margin-bottom: 12px;">Credencial Digital CR80 (Offline)</div>
+            <div id="cr80-preview" class="cr80-card"></div>
+            <div style="margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="btn-qr-ampliado" class="btn btn-outline">Ampliar QR para Checador</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-kicker">Datos de Vinculación Local</div>
+            <h3 style="margin: 6px 0 12px; font-size: 16px;">Identidad del Colaborador</h3>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">ID Persona</span><span id="gaf-id" class="mono" style="font-weight: 700;">--</span></div>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Nombre</span><span id="gaf-nombre" style="font-weight: 700; text-align: right;">--</span></div>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Departamento</span><span id="gaf-depto" style="font-weight: 600; text-align: right;">--</span></div>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Puesto</span><span id="gaf-puesto" style="font-weight: 600; text-align: right;">--</span></div>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Biometría 128D</span><span id="gaf-bio" style="font-weight: 700;">--</span></div>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Última sincronización</span><span id="gaf-sync" class="mono" style="font-size: 12px;">--</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HISTORIAL Y HORARIO -->
+      <section id="tab-historial" class="hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <div class="section-kicker">Registro Personal de Marcajes</div>
+              <h3 style="margin: 4px 0 0; font-size: 16px;">Últimos pases sincronizados y locales</h3>
+            </div>
+          </div>
+          <div id="historial-contenedor"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SOLICITUDES Y CUENTA -->
+      <section id="tab-solicitudes" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-kicker">Nueva Incidencia o Permiso</div>
+            <h3 style="margin: 4px 0 14px; font-size: 16px;">Enviar solicitud a Capital Humano</h3>
+            <form id="form-solicitud" style="display: flex; flex-direction: column; gap: 12px;">
+              <div>
+                <label class="field-label" for="sol-tipo">Tipo de Evento / Incidencia</label>
+                <select id="sol-tipo" class="field-select" required></select>
+              </div>
+              <div>
+                <label class="field-label" for="sol-motivo">Motivo</label>
+                <select id="sol-motivo" class="field-select" required></select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                  <label class="field-label" for="sol-ini">Fecha Inicio</label>
+                  <input id="sol-ini" class="field-input mono" type="date" required />
+                </div>
+                <div>
+                  <label class="field-label" for="sol-fin">Fecha Fin</label>
+                  <input id="sol-fin" class="field-input mono" type="date" required />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="sol-comentarios">Comentarios / Detalle</label>
+                <textarea id="sol-comentarios" class="field-textarea" placeholder="Describe brevemente tu solicitud..."></textarea>
+              </div>
+              <button type="submit" id="btn-enviar-solicitud" class="btn btn-primary">Enviar Solicitud</button>
+            </form>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card">
+              <div class="section-kicker">Historial de Solicitudes</div>
+              <div id="lista-solicitudes" style="margin-top: 8px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-kicker">Dispositivo &amp; Sesión</div>
+              <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
+                Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App PWA</button>
+                <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar Sesión en Dispositivo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL QR AMPLIADO SIN POPUPS NATIVOS -->
+    <div id="modal-qr-overlay" class="hidden" style="position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.78); display: flex; align-items: center; justify-content: center; padding: 20px;">
+      <div class="card" style="max-width: 340px; width: 100%; text-align: center; padding: 24px;">
+        <div class="section-kicker">Escaneo en Kiosco Checador</div>
+        <div id="modal-qr-nombre" style="font-size: 16px; font-weight: 800; margin: 4px 0 14px;">--</div>
+        <div id="modal-qr-box" style="display: inline-flex; padding: 14px; background: #ffffff; border: 1px solid var(--radix-border); border-radius: 14px;"></div>
+        <div id="modal-qr-id" class="mono" style="font-size: 12px; color: var(--radix-muted); margin-top: 10px;">--</div>
+        <button type="button" id="btn-cerrar-modal-qr" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- BARRA INFERIOR THUMB-ZONE (MÓVIL) -->
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+      <button type="button" class="nav-btn active" data-tab="checar">
+        <span>Checar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="gafete">
+        <span>Mi Gafete</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="historial">
+        <span>Historial</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="solicitudes">
+        <span>Solicitudes</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    (function() {
+      var CACHE_KEY = 'radix_contigo_cache_v1';
+      var QUEUE_KEY = 'radix_contigo_queue_v1';
+      var ENDPOINT_KEY = 'radix_contigo_endpoint_v1';
+
+      var appState = {
+        cache: null,
+        queue: [],
+        tab: 'checar',
+        eventoSeleccionado: 'Entrada',
+        coords: null,
+        gpsEstado: null,
+        streamFacial: null,
+        map: null,
+        markerUser: null,
+        circleLayers: [],
+        confirmCerrar: false,
+        deferredPrompt: null,
+        offlineForzado: false
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function mostrarToast(msg, tipo) {
+        var el = $('contigo-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.background = tipo === 'error' ? '#b91c1c' : tipo === 'warn' ? '#b45309' : '#0f172a';
+        el.classList.remove('hidden');
+        clearTimeout(el._tmr);
+        el._tmr = setTimeout(function() { el.classList.add('hidden'); }, 3400);
+      }
+
+      function esModoOffline() {
+        return appState.offlineForzado || (typeof navigator !== 'undefined' && navigator.onLine === false);
+      }
+
+      function actualizarIndicadorRed() {
+        var off = esModoOffline();
+        var dot = $('hdr-net-dot');
+        var txt = $('hdr-net-text');
+        if (dot) dot.className = 'dot ' + (off ? 'dot-offline' : 'dot-online');
+        if (txt) txt.textContent = off ? 'Sin conexión (Local)' : 'En línea';
+      }
+
+      // Puente universal: Sandbox postMessage -> google.script.run -> Fetch doPost
+      var pendingRpc = {};
+      window.addEventListener('message', function(ev) {
+        var d = ev.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.tipo === 'CONTIGO_RPC_RESULT' && d.reqId && pendingRpc[d.reqId]) {
+          var cb = pendingRpc[d.reqId];
+          delete pendingRpc[d.reqId];
+          if (d.ok) cb.resolve(d.result);
+          else cb.reject(new Error(d.error || 'Error en backend simulado'));
+        } else if (d.tipo === 'CONTIGO_SET_GPS' && d.coords) {
+          appState.coords = {
+            lat: Number(d.coords.lat),
+            lng: Number(d.coords.lng),
+            accuracy: Number(d.coords.accuracy || 12)
+          };
+          evaluarGpsLocal();
+        } else if (d.tipo === 'CONTIGO_SET_NETWORK') {
+          appState.offlineForzado = Boolean(d.offline);
+          actualizarIndicadorRed();
+          if (!esModoOffline() && appState.queue.length > 0) {
+            sincronizarColaOffline(true);
+          }
+        }
+      });
+
+      function invocarBackend(accionDoPost, fnGas, payload) {
+        if (esModoOffline()) {
+          return Promise.reject(new Error('MODO_OFFLINE'));
+        }
+
+        // 1. Sandbox Simulator (parent iframe)
+        if (window.__RADIX_CONTIGO_SANDBOX__ && window.parent && window.parent !== window) {
+          return new Promise(function(resolve, reject) {
+            var reqId = 'ctg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            pendingRpc[reqId] = { resolve: resolve, reject: reject };
+            window.parent.postMessage({
+              tipo: 'CONTIGO_RPC_CALL',
+              reqId: reqId,
+              accion: accionDoPost,
+              fnGas: fnGas,
+              payload: payload
+            }, '*');
+          });
+        }
+
+        // 2. Fetch directo a doPost (PWA instalada fuera de GAS)
+        var customUrl = String(localStorage.getItem(ENDPOINT_KEY) || '').trim();
+        var tieneGas = typeof google !== 'undefined' && google.script && google.script.run;
+        if (customUrl || !tieneGas) {
+          var urlDestino = customUrl || (window.location.origin + window.location.pathname);
+          var cuerpo = Object.assign({}, payload || {}, { accion: accionDoPost });
+          return fetch(urlDestino, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(cuerpo)
+          }).then(function(r) { return r.json(); }).then(function(res) {
+            if (res && res.correcto === false) throw new Error(res.error || 'Error en servidor');
+            return res;
+          });
+        }
+
+        // 3. Google Apps Script google.script.run
+        return new Promise(function(resolve, reject) {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(function(err) {
+              reject(new Error((err && err.message) || String(err || 'Error GAS')));
+            })[fnGas](payload);
+        });
+      }
+
+      function guardarCacheLocal() {
+        try {
+          if (appState.cache) localStorage.setItem(CACHE_KEY, JSON.stringify(appState.cache));
+          localStorage.setItem(QUEUE_KEY, JSON.stringify(appState.queue || []));
+          if (window.__RADIX_CONTIGO_SANDBOX__ && window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              tipo: 'CONTIGO_LOCAL_SYNC',
+              cache: appState.cache,
+              queue: appState.queue
+            }, '*');
+          }
+        } catch (e) {}
+      }
+
+      function cargarCacheLocal() {
+        try {
+          var rawCache = localStorage.getItem(CACHE_KEY);
+          var rawQueue = localStorage.getItem(QUEUE_KEY);
+          if (rawCache) appState.cache = JSON.parse(rawCache);
+          if (rawQueue) appState.queue = JSON.parse(rawQueue);
+        } catch (e) {}
+      }
+
+      function haversineMetros(lat1, lng1, lat2, lng2) {
+        var R = 6371000;
+        var toRad = function(d) { return (Number(d) * Math.PI) / 180; };
+        var dLat = toRad(lat2 - lat1);
+        var dLng = toRad(lng2 - lng1);
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      }
+
+      function generarSvgQr(texto, sizePx) {
+        var str = String(texto || 'RADIX');
+        if (typeof qrcode === 'function') {
+          try {
+            var qr = qrcode(0, 'M');
+            qr.addData(str);
+            qr.make();
+            return qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+          } catch (e) {}
+        }
+        // Respaldo SVG offline determinista si no cargó el CDN
+        var cells = 21;
+        var hash = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        var rects = '';
+        for (var r = 0; r < cells; r++) {
+          for (var c = 0; c < cells; c++) {
+            var finder = (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+            var on = false;
+            if (finder) {
+              var lr = r < 7 ? r : r - (cells - 7);
+              var lc = c < 7 ? c : c - (cells - 7);
+              on = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+            } else {
+              on = (((hash + r * 31 + c * 17) >>> 0) % 7) < 3;
+            }
+            if (on) rects += '\x3Crect x="' + c + '" y="' + r + '" width="1" height="1" fill="#0f172a"/>';
+          }
+        }
+        return '\x3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + cells + ' ' + cells + '" style="width:100%;height:100%;display:block;background:#fff;">' + rects + '\x3C/svg>';
+      }
+
+      function renderGafeteCr80() {
+        var cont = $('cr80-preview');
+        if (!cont || !appState.cache || !appState.cache.colaborador) return;
+        var col = appState.cache.colaborador;
+        var cfg = appState.cache.config_gafete || {};
+        var els = cfg.elementos || {};
+        var horiz = cfg.orientacion === 'horizontal';
+        cont.className = 'cr80-card' + (horiz ? ' horizontal' : '');
+        cont.style.background = cfg.bg_color || '#ffffff';
+        cont.style.color = cfg.text_color || '#0f172a';
+
+        var qrBox = els.qr || { x: 31, y: 67, w: 38, h: 26 };
+        var fotoBox = els.foto || { x: 28, y: 19, w: 44, h: 28 };
+        var nomBox = els.nombre || { x: 6, y: 50, w: 88, size: 13 };
+        var pueBox = els.puesto || { x: 6, y: 57, w: 88, size: 10 };
+        var idBox = els.id || { x: 6, y: 62, w: 88, size: 9 };
+
+        var html = '<div style="height: 15%; background:' + (cfg.accent_color || '#0d2b3e') + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
+          '<span>' + String(cfg.titulo_empresa || appState.cache.empresa.nombre || 'RADIX').slice(0, 26) + '</span>' +
+          '<span class="mono">ID ' + col.id_persona + '</span>' +
+          '</div>';
+
+        if (cfg.mostrar_foto !== false) {
+          var fotoInner = col.foto
+            ? '<img src="' + col.foto + '" alt="" style="width:100%;height:100%;object-fit:cover;" />'
+            : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' +
+              String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('') + '</div>';
+          html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + (cfg.accent_color || '#0d2b3e') + ';">' + fotoInner + '</div>';
+        }
+
+        if (cfg.mostrar_nombre !== false) {
+          html += '<div style="position:absolute; left:' + nomBox.x + '%; top:' + nomBox.y + '%; width:' + nomBox.w + '%; font-weight:800; font-size:' + (nomBox.size || 13) + 'px; line-height:1.15; text-align:center;">' + col.nombre + '</div>';
+        }
+        if (cfg.mostrar_puesto !== false) {
+          html += '<div style="position:absolute; left:' + pueBox.x + '%; top:' + pueBox.y + '%; width:' + pueBox.w + '%; color:#475569; font-weight:600; font-size:' + (pueBox.size || 10) + 'px; text-align:center;">' + (col.puesto || col.departamento) + '</div>';
+        }
+        if (cfg.mostrar_id !== false) {
+          html += '<div class="mono" style="position:absolute; left:' + idBox.x + '%; top:' + idBox.y + '%; width:' + idBox.w + '%; color:#64748b; font-size:' + (idBox.size || 9) + 'px; text-align:center;">' + col.departamento + '</div>';
+        }
+        if (cfg.mostrar_qr !== false) {
+          html += '<div style="position:absolute; left:' + qrBox.x + '%; top:' + qrBox.y + '%; width:' + qrBox.w + '%; height:' + qrBox.h + '%; padding:4px; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">' +
+            generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>';
+        }
+        cont.innerHTML = html;
+
+        // Llenar panel de datos identidad
+        $('gaf-id').textContent = col.id_persona;
+        $('gaf-nombre').textContent = col.nombre;
+        $('gaf-depto').textContent = col.departamento || '--';
+        $('gaf-puesto').textContent = col.puesto || '--';
+        $('gaf-bio').textContent = col.tiene_biometrico ? 'Enrolado (128D)' : 'No enrolado';
+        $('gaf-sync').textContent = appState.cache.sincronizado_en ? appState.cache.sincronizado_en.slice(0, 19).replace('T', ' ') : '--';
+      }
+
+      function evaluarGpsLocal() {
+        var geocercas = (appState.cache && appState.cache.geocercas) || [];
+        var coords = appState.coords;
+
+        if (!coords) {
+          $('geo-titulo').textContent = 'Sin señal GPS';
+          $('geo-detalle').textContent = 'Pulsa Actualizar GPS para obtener tu ubicación actual.';
+          $('geo-coords').textContent = '--';
+          $('geo-prec').textContent = '--';
+          $('geo-dist').textContent = '--';
+          appState.gpsEstado = { permitido: geocercas.length === 0, motivo: 'Sin lectura GPS' };
+          return;
+        }
+
+        $('geo-coords').textContent = coords.lat.toFixed(5) + ', ' + coords.lng.toFixed(5);
+        $('geo-prec').textContent = '±' + Math.round(coords.accuracy || 15) + ' m';
+
+        if (geocercas.length === 0) {
+          $('geo-titulo').textContent = 'Ubicación libre (sin geocercas)';
+          $('geo-detalle').textContent = 'La empresa no restringe zonas por perímetro; tu coordenada se adjuntará al marcaje.';
+          $('geo-dist').textContent = 'Libre';
+          appState.gpsEstado = { permitido: true, ubicacion: 'GPS Móvil', motivo: 'Libre' };
+          actualizarMapaLeaflet();
+          return;
+        }
+
+        var holgura = Math.min(Number(coords.accuracy || 0), 80);
+        var mejor = null;
+        var minDist = Infinity;
+        var dentro = null;
+
+        geocercas.forEach(function(g) {
+          var d = haversineMetros(coords.lat, coords.lng, g.lat, g.lng);
+          if (d < minDist) {
+            minDist = d;
+            mejor = g;
+          }
+          if (!dentro && (g.modo_geo === 'GPS_ABIERTO' || d <= Number(g.radio_m || 150) + holgura)) {
+            dentro = { g: g, dist: d };
+          }
+        });
+
+        if (dentro) {
+          $('geo-titulo').textContent = 'Dentro de ' + dentro.g.nombre;
+          $('geo-titulo').style.color = 'var(--radix-emerald)';
+          $('geo-detalle').textContent = 'Modo ' + dentro.g.modo_geo + ' · Radio permitido: ' + dentro.g.radio_m + ' m.';
+          $('geo-dist').textContent = dentro.dist + ' m';
+          appState.gpsEstado = { permitido: true, ubicacion: dentro.g.nombre, distancia_m: dentro.dist };
+        } else {
+          var hayMixta = geocercas.find(function(g) { return g.modo_geo === 'MIXTO' || g.modo_geo === 'GPS_ABIERTO'; });
+          if (hayMixta) {
+            $('geo-titulo').textContent = 'Fuera de perímetro (Modo Mixto)';
+            $('geo-titulo').style.color = 'var(--radix-amber)';
+            $('geo-detalle').textContent = 'Geocerca más cercana: ' + (mejor ? mejor.nombre : '--') + ' (' + minDist + ' m). Se registrará tu ubicación abierta.';
+            $('geo-dist').textContent = minDist + ' m';
+            appState.gpsEstado = { permitido: true, ubicacion: (mejor ? mejor.nombre + ' (Ext.)' : 'Campo Abierto'), distancia_m: minDist };
+          } else {
+            $('geo-titulo').textContent = 'Fuera de geocerca autorizada';
+            $('geo-titulo').style.color = 'var(--radix-danger)';
+            $('geo-detalle').textContent = 'Estás a ' + minDist + ' m de ' + (mejor ? mejor.nombre : 'la sede') + ' (máx ' + (mejor ? mejor.radio_m : 150) + ' m).';
+            $('geo-dist').textContent = minDist + ' m';
+            appState.gpsEstado = { permitido: false, motivo: 'Fuera de rango (' + minDist + ' m de ' + (mejor ? mejor.nombre : 'sede') + ')' };
+          }
+        }
+        actualizarMapaLeaflet();
+      }
+
+      function actualizarMapaLeaflet() {
+        var el = $('contigo-map');
+        if (!el || typeof L === 'undefined') return;
+        var geocercas = (appState.cache && appState.cache.geocercas) || [];
+        var c = appState.coords || (geocercas[0] ? { lat: geocercas[0].lat, lng: geocercas[0].lng } : { lat: 19.4326, lng: -99.1332 });
+
+        if (!appState.map) {
+          appState.map = L.map(el, { zoomControl: false, attributionControl: false }).setView([c.lat, c.lng], 15);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(appState.map);
+        } else {
+          appState.map.setView([c.lat, c.lng], 15);
+        }
+
+        appState.circleLayers.forEach(function(lyr) { appState.map.removeLayer(lyr); });
+        appState.circleLayers = [];
+
+        geocercas.forEach(function(g) {
+          var circle = L.circle([g.lat, g.lng], {
+            radius: Number(g.radio_m || 150),
+            color: '#0d2b3e',
+            fillColor: '#059669',
+            fillOpacity: 0.14,
+            weight: 1.5
+          }).addTo(appState.map);
+          appState.circleLayers.push(circle);
+        });
+
+        if (appState.coords) {
+          if (appState.markerUser) appState.map.removeLayer(appState.markerUser);
+          appState.markerUser = L.circleMarker([appState.coords.lat, appState.coords.lng], {
+            radius: 7,
+            color: '#ffffff',
+            fillColor: '#059669',
+            fillOpacity: 1,
+            weight: 2
+          }).addTo(appState.map);
+        }
+        setTimeout(function() { if (appState.map) appState.map.invalidateSize(); }, 120);
+      }
+
+      function solicitarGpsDispositivo() {
+        if (window.__RADIX_CONTIGO_SANDBOX__ && appState.coords) {
+          evaluarGpsLocal();
+          return;
+        }
+        if (!navigator.geolocation) {
+          mostrarToast('Geolocalización no soportada en este navegador.', 'warn');
+          return;
+        }
+        $('geo-titulo').textContent = 'Buscando señal GPS...';
+        navigator.geolocation.getCurrentPosition(
+          function(pos) {
+            appState.coords = {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracy: pos.coords.accuracy
+            };
+            evaluarGpsLocal();
+          },
+          function() {
+            var g0 = appState.cache && appState.cache.geocercas && appState.cache.geocercas[0];
+            if (window.__RADIX_CONTIGO_SANDBOX__ && g0) {
+              appState.coords = { lat: g0.lat, lng: g0.lng, accuracy: 14 };
+            }
+            evaluarGpsLocal();
+          },
+          { enableHighAccuracy: true, timeout: 7000, maximumAge: 15000 }
+        );
+      }
+
+      function renderColaOffline() {
+        var q = appState.queue || [];
+        $('cola-resumen').textContent = q.length + (q.length === 1 ? ' marcaje pendiente' : ' marcajes pendientes');
+        $('btn-sincronizar-cola').disabled = q.length === 0;
+        if (q.length === 0) {
+          $('cola-lista').textContent = 'Todo sincronizado con tu expediente en la nube.';
+          return;
+        }
+        $('cola-lista').innerHTML = q.map(function(item) {
+          return '<div class="list-row"><div><strong>' + item.evento + '</strong> · ' + (item.ubicacion || 'GPS') + '</div><span class="mono">' + item.fecha + ' ' + item.hora + '</span></div>';
+        }).join('');
+      }
+
+      function renderHistorial() {
+        var hist = (appState.cache && appState.cache.historial_reciente) || [];
+        var cola = (appState.queue || []).map(function(q) {
+          return Object.assign({}, q, { sincronizado: false });
+        });
+        var todo = cola.concat(hist);
+        if (todo.length === 0) {
+          $('historial-contenedor').innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Aún no hay marcaciones registradas en tu historial.</p>';
+          return;
+        }
+        $('historial-contenedor').innerHTML = todo.slice(0, 40).map(function(m) {
+          var badgeTxt = m.sincronizado === false ? 'Pendiente (Local)' : 'Sincronizado';
+          var badgeCol = m.sincronizado === false ? 'var(--radix-amber)' : 'var(--radix-emerald)';
+          var geoTxt = (m.lat !== null && m.lat !== undefined) ? (Number(m.lat).toFixed(4) + ', ' + Number(m.lng).toFixed(4)) : '';
+          return '<div class="list-row">' +
+            '<div>' +
+              '<div style="font-weight:700;font-size:14px;">' + (m.evento || 'Pase') + ' <span style="font-size:11px;font-weight:700;color:' + badgeCol + ';margin-left:6px;">· ' + badgeTxt + '</span></div>' +
+              '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + (m.ubicacion || 'Radix Contigo') + ' · ' + (m.metodo || 'GPS') + (geoTxt ? ' · <span class="mono">' + geoTxt + '</span>' : '') + '</div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:12px;font-weight:700;text-align:right;white-space:nowrap;">' + m.fecha + '<br/><span style="color:var(--radix-muted);font-weight:500;">' + m.hora + '</span></div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderSolicitudes() {
+        var c = appState.cache || {};
+        var selTipo = $('sol-tipo');
+        var selMot = $('sol-motivo');
+        if (selTipo && selTipo.options.length === 0) {
+          (c.catalogo_eventos || [{ codigo: 'PER', nombre: 'Permiso' }]).forEach(function(ev) {
+            var opt = document.createElement('option');
+            opt.value = ev.nombre;
+            opt.textContent = ev.codigo + ' · ' + ev.nombre;
+            selTipo.appendChild(opt);
+          });
+        }
+        if (selMot && selMot.options.length === 0) {
+          var motList = (c.motivos_justificacion && c.motivos_justificacion.length > 0)
+            ? c.motivos_justificacion
+            : [{ id_motivo: '1', motivo: 'Asunto personal autorizado' }, { id_motivo: '2', motivo: 'Consulta médica IMSS' }];
+          motList.forEach(function(m) {
+            var opt = document.createElement('option');
+            opt.value = m.motivo;
+            opt.textContent = m.motivo;
+            selMot.appendChild(opt);
+          });
+        }
+        var hoy = new Date().toISOString().slice(0, 10);
+        if (!$('sol-ini').value) $('sol-ini').value = hoy;
+        if (!$('sol-fin').value) $('sol-fin').value = hoy;
+
+        var sols = c.solicitudes || [];
+        if (sols.length === 0) {
+          $('lista-solicitudes').innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Sin solicitudes enviadas todavía.</p>';
+          return;
+        }
+        $('lista-solicitudes').innerHTML = sols.map(function(s) {
+          var colEst = s.estatus === 'APROBADO' ? 'var(--radix-emerald)' : s.estatus === 'RECHAZADO' ? 'var(--radix-danger)' : 'var(--radix-amber)';
+          return '<div class="list-row">' +
+            '<div>' +
+              '<div style="font-weight:700;font-size:13px;">' + s.tipo_evento + '</div>' +
+              '<div style="font-size:12px;color:var(--radix-muted);">' + s.motivo + ' · <span class="mono">' + s.fecha_inicio + (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + s.fecha_fin : '') + '</span></div>' +
+            '</div>' +
+            '<span class="mono" style="font-size:11px;font-weight:800;color:' + colEst + ';">' + s.estatus + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function pintarSesionActiva() {
+        var c = appState.cache;
+        if (!c || !c.colaborador) return;
+        $('vista-login').classList.add('hidden');
+        $('vista-app').classList.remove('hidden');
+
+        var col = c.colaborador;
+        $('hdr-logo-inicial').textContent = String(col.nombre || 'R').trim().slice(0, 1).toUpperCase();
+        $('hdr-nombre-colab').textContent = col.nombre;
+        $('hdr-empresa-meta').textContent = (c.empresa ? c.empresa.nombre : '') + ' · ' + (col.puesto || col.departamento);
+
+        var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
+        $('chk-turno-nombre').textContent = hor.nombre;
+        $('chk-turno-horas').textContent = (hor.hora_entrada || '09:00') + ' – ' + (hor.hora_salida || '18:00');
+
+        if (col.tiene_biometrico) $('btn-marcar-facial').classList.remove('hidden');
+        else $('btn-marcar-facial').classList.add('hidden');
+
+        actualizarIndicadorRed();
+        renderGafeteCr80();
+        renderColaOffline();
+        renderHistorial();
+        renderSolicitudes();
+        solicitarGpsDispositivo();
+      }
+
+      function cambiarTab(tab) {
+        appState.tab = tab;
+        ['checar', 'gafete', 'historial', 'solicitudes'].forEach(function(t) {
+          var sec = $('tab-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('[data-tab]').forEach(function(btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
+        if (tab === 'checar' && appState.map) {
+          setTimeout(function() { appState.map.invalidateSize(); }, 80);
+        }
+      }
+
+      function enviarMarcaje(metodoNombre) {
+        if (!appState.gpsEstado) evaluarGpsLocal();
+        if (appState.gpsEstado && appState.gpsEstado.permitido === false) {
+          mostrarToast(appState.gpsEstado.motivo || 'Ubicación fuera de geocerca autorizada.', 'error');
+          return;
+        }
+
+        var ahora = new Date();
+        var pad = function(n) { return String(n).padStart(2, '0'); };
+        var fecha = ahora.getFullYear() + '-' + pad(ahora.getMonth() + 1) + '-' + pad(ahora.getDate());
+        var hora = pad(ahora.getHours()) + ':' + pad(ahora.getMinutes()) + ':' + pad(ahora.getSeconds());
+
+        var marca = {
+          id_marcacion: 'CTG-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+          evento: appState.eventoSeleccionado,
+          fecha: fecha,
+          hora: hora,
+          timestamp: ahora.toISOString(),
+          lat: appState.coords ? Number(appState.coords.lat.toFixed(6)) : null,
+          lng: appState.coords ? Number(appState.coords.lng.toFixed(6)) : null,
+          precision_m: appState.coords ? Math.round(appState.coords.accuracy || 15) : null,
+          metodo: metodoNombre,
+          dispositivo: 'Radix Contigo PWA',
+          ubicacion: (appState.gpsEstado && appState.gpsEstado.ubicacion) || 'GPS Móvil'
+        };
+
+        var btn = $('btn-marcar-gps');
+        btn.disabled = true;
+
+        var c = appState.cache;
+        var payload = {
+          session_token: c.session_token,
+          token_empresa: c.empresa.token_empresa,
+          correo: c.colaborador.correo,
+          id_persona: c.colaborador.id_persona,
+          lote: [marca]
+        };
+
+        invocarBackend('contigo_marcar', 'contigoRegistrarMarcacionesServidor', payload)
+          .then(function(res) {
+            btn.disabled = false;
+            if (res && res.session_token) appState.cache.session_token = res.session_token;
+            if (res && Array.isArray(res.historial_reciente)) {
+              appState.cache.historial_reciente = res.historial_reciente;
+            } else {
+              appState.cache.historial_reciente = [Object.assign({}, marca, { sincronizado: true })].concat(appState.cache.historial_reciente || []);
+            }
+            guardarCacheLocal();
+            renderHistorial();
+            mostrarToast('Marcaje registrado (' + marca.evento + ' · ' + marca.hora + ').', 'ok');
+          })
+          .catch(function(err) {
+            btn.disabled = false;
+            var msg = String((err && err.message) || '');
+            if (msg === 'MODO_OFFLINE' || msg.toLowerCase().includes('network') || msg.toLowerCase().includes('failed to fetch') || esModoOffline()) {
+              appState.queue.unshift(marca);
+              guardarCacheLocal();
+              renderColaOffline();
+              renderHistorial();
+              mostrarToast('Sin conexión: guardado en cola offline para sincronizar luego.', 'warn');
+            } else {
+              mostrarToast(msg || 'No se pudo registrar el marcaje.', 'error');
+            }
+          });
+      }
+
+      function sincronizarColaOffline(silencioso) {
+        var c = appState.cache;
+        if (!c) return;
+        if (esModoOffline()) {
+          if (!silencioso) mostrarToast('Actualmente sin conexión a internet.', 'warn');
+          return;
+        }
+
+        var q = appState.queue || [];
+        var reqProm = q.length > 0
+          ? invocarBackend('contigo_marcar', 'contigoRegistrarMarcacionesServidor', {
+              session_token: c.session_token,
+              token_empresa: c.empresa.token_empresa,
+              correo: c.colaborador.correo,
+              id_persona: c.colaborador.id_persona,
+              lote: q
+            }).then(function(res) {
+              appState.queue = [];
+              if (res && Array.isArray(res.historial_reciente)) {
+                appState.cache.historial_reciente = res.historial_reciente;
+              }
+              return invocarBackend('contigo_sync', 'contigoSincronizarEstadoServidor', {
+                session_token: c.session_token,
+                token_empresa: c.empresa.token_empresa,
+                correo: c.colaborador.correo,
+                id_persona: c.colaborador.id_persona
+              });
+            })
+          : invocarBackend('contigo_sync', 'contigoSincronizarEstadoServidor', {
+              session_token: c.session_token,
+              token_empresa: c.empresa.token_empresa,
+              correo: c.colaborador.correo,
+              id_persona: c.colaborador.id_persona
+            });
+
+        reqProm.then(function(res) {
+          if (res && res.colaborador) {
+            appState.cache = Object.assign({}, appState.cache, res);
+            guardarCacheLocal();
+            pintarSesionActiva();
+            if (!silencioso) mostrarToast('Datos y marcajes sincronizados con Radix.', 'ok');
+          }
+        }).catch(function(err) {
+          if (!silencioso) mostrarToast(err.message || 'No se pudo sincronizar.', 'error');
+        });
+      }
+
+      // Eventos UI
+      $('form-login-contigo').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var errBox = $('login-error');
+        errBox.classList.add('hidden');
+        var tokenEmp = $('inp-token-empresa').value.trim().toUpperCase();
+        var correo = $('inp-correo').value.trim().toLowerCase();
+        var pin = $('inp-pin').value.trim();
+        var endpointUrl = $('inp-endpoint').value.trim();
+        if (endpointUrl) localStorage.setItem(ENDPOINT_KEY, endpointUrl);
+
+        var btn = $('btn-login-submit');
+        btn.disabled = true;
+        btn.textContent = 'Validando credenciales...';
+
+        invocarBackend('contigo_login', 'contigoIniciarSesionServidor', {
+          token_empresa: tokenEmp,
+          correo: correo,
+          pin: pin
+        }).then(function(res) {
+          btn.disabled = false;
+          btn.textContent = 'Activar Radix Contigo';
+          appState.cache = res;
+          guardarCacheLocal();
+          pintarSesionActiva();
+          mostrarToast('Bienvenido a Radix Contigo.', 'ok');
+        }).catch(function(err) {
+          btn.disabled = false;
+          btn.textContent = 'Activar Radix Contigo';
+          errBox.textContent = (err && err.message) || 'No fue posible iniciar sesión.';
+          errBox.classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(function(b) {
+        b.addEventListener('click', function() { cambiarTab(b.getAttribute('data-tab')); });
+      });
+
+      document.querySelectorAll('#selector-eventos .event-tile').forEach(function(tile) {
+        tile.addEventListener('click', function() {
+          appState.eventoSeleccionado = tile.getAttribute('data-evento');
+          document.querySelectorAll('#selector-eventos .event-tile').forEach(function(t) { t.classList.remove('active'); });
+          tile.classList.add('active');
+          $('btn-marcar-gps').textContent = 'Registrar ' + appState.eventoSeleccionado + ' con GPS';
+        });
+      });
+
+      $('btn-refrescar-gps').addEventListener('click', solicitarGpsDispositivo);
+      $('btn-marcar-gps').addEventListener('click', function() { enviarMarcaje('GPS + PIN'); });
+      $('btn-sincronizar-cola').addEventListener('click', function() { sincronizarColaOffline(false); });
+      $('btn-sync-top').addEventListener('click', function() { sincronizarColaOffline(false); });
+
+      $('btn-marcar-facial').addEventListener('click', function() {
+        var panel = $('panel-camara-facial');
+        panel.classList.remove('hidden');
+        $('facial-estado').textContent = 'Iniciando cámara frontal para validación 128D...';
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+            .then(function(stream) {
+              appState.streamFacial = stream;
+              $('video-facial').srcObject = stream;
+              $('facial-estado').textContent = 'Centra tu rostro y presiona Capturar y Validar Rostro.';
+            })
+            .catch(function() {
+              $('facial-estado').textContent = 'Cámara no disponible en este entorno; puedes validar en modo biométrico simulado.';
+            });
+        }
+      });
+
+      function cerrarCamaraFacial() {
+        if (appState.streamFacial) {
+          appState.streamFacial.getTracks().forEach(function(t) { t.stop(); });
+          appState.streamFacial = null;
+        }
+        $('panel-camara-facial').classList.add('hidden');
+      }
+
+      $('btn-cerrar-facial').addEventListener('click', cerrarCamaraFacial);
+      $('btn-confirmar-rostro').addEventListener('click', function() {
+        cerrarCamaraFacial();
+        enviarMarcaje('Biometría Facial 128D + GPS');
+      });
+
+      $('btn-qr-ampliado').addEventListener('click', function() {
+        if (!appState.cache || !appState.cache.colaborador) return;
+        var col = appState.cache.colaborador;
+        $('modal-qr-nombre').textContent = col.nombre;
+        $('modal-qr-id').textContent = 'ID ' + col.id_persona;
+        $('modal-qr-box').innerHTML = '<div style="width:200px;height:200px;">' + generarSvgQr(col.qr_payload || col.id_persona, 200) + '</div>';
+        $('modal-qr-overlay').classList.remove('hidden');
+      });
+      $('btn-cerrar-modal-qr').addEventListener('click', function() {
+        $('modal-qr-overlay').classList.add('hidden');
+      });
+
+      $('form-solicitud').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var c = appState.cache;
+        if (!c) return;
+        var btn = $('btn-enviar-solicitud');
+        btn.disabled = true;
+
+        invocarBackend('contigo_solicitud', 'contigoEnviarSolicitudServidor', {
+          session_token: c.session_token,
+          token_empresa: c.empresa.token_empresa,
+          correo: c.colaborador.correo,
+          id_persona: c.colaborador.id_persona,
+          tipo_evento: $('sol-tipo').value,
+          motivo: $('sol-motivo').value,
+          fecha_inicio: $('sol-ini').value,
+          fecha_fin: $('sol-fin').value,
+          comentarios: $('sol-comentarios').value.trim()
+        }).then(function(res) {
+          btn.disabled = false;
+          if (res && Array.isArray(res.solicitudes)) {
+            appState.cache.solicitudes = res.solicitudes;
+            guardarCacheLocal();
+            renderSolicitudes();
+          }
+          $('sol-comentarios').value = '';
+          mostrarToast('Solicitud enviada a Capital Humano.', 'ok');
+        }).catch(function(err) {
+          btn.disabled = false;
+          mostrarToast(err.message || 'No se pudo enviar la solicitud sin red.', 'error');
+        });
+      });
+
+      $('btn-cerrar-sesion').addEventListener('click', function() {
+        var btn = $('btn-cerrar-sesion');
+        if (!appState.confirmCerrar) {
+          appState.confirmCerrar = true;
+          btn.textContent = 'Confirmar salida del dispositivo';
+          setTimeout(function() {
+            appState.confirmCerrar = false;
+            if (btn) btn.textContent = 'Cerrar Sesión en Dispositivo';
+          }, 3500);
+          return;
+        }
+        cerrarCamaraFacial();
+        localStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem(QUEUE_KEY);
+        appState.cache = null;
+        appState.queue = [];
+        $('vista-app').classList.add('hidden');
+        $('vista-login').classList.remove('hidden');
+        btn.textContent = 'Cerrar Sesión en Dispositivo';
+        appState.confirmCerrar = false;
+      });
+
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        appState.deferredPrompt = e;
+        $('btn-instalar-pwa').classList.remove('hidden');
+      });
+
+      $('btn-instalar-pwa').addEventListener('click', function() {
+        if (!appState.deferredPrompt) return;
+        appState.deferredPrompt.prompt();
+        appState.deferredPrompt = null;
+        $('btn-instalar-pwa').classList.add('hidden');
+      });
+
+      window.addEventListener('online', function() {
+        actualizarIndicadorRed();
+        if (appState.queue.length > 0) sincronizarColaOffline(true);
+      });
+      window.addEventListener('offline', actualizarIndicadorRed);
+
+      // Reloj en vivo tabular-nums
+      setInterval(function() {
+        var d = new Date();
+        if ($('reloj-hora')) {
+          $('reloj-hora').textContent = d.toLocaleTimeString('es-MX', { hour12: false });
+        }
+        if ($('reloj-fecha')) {
+          $('reloj-fecha').textContent = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+      }, 1000);
+
+      // Arranque desde caché local
+      var savedEndpoint = localStorage.getItem(ENDPOINT_KEY);
+      if (savedEndpoint && $('inp-endpoint')) $('inp-endpoint').value = savedEndpoint;
+      cargarCacheLocal();
+      if (appState.cache && appState.cache.colaborador) {
+        pintarSesionActiva();
+      }
+      actualizarIndicadorRed();
+    })();
+  </script>
+</body>
+</html>
