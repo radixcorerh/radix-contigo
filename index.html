@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Radix Contigo · Asistencia Móvil</title>
-  <link rel="manifest" href="?app=manifest_contigo" />
+  <link id="contigo-manifest-link" rel="manifest" href="?app=manifest_contigo" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -426,10 +426,10 @@
             <input id="inp-pin" class="field-input mono" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" required />
           </div>
 
-          <details style="font-size: 12px; color: var(--radix-muted);">
-            <summary style="cursor: pointer; font-weight: 600;">Conexión externa doPost (PWA instalada)</summary>
+          <details id="det-endpoint" style="font-size: 12px; color: var(--radix-muted);">
+            <summary style="cursor: pointer; font-weight: 600;">Conexión externa doPost (GitHub Pages / PWA instalada)</summary>
             <div style="margin-top: 8px;">
-              <label class="field-label" for="inp-endpoint">URL Web App GAS (/exec) opcional</label>
+              <label class="field-label" for="inp-endpoint">URL Web App Contigo (GAS /exec)</label>
               <input id="inp-endpoint" class="field-input mono" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
             </div>
           </details>
@@ -703,6 +703,10 @@
       var QUEUE_KEY = 'radix_contigo_queue_v1';
       var ENDPOINT_KEY = 'radix_contigo_endpoint_v1';
 
+      var UMBRAL_FACIAL_CONTIGO = 0.56;
+      var promesaFaceApiContigo = null;
+      var faceApiContigoListo = false;
+
       var appState = {
         cache: null,
         queue: [],
@@ -720,6 +724,41 @@
       };
 
       function $(id) { return document.getElementById(id); }
+
+      function cargarMotorFacialContigo() {
+        if (promesaFaceApiContigo) return promesaFaceApiContigo;
+        promesaFaceApiContigo = new Promise(function(resolve) {
+          var cargarModelos = async function() {
+            if (faceApiContigoListo) {
+              resolve(true);
+              return;
+            }
+            try {
+              var MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+              await window.faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+              await window.faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL);
+              await window.faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL);
+              faceApiContigoListo = true;
+              resolve(true);
+            } catch (e) {
+              resolve(false);
+            }
+          };
+
+          if (typeof window.faceapi !== 'undefined') {
+            cargarModelos();
+            return;
+          }
+
+          var sc = document.createElement('script');
+          sc.src = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js';
+          sc.async = true;
+          sc.onload = cargarModelos;
+          sc.onerror = function() { resolve(false); };
+          document.head.appendChild(sc);
+        });
+        return promesaFaceApiContigo;
+      }
 
       function mostrarToast(msg, tipo) {
         var el = $('contigo-toast');
@@ -789,17 +828,27 @@
           });
         }
 
-        // 2. Fetch directo a doPost (PWA instalada fuera de GAS)
+        // 2. Fetch directo a doPost (GitHub Pages / PWA instalada fuera de GAS)
         var customUrl = String(localStorage.getItem(ENDPOINT_KEY) || '').trim();
         var tieneGas = typeof google !== 'undefined' && google.script && google.script.run;
         if (customUrl || !tieneGas) {
-          var urlDestino = customUrl || (window.location.origin + window.location.pathname);
+          if (!customUrl || !/^https?:\/\//i.test(customUrl)) {
+            return Promise.reject(new Error('Pega primero la URL Web App (/exec) de Radix Contigo en "Conexión externa doPost".'));
+          }
           var cuerpo = Object.assign({}, payload || {}, { accion: accionDoPost });
-          return fetch(urlDestino, {
+          return fetch(customUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(cuerpo)
-          }).then(function(r) { return r.json(); }).then(function(res) {
+          }).then(function(r) {
+            return r.text().then(function(txt) {
+              try {
+                return JSON.parse(txt);
+              } catch (e) {
+                throw new Error('Respuesta inválida del servidor GAS. Verifica que esté publicado para "Cualquier persona".');
+              }
+            });
+          }).then(function(res) {
             if (res && res.correcto === false) throw new Error(res.error || 'Error en servidor');
             return res;
           });
@@ -855,7 +904,7 @@
             var qr = qrcode(0, 'M');
             qr.addData(str);
             qr.make();
-            return qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+            return qr.createSvgTag({ cellSize: 4, margin: 3, scalable: true });
           } catch (e) {}
         }
         // Respaldo SVG offline determinista si no cargó el CDN
@@ -1319,6 +1368,15 @@
         var endpointUrl = $('inp-endpoint').value.trim();
         if (endpointUrl) localStorage.setItem(ENDPOINT_KEY, endpointUrl);
 
+        var tieneGasLogin = typeof google !== 'undefined' && google.script && google.script.run;
+        var savedUrlLogin = String(localStorage.getItem(ENDPOINT_KEY) || '').trim();
+        if (!tieneGasLogin && !window.__RADIX_CONTIGO_SANDBOX__ && !savedUrlLogin) {
+          if ($('det-endpoint')) $('det-endpoint').open = true;
+          errBox.textContent = 'Pega la URL Web App (/exec) de Radix Contigo en "Conexión externa doPost".';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
         var btn = $('btn-login-submit');
         btn.disabled = true;
         btn.textContent = 'Validando credenciales...';
@@ -1361,18 +1419,37 @@
       $('btn-sync-top').addEventListener('click', function() { sincronizarColaOffline(false); });
 
       $('btn-marcar-facial').addEventListener('click', function() {
+        var col = appState.cache && appState.cache.colaborador;
+        if (!col || !Array.isArray(col.descriptor_facial) || col.descriptor_facial.length === 0) {
+          mostrarToast('No tienes rostro enrolado en Expediente (128D).', 'warn');
+          return;
+        }
         var panel = $('panel-camara-facial');
         panel.classList.remove('hidden');
-        $('facial-estado').textContent = 'Iniciando cámara frontal para validación 128D...';
+        $('facial-estado').textContent = faceApiContigoListo
+          ? 'Iniciando cámara frontal para validación 128D...'
+          : 'Iniciando cámara y descargando modelos biométricos 128D...';
+
+        var promModelos = window.__RADIX_CONTIGO_SANDBOX__
+          ? Promise.resolve(true)
+          : cargarMotorFacialContigo();
+
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
             .then(function(stream) {
               appState.streamFacial = stream;
               $('video-facial').srcObject = stream;
-              $('facial-estado').textContent = 'Centra tu rostro y presiona Capturar y Validar Rostro.';
+              promModelos.then(function(ok) {
+                if (!appState.streamFacial) return;
+                $('facial-estado').textContent = ok
+                  ? 'Centra tu rostro y presiona "Capturar y Validar Rostro".'
+                  : 'No se pudieron cargar los modelos faciales 128D.';
+              });
             })
             .catch(function() {
-              $('facial-estado').textContent = 'Cámara no disponible en este entorno; puedes validar en modo biométrico simulado.';
+              $('facial-estado').textContent = window.__RADIX_CONTIGO_SANDBOX__
+                ? 'Cámara no disponible en Sandbox; puedes validar en modo biométrico simulado.'
+                : 'No se pudo acceder a la cámara frontal. Verifica permisos del navegador.';
             });
         }
       });
@@ -1386,9 +1463,77 @@
       }
 
       $('btn-cerrar-facial').addEventListener('click', cerrarCamaraFacial);
-      $('btn-confirmar-rostro').addEventListener('click', function() {
-        cerrarCamaraFacial();
-        enviarMarcaje('Biometría Facial 128D + GPS');
+      $('btn-confirmar-rostro').addEventListener('click', async function() {
+        if (window.__RADIX_CONTIGO_SANDBOX__ && !appState.streamFacial) {
+          cerrarCamaraFacial();
+          enviarMarcaje('Biometría Facial 128D + GPS');
+          return;
+        }
+
+        var col = appState.cache && appState.cache.colaborador;
+        var descriptorGuardado = col && col.descriptor_facial;
+        if (!Array.isArray(descriptorGuardado) || descriptorGuardado.length === 0) {
+          $('facial-estado').textContent = 'Sin descriptor facial enrolado en el perfil.';
+          return;
+        }
+
+        var btn = $('btn-confirmar-rostro');
+        btn.disabled = true;
+        $('facial-estado').textContent = 'Analizando rasgos faciales 128D...';
+
+        try {
+          var modelosOk = await cargarMotorFacialContigo();
+          var video = $('video-facial');
+          if (!modelosOk || typeof window.faceapi === 'undefined') {
+            btn.disabled = false;
+            $('facial-estado').textContent = 'No cargaron los modelos biométricos 128D. Intenta de nuevo.';
+            return;
+          }
+          if (!video || video.readyState < 2) {
+            btn.disabled = false;
+            $('facial-estado').textContent = 'Espera a que la cámara muestre imagen e inténtalo de nuevo.';
+            return;
+          }
+
+          var det = await window.faceapi
+            .detectSingleFace(video, new window.faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.45 }))
+            .withFaceLandmarks(true)
+            .withFaceDescriptor();
+
+          if (!det || !det.descriptor) {
+            btn.disabled = false;
+            $('facial-estado').textContent = 'No se detectó un rostro claro. Centra tu cara con buena luz.';
+            return;
+          }
+
+          var vivo = Array.from(det.descriptor);
+          if (vivo.length !== descriptorGuardado.length) {
+            btn.disabled = false;
+            $('facial-estado').textContent = 'Descriptor incompatible con el enrolamiento guardado.';
+            return;
+          }
+
+          var suma = 0;
+          for (var i = 0; i < vivo.length; i++) {
+            var diff = Number(vivo[i]) - Number(descriptorGuardado[i]);
+            suma += diff * diff;
+          }
+          var dist = Math.sqrt(suma);
+          btn.disabled = false;
+
+          if (dist > UMBRAL_FACIAL_CONTIGO) {
+            $('facial-estado').textContent = 'Rostro no coincide con tu perfil enrolado (distancia ' + dist.toFixed(2) + ').';
+            mostrarToast('Verificación facial rechazada.', 'error');
+            return;
+          }
+
+          $('facial-estado').textContent = 'Rostro verificado (' + dist.toFixed(2) + '). Registrando marcaje...';
+          cerrarCamaraFacial();
+          enviarMarcaje('Biometría Facial 128D + GPS');
+        } catch (err) {
+          btn.disabled = false;
+          $('facial-estado').textContent = 'Error verificando rostro: ' + ((err && err.message) || err);
+        }
       });
 
       $('btn-qr-ampliado').addEventListener('click', function() {
@@ -1487,9 +1632,41 @@
         }
       }, 1000);
 
-      // Arranque desde caché local
+      // Arranque desde URL params (?api= / ?token=) y caché local
+      try {
+        var qsContigo = new URLSearchParams(window.location.search);
+        var apiQ = (qsContigo.get('api') || '').trim();
+        var tokQ = (qsContigo.get('token') || qsContigo.get('empresa') || '').trim().toUpperCase();
+        if (apiQ && /^https?:\/\//i.test(apiQ)) localStorage.setItem(ENDPOINT_KEY, apiQ);
+        if (tokQ && $('inp-token-empresa') && !$('inp-token-empresa').value) $('inp-token-empresa').value = tokQ;
+      } catch (e) {}
+
+      var tieneGasBoot = typeof google !== 'undefined' && google.script && google.script.run;
+      if (!tieneGasBoot && !window.__RADIX_CONTIGO_SANDBOX__) {
+        try {
+          var manifestLink = $('contigo-manifest-link');
+          if (manifestLink) {
+            var dynManifest = {
+              name: 'Radix Contigo · Asistencia Móvil',
+              short_name: 'RadixContigo',
+              start_url: window.location.href.split('?')[0],
+              display: 'standalone',
+              background_color: '#0f172a',
+              theme_color: '#0D2B3E',
+              icons: [{ src: 'https://i.ibb.co/0pJg1cML/icono-512.png', sizes: '512x512', type: 'image/png' }]
+            };
+            var mBlob = new Blob([JSON.stringify(dynManifest)], { type: 'application/json' });
+            manifestLink.href = URL.createObjectURL(mBlob);
+          }
+        } catch (e) {}
+      }
+
       var savedEndpoint = localStorage.getItem(ENDPOINT_KEY);
       if (savedEndpoint && $('inp-endpoint')) $('inp-endpoint').value = savedEndpoint;
+      if (!tieneGasBoot && !window.__RADIX_CONTIGO_SANDBOX__ && !savedEndpoint && $('det-endpoint')) {
+        $('det-endpoint').open = true;
+      }
+
       cargarCacheLocal();
       if (appState.cache && appState.cache.colaborador) {
         pintarSesionActiva();
