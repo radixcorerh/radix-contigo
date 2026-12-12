@@ -272,25 +272,104 @@
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--radix-border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .nav-btn {
-      min-height: 56px;
+      min-height: 54px;
       border: none;
       background: transparent;
       color: var(--radix-muted);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
-      padding: 6px 4px;
+      padding: 6px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cara-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid var(--radix-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .cara-pill {
+      border: none;
+      background: transparent;
+      color: var(--radix-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cara-pill.active {
+      background: var(--radix-petrol);
+      color: #ffffff;
+    }
+
+    .home-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .home-action-card {
+      border: 1px solid var(--radix-border);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .home-action-card:hover {
+      border-color: var(--radix-petrol);
+      background: #f8fafc;
+    }
+
+    .timeline-row {
+      position: relative;
+      padding: 0 0 16px 18px;
+      border-left: 2px solid #cbd5e1;
+      margin-left: 6px;
+    }
+
+    .timeline-row:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -6px;
+      top: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--radix-petrol);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
     }
 
     .nav-btn.active {
@@ -399,7 +478,10 @@
     <div style="max-width: 420px; width: 100%; margin: 0 auto;">
       <div class="card" style="padding: 24px;">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-          <div class="brand-mark" style="width: 42px; height: 42px; font-size: 18px;">R</div>
+          <div class="brand-mark" style="width: 42px; height: 42px; font-size: 18px; overflow: hidden; background: #020617; border: 1px solid rgba(16,185,129,0.4);">
+            <img src="/assets/aistudio/contigo_474be9a9.png" alt="Radix Contigo" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" />
+            <span style="display:none;">R</span>
+          </div>
           <div>
             <div style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em;">Radix Contigo</div>
             <div style="font-size: 12px; color: var(--radix-muted);">Asistencia móvil · Credencial QR · Solicitudes</div>
@@ -456,10 +538,12 @@
       </div>
 
       <nav class="desktop-nav" aria-label="Navegación principal">
-        <button type="button" class="desktop-nav-btn active" data-tab="checar">Checar</button>
+        <button type="button" class="desktop-nav-btn active" data-tab="inicio">Inicio</button>
+        <button type="button" class="desktop-nav-btn" data-tab="checar">Checar</button>
         <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
         <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
         <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
+        <button type="button" class="desktop-nav-btn" data-tab="perfil">Mi Perfil</button>
       </nav>
 
       <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
@@ -474,8 +558,79 @@
     </header>
 
     <main class="main-content">
+      <!-- TAB 0: INICIO (PANTALLA DE BIENVENIDA Y RESUMEN) -->
+      <section id="tab-inicio" class="grid-2">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card" style="background: linear-gradient(135deg, #0d2b3e 0%, #164461 100%); color: #ffffff; border: none;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div>
+                <div class="section-kicker" style="color: #93c5fd;">Portal del Colaborador</div>
+                <h2 id="home-saludo" style="margin: 6px 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em;">Hola</h2>
+                <div id="home-subtitulo" style="font-size: 13px; color: #e2e8f0;">--</div>
+              </div>
+              <span id="home-num-emp" class="mono" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">No. Emp: --</span>
+            </div>
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+              <div>
+                <div style="color: #94a3b8; font-size: 11px;">Turno asignado</div>
+                <div id="home-turno" style="font-weight: 700; margin-top: 2px;">--</div>
+              </div>
+              <div>
+                <div style="color: #94a3b8; font-size: 11px;">Horario</div>
+                <div id="home-horario" class="mono" style="font-weight: 700; margin-top: 2px;">--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-kicker" style="margin-bottom: 10px;">Accesos Rápidos</div>
+            <div class="home-actions-grid">
+              <button type="button" class="home-action-card" data-tab="checar">
+                <span style="font-size: 14px; font-weight: 800; color: var(--radix-emerald);">Registrar Asistencia</span>
+                <span style="font-size: 11px; color: var(--radix-muted);">Marcaje GPS, geocerca y biometría</span>
+              </button>
+              <button type="button" id="home-card-gafete" class="home-action-card" data-tab="gafete">
+                <span style="font-size: 14px; font-weight: 800; color: var(--radix-petrol);">Mi Gafete Digital</span>
+                <span style="font-size: 11px; color: var(--radix-muted);">Credencial frente/reverso y QR</span>
+              </button>
+              <button type="button" class="home-action-card" data-tab="perfil">
+                <span style="font-size: 14px; font-weight: 800; color: var(--radix-ink);">Mi Perfil Laboral</span>
+                <span style="font-size: 11px; color: var(--radix-muted);">Expediente e historia laboral</span>
+              </button>
+              <button type="button" class="home-action-card" data-tab="solicitudes">
+                <span style="font-size: 14px; font-weight: 800; color: #4f46e5;">Mis Solicitudes</span>
+                <span style="font-size: 11px; color: var(--radix-muted);">Permisos, vacaciones e incidencias</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <div class="section-kicker">Resumen de Hoy</div>
+            <h3 style="margin: 6px 0 12px; font-size: 16px;">Actividad y Sincronización</h3>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Último marcaje</span>
+              <span id="home-ultimo-marcaje" style="font-weight: 700; text-align: right; font-size: 13px;">Sin registros recientes</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Cola offline local</span>
+              <span id="home-cola-pendiente" class="mono" style="font-weight: 700; font-size: 13px;">0 pendientes</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Solicitudes registradas</span>
+              <span id="home-solicitudes-total" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Última actualización</span>
+              <span id="home-sync-fecha" class="mono" style="font-size: 12px;">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- TAB 1: CHECAR (GPS + GEOCERCA + OPCIONAL BIOMETRÍA + COLA OFFLINE) -->
-      <section id="tab-checar" class="grid-2">
+      <section id="tab-checar" class="grid-2 hidden">
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
@@ -580,7 +735,11 @@
       <section id="tab-gafete" class="hidden">
         <div class="grid-2">
           <div class="card" style="text-align: center;">
-            <div class="section-kicker" style="margin-bottom: 12px;">Credencial Digital CR80 (Offline)</div>
+            <div class="section-kicker" style="margin-bottom: 10px;">Credencial Digital CR80 (Offline)</div>
+            <div id="cr80-cara-tabs" class="cara-toggle">
+              <button type="button" id="btn-cr80-frente" class="cara-pill active">Frente</button>
+              <button type="button" id="btn-cr80-reverso" class="cara-pill">Reverso</button>
+            </div>
             <div id="cr80-preview" class="cr80-card"></div>
             <div style="margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-qr-ampliado" class="btn btn-outline">Ampliar QR para Checador</button>
@@ -590,7 +749,7 @@
           <div class="card">
             <div class="section-kicker">Datos de Vinculación Local</div>
             <h3 style="margin: 6px 0 12px; font-size: 16px;">Identidad del Colaborador</h3>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">ID Persona</span><span id="gaf-id" class="mono" style="font-weight: 700;">--</span></div>
+            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">No. Empleado</span><span id="gaf-id" class="mono" style="font-weight: 700;">--</span></div>
             <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Nombre</span><span id="gaf-nombre" style="font-weight: 700; text-align: right;">--</span></div>
             <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Departamento</span><span id="gaf-depto" style="font-weight: 600; text-align: right;">--</span></div>
             <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Puesto</span><span id="gaf-puesto" style="font-weight: 600; text-align: right;">--</span></div>
@@ -665,6 +824,28 @@
           </div>
         </div>
       </section>
+
+      <!-- TAB 5: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
+      <section id="tab-perfil" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+              <div>
+                <div class="section-kicker">Expediente Digital · Solo Lectura</div>
+                <h3 style="margin: 4px 0 0; font-size: 16px;">Datos del Colaborador</h3>
+              </div>
+              <span id="perfil-estatus-badge" style="font-size: 11px; font-weight: 800; color: var(--radix-emerald); background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;">Activo</span>
+            </div>
+            <div id="perfil-datos-lista"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-kicker">Trayectoria Organizacional</div>
+            <h3 style="margin: 4px 0 14px; font-size: 16px;">Historia Laboral</h3>
+            <div id="perfil-historia-lista"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- MODAL QR AMPLIADO SIN POPUPS NATIVOS -->
@@ -679,8 +860,11 @@
     </div>
 
     <!-- BARRA INFERIOR THUMB-ZONE (MÓVIL) -->
-    <nav class="bottom-nav" aria-label="Navegación móvil">
-      <button type="button" class="nav-btn active" data-tab="checar">
+    <nav id="contigo-bottom-nav" class="bottom-nav" aria-label="Navegación móvil">
+      <button type="button" class="nav-btn active" data-tab="inicio">
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="checar">
         <span>Checar</span>
       </button>
       <button type="button" class="nav-btn" data-tab="gafete">
@@ -691,6 +875,9 @@
       </button>
       <button type="button" class="nav-btn" data-tab="solicitudes">
         <span>Solicitudes</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="perfil">
+        <span>Mi Perfil</span>
       </button>
     </nav>
   </div>
@@ -710,7 +897,8 @@
       var appState = {
         cache: null,
         queue: [],
-        tab: 'checar',
+        tab: 'inicio',
+        gafeteCara: 'frente',
         eventoSeleccionado: 'Entrada',
         coords: null,
         gpsEstado: null,
@@ -804,6 +992,14 @@
           actualizarIndicadorRed();
           if (!esModoOffline() && appState.queue.length > 0) {
             sincronizarColaOffline(true);
+          }
+        } else if (d.tipo === 'CONTIGO_SET_GAFETE_VISIBLE') {
+          if (appState.cache) {
+            appState.cache.config_gafete = Object.assign({}, appState.cache.config_gafete || {}, {
+              mostrar_contigo_mi_gafete: Boolean(d.visible)
+            });
+            guardarCacheLocal();
+            actualizarVisibilidadGafeteContigo();
           }
         }
       });
@@ -939,51 +1135,193 @@
         var cfg = appState.cache.config_gafete || {};
         var els = cfg.elementos || {};
         var horiz = cfg.orientacion === 'horizontal';
+        var numEmp = col.numero_empleado || col.id_persona || '--';
+        var reversoHab = cfg.reverso_habilitado !== false;
+
+        if (!reversoHab && appState.gafeteCara === 'reverso') {
+          appState.gafeteCara = 'frente';
+        }
+        var tabsCara = $('cr80-cara-tabs');
+        if (tabsCara) tabsCara.classList.toggle('hidden', !reversoHab);
+        if ($('btn-cr80-frente')) $('btn-cr80-frente').classList.toggle('active', appState.gafeteCara !== 'reverso');
+        if ($('btn-cr80-reverso')) $('btn-cr80-reverso').classList.toggle('active', appState.gafeteCara === 'reverso');
+
         cont.className = 'cr80-card' + (horiz ? ' horizontal' : '');
-        cont.style.background = cfg.bg_color || '#ffffff';
         cont.style.color = cfg.text_color || '#0f172a';
 
-        var qrBox = els.qr || { x: 31, y: 67, w: 38, h: 26 };
-        var fotoBox = els.foto || { x: 28, y: 19, w: 44, h: 28 };
-        var nomBox = els.nombre || { x: 6, y: 50, w: 88, size: 13 };
-        var pueBox = els.puesto || { x: 6, y: 57, w: 88, size: 10 };
-        var idBox = els.id || { x: 6, y: 62, w: 88, size: 9 };
+        if (appState.gafeteCara === 'reverso' && reversoHab) {
+          cont.style.background = cfg.reverso_bg_color || '#f8fafc';
+          var revQr = cfg.reverso_mostrar_qr !== false
+            ? '<div style="width:78px;height:78px;margin:8px auto 0;padding:4px;background:#fff;border-radius:8px;border:1px solid #cbd5e1;">' + generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>'
+            : '';
+          cont.innerHTML =
+            '<div style="height: 15%; background:' + (cfg.accent_color || '#0d2b3e') + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
+              '<span>' + String(cfg.reverso_titulo || 'EN CASO DE EMERGENCIA').slice(0, 26) + '</span>' +
+              '<span class="mono">No. Emp: ' + numEmp + '</span>' +
+            '</div>' +
+            '<div style="padding:14px 14px 10px; display:flex; flex-direction:column; justify-content:space-between; height:85%; text-align:center;">' +
+              '<div>' +
+                '<div style="font-size:11px;font-weight:800;color:' + (cfg.accent_color || '#0d2b3e') + ';margin-bottom:6px;">' + String(cfg.titulo_empresa || appState.cache.empresa.nombre || 'RADIX') + '</div>' +
+                '<p style="margin:0;font-size:10px;line-height:1.45;color:#475569;">' + String(cfg.reverso_texto || 'Esta credencial es personal e intransferible. En caso de extravío reportar de inmediato a Capital Humano.') + '</p>' +
+                revQr +
+              '</div>' +
+              '<div style="border-top:1px solid #cbd5e1;padding-top:8px;">' +
+                '<div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;">Contacto de Emergencia</div>' +
+                '<div class="mono" style="font-size:10px;font-weight:700;color:#0f172a;margin-top:2px;">' + String(cfg.reverso_telefono_emergencia || 'Emergencias 911 · RH') + '</div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          cont.style.background = cfg.bg_color || '#ffffff';
+          var qrBox = els.qr || { x: 31, y: 67, w: 38, h: 26 };
+          var fotoBox = els.foto || { x: 28, y: 19, w: 44, h: 28 };
+          var nomBox = els.nombre || { x: 6, y: 50, w: 88, size: 13 };
+          var pueBox = els.puesto || { x: 6, y: 57, w: 88, size: 10 };
+          var idBox = els.id || { x: 6, y: 62, w: 88, size: 9 };
 
-        var html = '<div style="height: 15%; background:' + (cfg.accent_color || '#0d2b3e') + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
-          '<span>' + String(cfg.titulo_empresa || appState.cache.empresa.nombre || 'RADIX').slice(0, 26) + '</span>' +
-          '<span class="mono">ID ' + col.id_persona + '</span>' +
-          '</div>';
+          var html = '<div style="height: 15%; background:' + (cfg.accent_color || '#0d2b3e') + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
+            '<span>' + String(cfg.titulo_empresa || appState.cache.empresa.nombre || 'RADIX').slice(0, 24) + '</span>' +
+            '<span class="mono">No. Emp: ' + numEmp + '</span>' +
+            '</div>';
 
-        if (cfg.mostrar_foto !== false) {
-          var fotoInner = col.foto
-            ? '<img src="' + col.foto + '" alt="" style="width:100%;height:100%;object-fit:cover;" />'
-            : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' +
-              String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('') + '</div>';
-          html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + (cfg.accent_color || '#0d2b3e') + ';">' + fotoInner + '</div>';
-        }
+          if (cfg.mostrar_foto !== false) {
+            var fotoInner = col.foto
+              ? '<img src="' + col.foto + '" alt="" style="width:100%;height:100%;object-fit:cover;" />'
+              : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' +
+                String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('') + '</div>';
+            html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + (cfg.accent_color || '#0d2b3e') + ';">' + fotoInner + '</div>';
+          }
 
-        if (cfg.mostrar_nombre !== false) {
-          html += '<div style="position:absolute; left:' + nomBox.x + '%; top:' + nomBox.y + '%; width:' + nomBox.w + '%; font-weight:800; font-size:' + (nomBox.size || 13) + 'px; line-height:1.15; text-align:center;">' + col.nombre + '</div>';
+          if (cfg.mostrar_nombre !== false) {
+            html += '<div style="position:absolute; left:' + nomBox.x + '%; top:' + nomBox.y + '%; width:' + nomBox.w + '%; font-weight:800; font-size:' + (nomBox.size || 13) + 'px; line-height:1.15; text-align:center;">' + col.nombre + '</div>';
+          }
+          if (cfg.mostrar_puesto !== false) {
+            html += '<div style="position:absolute; left:' + pueBox.x + '%; top:' + pueBox.y + '%; width:' + pueBox.w + '%; color:#475569; font-weight:600; font-size:' + (pueBox.size || 10) + 'px; text-align:center;">' + (col.puesto || col.departamento) + '</div>';
+          }
+          if (cfg.mostrar_id !== false) {
+            html += '<div class="mono" style="position:absolute; left:' + idBox.x + '%; top:' + idBox.y + '%; width:' + idBox.w + '%; color:#64748b; font-size:' + (idBox.size || 9) + 'px; text-align:center;">No. Emp: ' + numEmp + ' · ' + (col.departamento || '') + '</div>';
+          }
+          if (cfg.mostrar_qr !== false) {
+            html += '<div style="position:absolute; left:' + qrBox.x + '%; top:' + qrBox.y + '%; width:' + qrBox.w + '%; height:' + qrBox.h + '%; padding:4px; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">' +
+              generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>';
+          }
+          cont.innerHTML = html;
         }
-        if (cfg.mostrar_puesto !== false) {
-          html += '<div style="position:absolute; left:' + pueBox.x + '%; top:' + pueBox.y + '%; width:' + pueBox.w + '%; color:#475569; font-weight:600; font-size:' + (pueBox.size || 10) + 'px; text-align:center;">' + (col.puesto || col.departamento) + '</div>';
-        }
-        if (cfg.mostrar_id !== false) {
-          html += '<div class="mono" style="position:absolute; left:' + idBox.x + '%; top:' + idBox.y + '%; width:' + idBox.w + '%; color:#64748b; font-size:' + (idBox.size || 9) + 'px; text-align:center;">' + col.departamento + '</div>';
-        }
-        if (cfg.mostrar_qr !== false) {
-          html += '<div style="position:absolute; left:' + qrBox.x + '%; top:' + qrBox.y + '%; width:' + qrBox.w + '%; height:' + qrBox.h + '%; padding:4px; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">' +
-            generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>';
-        }
-        cont.innerHTML = html;
 
         // Llenar panel de datos identidad
-        $('gaf-id').textContent = col.id_persona;
+        $('gaf-id').textContent = numEmp;
         $('gaf-nombre').textContent = col.nombre;
         $('gaf-depto').textContent = col.departamento || '--';
         $('gaf-puesto').textContent = col.puesto || '--';
         $('gaf-bio').textContent = col.tiene_biometrico ? 'Enrolado (128D)' : 'No enrolado';
         $('gaf-sync').textContent = appState.cache.sincronizado_en ? appState.cache.sincronizado_en.slice(0, 19).replace('T', ' ') : '--';
+      }
+
+      function actualizarVisibilidadGafeteContigo() {
+        var cfg = (appState.cache && appState.cache.config_gafete) || {};
+        var visible = cfg.mostrar_contigo_mi_gafete !== false;
+        document.querySelectorAll('[data-tab="gafete"]').forEach(function(el) {
+          el.classList.toggle('hidden', !visible);
+        });
+        var homeCard = $('home-card-gafete');
+        if (homeCard) homeCard.classList.toggle('hidden', !visible);
+        var bNav = $('contigo-bottom-nav');
+        if (bNav) {
+          bNav.style.gridTemplateColumns = 'repeat(' + (visible ? 6 : 5) + ', 1fr)';
+        }
+        if (!visible && appState.tab === 'gafete') {
+          cambiarTab('inicio');
+        }
+      }
+
+      function renderInicio() {
+        var c = appState.cache;
+        if (!c || !c.colaborador) return;
+        var col = c.colaborador;
+        var horaAct = new Date().getHours();
+        var saludo = horaAct < 12 ? 'Buenos días' : horaAct < 19 ? 'Buenas tardes' : 'Buenas noches';
+        var primerNom = String(col.nombre || 'Colaborador').trim().split(/\s+/)[0];
+        var numEmp = col.numero_empleado || col.id_persona || '--';
+        var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
+
+        if ($('home-saludo')) $('home-saludo').textContent = saludo + ', ' + primerNom;
+        if ($('home-subtitulo')) $('home-subtitulo').textContent = (c.empresa ? c.empresa.nombre : '') + ' · ' + (col.puesto || col.departamento || '');
+        if ($('home-num-emp')) $('home-num-emp').textContent = 'No. Emp: ' + numEmp;
+        if ($('home-turno')) $('home-turno').textContent = hor.nombre || col.turno || '--';
+        if ($('home-horario')) $('home-horario').textContent = (hor.hora_entrada || '09:00') + ' – ' + (hor.hora_salida || '18:00');
+
+        var hist = c.historial_reciente || [];
+        var cola = appState.queue || [];
+        var ultimo = cola[0] || hist[0];
+        if ($('home-ultimo-marcaje')) {
+          $('home-ultimo-marcaje').textContent = ultimo ? (ultimo.evento + ' · ' + ultimo.fecha + ' ' + ultimo.hora) : 'Sin registros recientes';
+        }
+        if ($('home-cola-pendiente')) {
+          $('home-cola-pendiente').textContent = cola.length + (cola.length === 1 ? ' pendiente' : ' pendientes');
+        }
+        if ($('home-solicitudes-total')) {
+          $('home-solicitudes-total').textContent = String((c.solicitudes || []).length);
+        }
+        if ($('home-sync-fecha')) {
+          $('home-sync-fecha').textContent = c.sincronizado_en ? c.sincronizado_en.slice(0, 16).replace('T', ' ') : '--';
+        }
+      }
+
+      function renderPerfil() {
+        var c = appState.cache;
+        if (!c || !c.colaborador) return;
+        var col = c.colaborador;
+        var p = c.perfil_completo || {};
+        var numEmp = p.numero_empleado || col.numero_empleado || col.id_persona || '--';
+
+        if ($('perfil-estatus-badge')) {
+          $('perfil-estatus-badge').textContent = p.estatus || 'Activo';
+        }
+
+        var campos = [
+          ['No. Empleado', numEmp, true],
+          ['Nombre Completo', p.nombre || col.nombre || '--', false],
+          ['Puesto', p.puesto || col.puesto || '--', false],
+          ['Departamento', p.departamento || col.departamento || '--', false],
+          ['Empresa', p.empresa || (c.empresa ? c.empresa.nombre : '') || '--', false],
+          ['Turno', p.turno || col.turno || '--', false],
+          ['Tipo de Nómina', p.tipo_nomina || col.tipo_nomina || '--', false],
+          ['Fecha de Ingreso', p.fecha_ingreso || '--', true],
+          ['Jefe Directo', p.jefe_directo || '--', false],
+          ['Correo Electrónico', p.correo || col.correo || '--', true],
+          ['Teléfono / Celular', p.celular || '--', true],
+          ['RFC', p.rfc || '--', true],
+          ['CURP', p.curp || '--', true],
+          ['NSS', p.nss || '--', true],
+          ['Contacto de Emergencia', [p.contacto_emergencia, p.telefono_emergencia].filter(Boolean).join(' · ') || '--', false]
+        ];
+
+        var boxDatos = $('perfil-datos-lista');
+        if (boxDatos) {
+          boxDatos.innerHTML = campos.map(function(row) {
+            return '<div class="list-row"><span style="color:var(--radix-muted);font-size:12px;">' + row[0] + '</span>' +
+              '<span class="' + (row[2] ? 'mono' : '') + '" style="font-weight:700;font-size:12px;text-align:right;word-break:break-word;">' + row[1] + '</span></div>';
+          }).join('');
+        }
+
+        var hist = Array.isArray(c.historia_laboral) ? c.historia_laboral : [];
+        var boxHist = $('perfil-historia-lista');
+        if (boxHist) {
+          if (hist.length === 0) {
+            boxHist.innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Sin movimientos históricos registrados todavía.</p>';
+          } else {
+            boxHist.innerHTML = hist.map(function(h) {
+              return '<div class="timeline-row">' +
+                '<span class="timeline-dot"></span>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                  '<span class="mono" style="font-size:11px;font-weight:700;color:var(--radix-petrol);">' + (h.fecha || '--') + '</span>' +
+                  '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569;">' + (h.categoria || 'Movimiento') + '</span>' +
+                '</div>' +
+                '<div style="font-weight:700;font-size:13px;margin-top:3px;color:var(--radix-ink);">' + (h.titulo || '') + '</div>' +
+                (h.detalle ? '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;line-height:1.4;">' + h.detalle + '</div>' : '') +
+              '</div>';
+            }).join('');
+          }
+        }
       }
 
       function evaluarGpsLocal() {
@@ -1223,16 +1561,24 @@
         else $('btn-marcar-facial').classList.add('hidden');
 
         actualizarIndicadorRed();
+        renderInicio();
         renderGafeteCr80();
         renderColaOffline();
         renderHistorial();
         renderSolicitudes();
+        renderPerfil();
+        actualizarVisibilidadGafeteContigo();
+        cambiarTab(appState.tab || 'inicio');
         solicitarGpsDispositivo();
       }
 
       function cambiarTab(tab) {
+        var cfgGaf = (appState.cache && appState.cache.config_gafete) || {};
+        if (tab === 'gafete' && cfgGaf.mostrar_contigo_mi_gafete === false) {
+          tab = 'inicio';
+        }
         appState.tab = tab;
-        ['checar', 'gafete', 'historial', 'solicitudes'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
@@ -1293,6 +1639,7 @@
             }
             guardarCacheLocal();
             renderHistorial();
+            renderInicio();
             mostrarToast('Marcaje registrado (' + marca.evento + ' · ' + marca.hora + ').', 'ok');
           })
           .catch(function(err) {
@@ -1303,6 +1650,7 @@
               guardarCacheLocal();
               renderColaOffline();
               renderHistorial();
+              renderInicio();
               mostrarToast('Sin conexión: guardado en cola offline para sincronizar luego.', 'warn');
             } else {
               mostrarToast(msg || 'No se pudo registrar el marcaje.', 'error');
@@ -1388,6 +1736,8 @@
         }).then(function(res) {
           btn.disabled = false;
           btn.textContent = 'Activar Radix Contigo';
+          appState.tab = 'inicio';
+          appState.gafeteCara = 'frente';
           appState.cache = res;
           guardarCacheLocal();
           pintarSesionActiva();
@@ -1536,11 +1886,24 @@
         }
       });
 
+      if ($('btn-cr80-frente')) {
+        $('btn-cr80-frente').addEventListener('click', function() {
+          appState.gafeteCara = 'frente';
+          renderGafeteCr80();
+        });
+      }
+      if ($('btn-cr80-reverso')) {
+        $('btn-cr80-reverso').addEventListener('click', function() {
+          appState.gafeteCara = 'reverso';
+          renderGafeteCr80();
+        });
+      }
+
       $('btn-qr-ampliado').addEventListener('click', function() {
         if (!appState.cache || !appState.cache.colaborador) return;
         var col = appState.cache.colaborador;
         $('modal-qr-nombre').textContent = col.nombre;
-        $('modal-qr-id').textContent = 'ID ' + col.id_persona;
+        $('modal-qr-id').textContent = 'No. Emp: ' + (col.numero_empleado || col.id_persona);
         $('modal-qr-box').innerHTML = '<div style="width:200px;height:200px;">' + generarSvgQr(col.qr_payload || col.id_persona, 200) + '</div>';
         $('modal-qr-overlay').classList.remove('hidden');
       });
