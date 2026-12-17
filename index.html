@@ -11,7 +11,7 @@
   <link id="contigo-manifest-link" rel="manifest" href="?app=manifest_contigo" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -20,7 +20,7 @@
       --radix-surface: #f8fafc;
       --radix-card: #ffffff;
       --radix-border: #e2e8f0;
-      --radix-petrol: #0d2b3e;
+      --radix-petrol: #0D3B34; --radix-aqua:#0EA5A4; --radix-green:#1DB954;
       --radix-emerald: #059669;
       --radix-amber: #d97706;
       --radix-danger: #dc2626;
@@ -34,9 +34,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--radix-surface);
+      background: linear-gradient(160deg,#e6f7f5,#f0fdf9 55%,#e0f2fe);
       color: var(--radix-ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       min-height: 100dvh;
     }
 
@@ -139,7 +139,7 @@
     }
 
     .card {
-      background: var(--radix-card);
+      background: rgba(255,255,255,.82); backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(13,59,52,.08);
       border: 1px solid var(--radix-border);
       border-radius: 16px;
       padding: 18px;
@@ -468,7 +468,8 @@
       margin-top: 10px;
       background: #e2e8f0;
     }
-  </style>
+  h1,h2,h3,.brand-title{font-family:Poppins,Inter,sans-serif;font-weight:600} .btn-primary{background:linear-gradient(135deg,#0D3B34,#0EA5A4)!important;color:#fff!important} .nav-btn.active,.desktop-nav-btn.active{color:#0D3B34!important;border-color:#0EA5A4!important}
+</style>
 </head>
 <body>
   <div id="contigo-toast" class="toast-bar hidden"></div>
