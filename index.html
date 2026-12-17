@@ -13,9 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script>
-    window.RADIX_ASSETS_MAP = <?!= JSON.stringify(typeof RADIX_ASSETS !== 'undefined' ? RADIX_ASSETS : {}) ?>;
-  </script>
   <style>
     :root {
       --radix-ink: #0f172a;
@@ -477,42 +474,23 @@
   <div id="contigo-toast" class="toast-bar hidden"></div>
 
   <!-- VISTA 1: LOGIN CON 3 CREDENCIALES (TOKEN EMPRESA + CORREO + PIN 6 DÍGITOS) -->
-  <div id="vista-login" data-radix-bg="menu_lateral" style="min-height: 100dvh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 16px; background-color: #0e2c3d; background-image: linear-gradient(155deg, rgba(12, 42, 58, 0.94) 0%, rgba(16, 48, 60, 0.96) 100%); background-size: cover; background-position: center;">
+  <div id="vista-login" class="app-shell" style="justify-content: center; padding: 20px 16px;">
     <div style="max-width: 420px; width: 100%; margin: 0 auto;">
-      <div class="card" style="padding: 28px 24px; border-radius: 26px; background: #f8fafb; border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 24px 60px rgba(3, 18, 28, 0.45);">
-        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px;">
-          <div style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;">
-            <img id="img-contigo-logo" data-radix-asset="contigo" alt="Radix Contigo" referrerPolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;display:none;" onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
-            <svg viewBox="0 0 64 64" style="width:52px;height:52px;" aria-hidden="true">
-              <defs>
-                <linearGradient id="ctgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#10b981"/>
-                  <stop offset="50%" stop-color="#06b6d4"/>
-                  <stop offset="100%" stop-color="#6366f1"/>
-                </linearGradient>
-              </defs>
-              <circle cx="24" cy="20" r="8" fill="url(#ctgGrad)"/>
-              <path d="M10 47 C10 35, 17 30, 24 30 C31 30, 38 35, 38 47 Z" fill="url(#ctgGrad)"/>
-              <path d="M44 26 L56 31 V40 C56 47, 50.5 52, 44 55 C37.5 52, 32 47, 32 40 V31 Z" fill="#ffffff" stroke="url(#ctgGrad)" stroke-width="3"/>
-              <path d="M39 40 L42.5 43.5 L49 36.5" fill="none" stroke="url(#ctgGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M46 21 C47 14, 54 11, 58 14 C56 20, 51 23, 46 21 Z" fill="#10b981"/>
-            </svg>
+      <div class="card" style="padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+          <div class="brand-mark" style="width: 42px; height: 42px; font-size: 18px; overflow: hidden; background: #020617; border: 1px solid rgba(16,185,129,0.4);">
+            <img src="/assets/aistudio/contigo_474be9a9.png" alt="Radix Contigo" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline';" />
+            <span style="display:none;">R</span>
           </div>
           <div>
-            <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #0f2230;">Radix Contigo</div>
-            <div style="font-size: 12px; color: #536775; font-weight: 500;">Asistencia móvil · Credencial QR · Solicitudes</div>
+            <div style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em;">Radix Contigo</div>
+            <div style="font-size: 12px; color: var(--radix-muted);">Asistencia móvil · Credencial QR · Solicitudes</div>
           </div>
         </div>
 
-        <div style="display: flex; align-items: flex-start; gap: 10px; background: #cfe6ee; border: 1px solid #b5d7e3; border-radius: 14px; padding: 12px 14px; margin: 0 0 18px;">
-          <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; color: #193b4d;" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/>
-            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <p style="font-size: 13px; color: #163342; margin: 0; line-height: 1.45;">
-            Ingresa con el <strong>Token de tu empresa</strong>, tu <strong>correo registrado</strong> y tu <strong>PIN personal de 6 dígitos</strong> para descargar tu credencial y operar incluso sin conexión.
-          </p>
-        </div>
+        <p style="font-size: 13px; color: #475569; margin: 0 0 18px; line-height: 1.5;">
+          Activa este equipo con el <strong>Token de tu empresa</strong>, tu <strong>correo registrado</strong> y el <strong>PIN de activación de 6 dígitos</strong> que te dio Capital Humano. El PIN es de un solo uso: al activarse caduca y este queda como tu único dispositivo.
+        </p>
 
         <form id="form-login-contigo" style="display: flex; flex-direction: column; gap: 14px;">
           <div>
@@ -526,11 +504,11 @@
           </div>
 
           <div>
-            <label class="field-label" for="inp-pin">PIN de Acceso (6 dígitos)</label>
+            <label class="field-label" for="inp-pin">PIN de Activación (6 dígitos, un solo uso)</label>
             <input id="inp-pin" class="field-input mono" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code" required />
           </div>
 
-          <details id="det-endpoint" style="font-size: 12px; color: #4f6473;">
+          <details id="det-endpoint" style="font-size: 12px; color: var(--radix-muted);">
             <summary style="cursor: pointer; font-weight: 600;">Conexión externa doPost (GitHub Pages / PWA instalada)</summary>
             <div style="margin-top: 8px;">
               <label class="field-label" for="inp-endpoint">URL Web App Contigo (GAS /exec)</label>
@@ -540,7 +518,7 @@
 
           <div id="login-error" class="hidden" style="font-size: 12px; font-weight: 700; color: var(--radix-danger); background: #fef2f2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 10px;"></div>
 
-          <button id="btn-login-submit" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px; background: #143647; border-radius: 14px;">
+          <button id="btn-login-submit" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
             Activar Radix Contigo
           </button>
         </form>
@@ -564,7 +542,7 @@
         <button type="button" class="desktop-nav-btn" data-tab="checar">Checar</button>
         <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
         <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
-        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
+        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button><button type="button" class="desktop-nav-btn" data-tab="notificaciones">Mis notificaciones</button>
         <button type="button" class="desktop-nav-btn" data-tab="perfil">Mi Perfil</button>
       </nav>
 
@@ -607,7 +585,7 @@
           <div class="card">
             <div class="section-kicker" style="margin-bottom: 10px;">Accesos Rápidos</div>
             <div class="home-actions-grid">
-              <button type="button" id="home-card-checar" class="home-action-card" data-tab="checar">
+              <button type="button" class="home-action-card" data-tab="checar">
                 <span style="font-size: 14px; font-weight: 800; color: var(--radix-emerald);">Registrar Asistencia</span>
                 <span style="font-size: 11px; color: var(--radix-muted);">Marcaje GPS, geocerca y biometría</span>
               </button>
@@ -681,6 +659,14 @@
                 </button>
                 <button type="button" class="event-tile" data-evento="Regreso Comida">
                   <span>Regreso Comida</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Reanudación</span>
+                </button>
+                <button type="button" class="event-tile hidden" data-evento="Salida Comida 2" data-segunda-salida="1">
+                  <span>Salida Comida 2</span>
+                  <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Segunda pausa</span>
+                </button>
+                <button type="button" class="event-tile hidden" data-evento="Regreso Comida 2" data-segunda-salida="1">
+                  <span>Regreso Comida 2</span>
                   <span style="font-size: 11px; font-weight: 500; color: var(--radix-muted);">Reanudación</span>
                 </button>
                 <button type="button" class="event-tile" data-evento="Salida">
@@ -795,25 +781,14 @@
       </section>
 
       <!-- TAB 4: SOLICITUDES Y CUENTA -->
-      <section id="tab-solicitudes" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
-        <div id="sol-saldos-panel" class="card hidden">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-            <div>
-              <div class="section-kicker">Mis Saldos Disponibles</div>
-              <h3 style="margin: 4px 0 0; font-size: 15px;">Días disponibles para vacaciones y prestaciones</h3>
-            </div>
-            <span id="sol-modo-conteo-tag" class="mono" style="font-size: 11px; font-weight: 700; color: var(--radix-petrol); background: #f1f5f9; border: 1px solid var(--radix-border); padding: 4px 10px; border-radius: 999px;">Días laborables</span>
-          </div>
-          <div id="sol-saldos-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;"></div>
-        </div>
-
+      <section id="tab-solicitudes" class="hidden">
         <div class="grid-2">
           <div class="card">
-            <div class="section-kicker">Nueva Incidencia, Permiso o Vacaciones</div>
+            <div class="section-kicker">Nueva Incidencia o Permiso</div>
             <h3 style="margin: 4px 0 14px; font-size: 16px;">Enviar solicitud a Capital Humano</h3>
             <form id="form-solicitud" style="display: flex; flex-direction: column; gap: 12px;">
               <div>
-                <label class="field-label" for="sol-tipo">Tipo de Solicitud</label>
+                <label class="field-label" for="sol-tipo">Tipo de Evento / Incidencia</label>
                 <select id="sol-tipo" class="field-select" required></select>
               </div>
               <div>
@@ -829,9 +804,6 @@
                   <label class="field-label" for="sol-fin">Fecha Fin</label>
                   <input id="sol-fin" class="field-input mono" type="date" required />
                 </div>
-              </div>
-              <div id="sol-contigo-preview" style="font-size: 12px; color: var(--radix-ink); background: #f8fafc; border: 1px solid var(--radix-border); border-radius: 10px; padding: 10px 12px; line-height: 1.45;">
-                Selecciona un tipo de solicitud y tus fechas para ver el resumen de días.
               </div>
               <div>
                 <label class="field-label" for="sol-comentarios">Comentarios / Detalle</label>
@@ -861,6 +833,7 @@
         </div>
       </section>
 
+      <section id="tab-notificaciones" class="hidden"><div class="card"><div class="section-kicker">Mis notificaciones</div><div style="display:flex;gap:8px;margin:12px 0;"><button type="button" class="btn btn-primary" onclick="conmutarNotificacionesContigo('aut')">Autorizaciones</button><button type="button" class="btn btn-outline" onclick="conmutarNotificacionesContigo('pulse')">Mensajes Pulse</button></div><div id="lista-mis-autorizaciones"></div><div id="lista-mis-pulse" class="hidden"></div></div></section>
       <!-- TAB 5: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
       <section id="tab-perfil" class="hidden">
         <div class="grid-2">
@@ -912,7 +885,7 @@
       <button type="button" class="nav-btn" data-tab="solicitudes">
         <span>Solicitudes</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="perfil">
+      <button type="button" class="nav-btn" data-tab="notificaciones"><span>Notificaciones</span></button><button type="button" class="nav-btn" data-tab="perfil">
         <span>Mi Perfil</span>
       </button>
     </nav>
@@ -1253,29 +1226,18 @@
       }
 
       function actualizarVisibilidadGafeteContigo() {
-        var c = appState.cache || {};
-        var cfg = c.config_gafete || {};
-        var asisActiva = c.es_asistencia_activa !== false;
-        var gafVisible = asisActiva && cfg.mostrar_contigo_mi_gafete !== false;
-
+        var cfg = (appState.cache && appState.cache.config_gafete) || {};
+        var visible = cfg.mostrar_contigo_mi_gafete !== false;
         document.querySelectorAll('[data-tab="gafete"]').forEach(function(el) {
-          el.classList.toggle('hidden', !gafVisible);
+          el.classList.toggle('hidden', !visible);
         });
-        document.querySelectorAll('[data-tab="checar"]').forEach(function(el) {
-          el.classList.toggle('hidden', !asisActiva);
-        });
-        document.querySelectorAll('[data-tab="historial"]').forEach(function(el) {
-          el.classList.toggle('hidden', !asisActiva);
-        });
-        if ($('home-card-gafete')) $('home-card-gafete').classList.toggle('hidden', !gafVisible);
-        if ($('home-card-checar')) $('home-card-checar').classList.toggle('hidden', !asisActiva);
-
+        var homeCard = $('home-card-gafete');
+        if (homeCard) homeCard.classList.toggle('hidden', !visible);
         var bNav = $('contigo-bottom-nav');
         if (bNav) {
-          var visibles = bNav.querySelectorAll('.nav-btn:not(.hidden)').length || 3;
-          bNav.style.gridTemplateColumns = 'repeat(' + visibles + ', 1fr)';
+          bNav.style.gridTemplateColumns = 'repeat(' + (visible ? 6 : 5) + ', 1fr)';
         }
-        if ((!gafVisible && appState.tab === 'gafete') || (!asisActiva && (appState.tab === 'checar' || appState.tab === 'historial'))) {
+        if (!visible && appState.tab === 'gafete') {
           cambiarTab('inicio');
         }
       }
@@ -1545,139 +1507,17 @@
         }).join('');
       }
 
-      function actualizarPreviewSolicitudContigo() {
-        var box = $('sol-contigo-preview');
-        var c = appState.cache || {};
-        if (!box) return;
-        var fIni = ($('sol-ini') && $('sol-ini').value) || '';
-        var fFin = ($('sol-fin') && $('sol-fin').value) || fIni;
-        var selTipo = $('sol-tipo');
-        var optSel = selTipo && selTipo.options[selTipo.selectedIndex];
-        var idRegla = optSel ? (optSel.getAttribute('data-id-regla') || '') : '';
-        var codEv = optSel ? (optSel.getAttribute('data-codigo') || '') : '';
-
-        if (!fIni || !fFin) {
-          box.textContent = 'Selecciona tus fechas para estimar los días.';
-          return;
-        }
-        var d1 = new Date(fIni + 'T12:00:00');
-        var d2 = new Date(fFin + 'T12:00:00');
-        if (isNaN(d1.getTime()) || isNaN(d2.getTime()) || d2 < d1) {
-          box.innerHTML = '<span style="color:var(--radix-danger);font-weight:700;">La fecha fin no puede ser menor a la fecha inicio.</span>';
-          return;
-        }
-        var asisActiva = c.es_asistencia_activa !== false;
-        var naturales = Math.round((d2 - d1) / 86400000) + 1;
-        var estimados = 0;
-        if (asisActiva) {
-          var cur = new Date(d1.getTime());
-          while (cur <= d2) {
-            var dw = cur.getDay();
-            if (dw !== 0 && dw !== 6) estimados++;
-            cur.setDate(cur.getDate() + 1);
-          }
-        } else {
-          estimados = naturales;
-        }
-
-        var reglas = c.reglas_solicitudes || [];
-        var regla = reglas.find(function(r) { return (idRegla && r.id_regla === idRegla) || (codEv && r.codigo === codEv); });
-        var saldos = c.saldos_solicitudes || [];
-        var saldoObj = regla ? saldos.find(function(s) { return s.id_regla === regla.id_regla; }) : null;
-
-        var modoTxt = asisActiva
-          ? 'Se descontarán aprox. <strong>' + estimados + ' día(s) laborable(s)</strong> (según tu turno y festivos).'
-          : 'Se descontarán <strong>' + estimados + ' día(s) natural(es)</strong> (puedes dividir solicitudes para omitir descansos).';
-
-        if (saldoObj) {
-          var libre = Number((Number(saldoObj.saldo_disponible || 0) - Number(saldoObj.dias_pendientes || 0)).toFixed(2));
-          var proy = Number((libre - estimados).toFixed(2));
-          var colorProy = proy < 0 ? 'var(--radix-danger)' : 'var(--radix-emerald)';
-          modoTxt += '<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--radix-border);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
-            '<span>Disponible libre: <strong class="mono">' + libre + ' d</strong></span>' +
-            '<span style="color:' + colorProy + ';font-weight:700;">Proyectado: <span class="mono">' + proy + ' d</span></span>' +
-          '</div>';
-        }
-        box.innerHTML = modoTxt;
-      }
-
-      window.cancelarMiSolicitudContigo = function(idSol) {
-        var c = appState.cache;
-        if (!c || !idSol) return;
-        invocarBackend('contigo_cancelar_solicitud', 'contigoCancelarSolicitudServidor', {
-          session_token: c.session_token,
-          token_empresa: c.empresa.token_empresa,
-          correo: c.colaborador.correo,
-          id_persona: c.colaborador.id_persona,
-          id_solicitud: idSol
-        }).then(function(res) {
-          if (res) {
-            if (Array.isArray(res.solicitudes)) appState.cache.solicitudes = res.solicitudes;
-            if (Array.isArray(res.saldos_solicitudes)) appState.cache.saldos_solicitudes = res.saldos_solicitudes;
-            guardarCacheLocal();
-            renderSolicitudes();
-            renderInicio();
-          }
-          mostrarToast('Solicitud cancelada correctamente.', 'ok');
-        }).catch(function(err) {
-          mostrarToast((err && err.message) || 'No fue posible cancelar la solicitud.', 'error');
-        });
-      };
-
       function renderSolicitudes() {
         var c = appState.cache || {};
-        var asisActiva = c.es_asistencia_activa !== false;
-
-        // Saldos disponibles
-        var saldosPanel = $('sol-saldos-panel');
-        var saldosBox = $('sol-saldos-cards');
-        var saldos = Array.isArray(c.saldos_solicitudes) ? c.saldos_solicitudes : [];
-        if ($('sol-modo-conteo-tag')) {
-          $('sol-modo-conteo-tag').textContent = asisActiva ? 'Conteo: Días laborables' : 'Conteo: Días naturales';
-        }
-        if (saldosPanel && saldosBox) {
-          if (saldos.length > 0) {
-            saldosPanel.classList.remove('hidden');
-            saldosBox.innerHTML = saldos.map(function(s) {
-              var disp = Number(s.saldo_disponible || 0);
-              var libre = Number((disp - Number(s.dias_pendientes || 0)).toFixed(2));
-              var colDisp = libre < 0 ? 'var(--radix-danger)' : 'var(--radix-emerald)';
-              return '<div style="border:1px solid var(--radix-border);border-radius:12px;padding:12px;background:#f8fafc;">' +
-                '<div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--radix-muted);">' + s.nombre_regla + '</div>' +
-                '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px;">' +
-                  '<span class="mono" style="font-size:22px;font-weight:800;color:' + colDisp + ';">' + libre + ' <span style="font-size:12px;font-weight:600;">días</span></span>' +
-                  '<span style="font-size:11px;color:var(--radix-muted);">' + (s.estado_elegibilidad || '') + '</span>' +
-                '</div>' +
-                '<div style="font-size:11px;color:var(--radix-muted);margin-top:6px;display:flex;justify-content:space-between;gap:6px;">' +
-                  '<span>Otorgados: <strong class="mono">' + s.dias_otorgados + '</strong> · Tomados: <strong class="mono">' + s.dias_tomados + '</strong></span>' +
-                  (Number(s.dias_pendientes || 0) > 0 ? '<span style="color:var(--radix-amber);font-weight:700;">Reserva: ' + s.dias_pendientes + '</span>' : '') +
-                '</div>' +
-                (s.fecha_vencimiento ? '<div class="mono" style="font-size:10px;color:#64748b;margin-top:4px;">Vence: ' + s.fecha_vencimiento + '</div>' : '') +
-              '</div>';
-            }).join('');
-          } else {
-            saldosPanel.classList.add('hidden');
-          }
-        }
-
-        // Select tipo filtrado por reglas del colaborador
         var selTipo = $('sol-tipo');
         var selMot = $('sol-motivo');
-        if (selTipo) {
-          var prevVal = selTipo.value;
-          var reglasDisp = (Array.isArray(c.reglas_solicitudes) && c.reglas_solicitudes.length > 0)
-            ? c.reglas_solicitudes
-            : (c.catalogo_eventos || [{ codigo: 'PER', nombre: 'Permiso' }]);
-          selTipo.innerHTML = '';
-          reglasDisp.forEach(function(ev) {
+        if (selTipo && selTipo.options.length === 0) {
+          (c.catalogo_eventos || [{ codigo: 'PER', nombre: 'Permiso' }]).forEach(function(ev) {
             var opt = document.createElement('option');
             opt.value = ev.nombre;
             opt.textContent = ev.codigo + ' · ' + ev.nombre;
-            if (ev.id_regla) opt.setAttribute('data-id-regla', ev.id_regla);
-            if (ev.codigo) opt.setAttribute('data-codigo', ev.codigo);
             selTipo.appendChild(opt);
           });
-          if (prevVal) selTipo.value = prevVal;
         }
         if (selMot && selMot.options.length === 0) {
           var motList = (c.motivos_justificacion && c.motivos_justificacion.length > 0)
@@ -1691,10 +1531,8 @@
           });
         }
         var hoy = new Date().toISOString().slice(0, 10);
-        if ($('sol-ini') && !$('sol-ini').value) $('sol-ini').value = hoy;
-        if ($('sol-fin') && !$('sol-fin').value) $('sol-fin').value = hoy;
-
-        actualizarPreviewSolicitudContigo();
+        if (!$('sol-ini').value) $('sol-ini').value = hoy;
+        if (!$('sol-fin').value) $('sol-fin').value = hoy;
 
         var sols = c.solicitudes || [];
         if (sols.length === 0) {
@@ -1702,30 +1540,20 @@
           return;
         }
         $('lista-solicitudes').innerHTML = sols.map(function(s) {
-          var est = String(s.estatus || 'PENDIENTE').toUpperCase();
-          var colEst = (est === 'AUTORIZADA' || est === 'APROBADO') ? 'var(--radix-emerald)'
-            : (est === 'RECHAZADA' || est === 'RECHAZADO') ? 'var(--radix-danger)'
-            : est === 'CANCELADA' ? 'var(--radix-muted)'
-            : 'var(--radix-amber)';
-          var pasoTxt = s.total_pasos ? (' · Paso ' + (s.paso_actual || 1) + '/' + s.total_pasos + (s.autorizador_actual_nombre && est === 'PENDIENTE' ? ' (' + s.autorizador_actual_nombre + ')' : '')) : '';
-          var diasTxt = s.dias_solicitados ? (' · <strong class="mono">' + s.dias_solicitados + ' d</strong>') : '';
-          var btnCancel = est === 'PENDIENTE'
-            ? '<button type="button" onclick="cancelarMiSolicitudContigo(\'' + s.id_solicitud + '\')" style="margin-top:4px;font-size:11px;font-weight:700;color:var(--radix-danger);background:#fff1f2;border:1px solid #fecdd3;border-radius:6px;padding:2px 8px;cursor:pointer;">Cancelar</button>'
-            : '';
-          return '<div class="list-row" style="align-items:flex-start;">' +
+          var colEst = s.estatus === 'APROBADO' ? 'var(--radix-emerald)' : s.estatus === 'RECHAZADO' ? 'var(--radix-danger)' : 'var(--radix-amber)';
+          return '<div class="list-row">' +
             '<div>' +
-              '<div style="font-weight:700;font-size:13px;">' + s.tipo_evento + diasTxt + '</div>' +
-              '<div style="font-size:12px;color:var(--radix-muted);">' + (s.motivo || '') + ' · <span class="mono">' + s.fecha_inicio + (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + s.fecha_fin : '') + '</span></div>' +
-              (pasoTxt ? '<div style="font-size:11px;color:#475569;margin-top:2px;">' + pasoTxt.replace(/^ · /, '') + '</div>' : '') +
+              '<div style="font-weight:700;font-size:13px;">' + s.tipo_evento + '</div>' +
+              '<div style="font-size:12px;color:var(--radix-muted);">' + s.motivo + ' · <span class="mono">' + s.fecha_inicio + (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + s.fecha_fin : '') + '</span></div>' +
             '</div>' +
-            '<div style="text-align:right;">' +
-              '<div class="mono" style="font-size:11px;font-weight:800;color:' + colEst + ';">' + est + '</div>' +
-              btnCancel +
-            '</div>' +
+            '<span class="mono" style="font-size:11px;font-weight:800;color:' + colEst + ';">' + s.estatus + '</span>' +
           '</div>';
         }).join('');
       }
 
+      function conmutarNotificacionesContigo(t){$('lista-mis-autorizaciones').classList.toggle('hidden',t!=='aut');$('lista-mis-pulse').classList.toggle('hidden',t!=='pulse');}
+      window.conmutarNotificacionesContigo=conmutarNotificacionesContigo;
+      function renderMisNotificaciones(){var c=appState.cache||{};var a=c.mis_autorizaciones||[];$('lista-mis-autorizaciones').innerHTML=a.length?a.map(function(s){return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">'+(s.nombre_concepto||s.codigo_evento||'Solicitud')+'</div><div style="font-size:12px;color:var(--radix-muted);">'+(s.nombre||'')+' · '+(s.fecha_inicio||'')+' al '+(s.fecha_fin||'')+'</div></div><span class="mono" style="font-size:11px;font-weight:800;">'+s.id_solicitud+'</span></div>';}).join(''):'<p style="font-size:13px;color:var(--radix-muted);">Sin autorizaciones pendientes.</p>';var p=c.mis_notificaciones_pulse||[];$('lista-mis-pulse').innerHTML=p.length?p.map(function(x){return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">'+x.nombre_proceso+'</div><div style="font-size:12px;color:var(--radix-muted);">'+(x.mensaje_preview||'')+'</div></div><span class="mono" style="font-size:11px;font-weight:800;">'+x.estatus_seguimiento+'</span></div>';}).join(''):'<p style="font-size:13px;color:var(--radix-muted);">Sin mensajes Pulse.</p>';}
       function pintarSesionActiva() {
         var c = appState.cache;
         if (!c || !c.colaborador) return;
@@ -1740,6 +1568,19 @@
         var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
         $('chk-turno-nombre').textContent = hor.nombre;
         $('chk-turno-horas').textContent = (hor.hora_entrada || '09:00') + ' – ' + (hor.hora_salida || '18:00');
+        // Dos salidas a comer (6 marcajes): se muestran Salida/Regreso
+        // Comida 2; con una salida el selector queda como siempre.
+        var dosSalidas = Number(hor.salidas_comedor) === 2;
+        document.querySelectorAll('#selector-eventos [data-segunda-salida]').forEach(function(tile) {
+          tile.classList.toggle('hidden', !dosSalidas);
+          if (!dosSalidas && tile.classList.contains('active')) {
+            tile.classList.remove('active');
+            appState.eventoSeleccionado = 'Entrada';
+            var tileEntrada = document.querySelector('#selector-eventos [data-evento="Entrada"]');
+            if (tileEntrada) tileEntrada.classList.add('active');
+            $('btn-marcar-gps').textContent = 'Registrar Entrada con GPS';
+          }
+        });
 
         if (col.tiene_biometrico) $('btn-marcar-facial').classList.remove('hidden');
         else $('btn-marcar-facial').classList.add('hidden');
@@ -1749,7 +1590,7 @@
         renderGafeteCr80();
         renderColaOffline();
         renderHistorial();
-        renderSolicitudes();
+        renderSolicitudes(); renderMisNotificaciones();
         renderPerfil();
         actualizarVisibilidadGafeteContigo();
         cambiarTab(appState.tab || 'inicio');
@@ -1762,7 +1603,7 @@
           tab = 'inicio';
         }
         appState.tab = tab;
-        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'perfil'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
@@ -1806,6 +1647,7 @@
         var c = appState.cache;
         var payload = {
           session_token: c.session_token,
+          dispositivo_id: c.dispositivo_id || '',
           token_empresa: c.empresa.token_empresa,
           correo: c.colaborador.correo,
           id_persona: c.colaborador.id_persona,
@@ -1854,6 +1696,7 @@
         var reqProm = q.length > 0
           ? invocarBackend('contigo_marcar', 'contigoRegistrarMarcacionesServidor', {
               session_token: c.session_token,
+          dispositivo_id: c.dispositivo_id || '',
               token_empresa: c.empresa.token_empresa,
               correo: c.colaborador.correo,
               id_persona: c.colaborador.id_persona,
@@ -1865,6 +1708,7 @@
               }
               return invocarBackend('contigo_sync', 'contigoSincronizarEstadoServidor', {
                 session_token: c.session_token,
+          dispositivo_id: c.dispositivo_id || '',
                 token_empresa: c.empresa.token_empresa,
                 correo: c.colaborador.correo,
                 id_persona: c.colaborador.id_persona
@@ -1872,6 +1716,7 @@
             })
           : invocarBackend('contigo_sync', 'contigoSincronizarEstadoServidor', {
               session_token: c.session_token,
+          dispositivo_id: c.dispositivo_id || '',
               token_empresa: c.empresa.token_empresa,
               correo: c.colaborador.correo,
               id_persona: c.colaborador.id_persona
@@ -2095,28 +1940,19 @@
         $('modal-qr-overlay').classList.add('hidden');
       });
 
-      if ($('sol-tipo')) $('sol-tipo').addEventListener('change', actualizarPreviewSolicitudContigo);
-      if ($('sol-ini')) $('sol-ini').addEventListener('change', actualizarPreviewSolicitudContigo);
-      if ($('sol-fin')) $('sol-fin').addEventListener('change', actualizarPreviewSolicitudContigo);
-
       $('form-solicitud').addEventListener('submit', function(ev) {
         ev.preventDefault();
         var c = appState.cache;
         if (!c) return;
-        var selTipo = $('sol-tipo');
-        var optSel = selTipo && selTipo.options[selTipo.selectedIndex];
-        var idRegla = optSel ? (optSel.getAttribute('data-id-regla') || '') : '';
-        var codEvento = optSel ? (optSel.getAttribute('data-codigo') || '') : '';
         var btn = $('btn-enviar-solicitud');
         btn.disabled = true;
 
         invocarBackend('contigo_solicitud', 'contigoEnviarSolicitudServidor', {
           session_token: c.session_token,
+          dispositivo_id: c.dispositivo_id || '',
           token_empresa: c.empresa.token_empresa,
           correo: c.colaborador.correo,
           id_persona: c.colaborador.id_persona,
-          id_regla: idRegla,
-          codigo_evento: codEvento,
           tipo_evento: $('sol-tipo').value,
           motivo: $('sol-motivo').value,
           fecha_inicio: $('sol-ini').value,
@@ -2124,13 +1960,10 @@
           comentarios: $('sol-comentarios').value.trim()
         }).then(function(res) {
           btn.disabled = false;
-          if (res) {
-            if (Array.isArray(res.solicitudes)) appState.cache.solicitudes = res.solicitudes;
-            if (Array.isArray(res.saldos_solicitudes)) appState.cache.saldos_solicitudes = res.saldos_solicitudes;
-            if (Array.isArray(res.reglas_solicitudes)) appState.cache.reglas_solicitudes = res.reglas_solicitudes;
+          if (res && Array.isArray(res.solicitudes)) {
+            appState.cache.solicitudes = res.solicitudes;
             guardarCacheLocal();
-            renderSolicitudes();
-            renderInicio();
+            renderSolicitudes(); renderMisNotificaciones();
           }
           $('sol-comentarios').value = '';
           mostrarToast('Solicitud enviada a Capital Humano.', 'ok');
@@ -2201,17 +2034,6 @@
         if (tokQ && $('inp-token-empresa') && !$('inp-token-empresa').value) $('inp-token-empresa').value = tokQ;
       } catch (e) {}
 
-      var assetsContigoMap = window.RADIX_ASSETS_MAP || {};
-      var iconManifest = String(assetsContigoMap.icono_512 || assetsContigoMap.contigo || 'https://i.ibb.co/0pJg1cML/icono-512.png').split('?')[0];
-      var vistaLoginEl = $('vista-login');
-      if (vistaLoginEl && assetsContigoMap.menu_lateral) {
-        vistaLoginEl.style.backgroundImage = "linear-gradient(155deg, rgba(10, 34, 48, 0.72) 0%, rgba(12, 42, 54, 0.78) 100%), url('" + assetsContigoMap.menu_lateral + "')";
-      }
-      var imgLogoContigo = $('img-contigo-logo');
-      if (imgLogoContigo && assetsContigoMap.contigo) {
-        imgLogoContigo.src = assetsContigoMap.contigo;
-      }
-
       var tieneGasBoot = typeof google !== 'undefined' && google.script && google.script.run;
       if (!tieneGasBoot && !window.__RADIX_CONTIGO_SANDBOX__) {
         try {
@@ -2224,7 +2046,7 @@
               display: 'standalone',
               background_color: '#0f172a',
               theme_color: '#0D2B3E',
-              icons: [{ src: iconManifest, sizes: '512x512', type: 'image/png' }]
+              icons: [{ src: 'https://i.ibb.co/0pJg1cML/icono-512.png', sizes: '512x512', type: 'image/png' }]
             };
             var mBlob = new Blob([JSON.stringify(dynManifest)], { type: 'application/json' });
             manifestLink.href = URL.createObjectURL(mBlob);
