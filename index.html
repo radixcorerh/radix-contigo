@@ -34,7 +34,7 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: linear-gradient(160deg,#e6f7f5,#f0fdf9 55%,#e0f2fe);
+      background: url('portada-login.webp') center/cover fixed, linear-gradient(160deg,#e6f7f5,#f0fdf9 55%,#e0f2fe);
       color: var(--radix-ink);
       font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       min-height: 100dvh;
@@ -1591,7 +1591,7 @@
         renderGafeteCr80();
         renderColaOffline();
         renderHistorial();
-        renderSolicitudes(); renderMisNotificaciones();
+        renderSolicitudes(); renderMisNotificaciones(); if(c.assets){if(c.assets.fondo_interior)document.body.style.backgroundImage="url('"+c.assets.fondo_interior+"')";var ic=c.assets.contigo||c.assets.icono_512;if(ic){document.querySelectorAll(".brand-mark").forEach(function(e){e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>";});}}
         renderPerfil();
         actualizarVisibilidadGafeteContigo();
         cambiarTab(appState.tab || 'inicio');
@@ -1964,7 +1964,7 @@
           if (res && Array.isArray(res.solicitudes)) {
             appState.cache.solicitudes = res.solicitudes;
             guardarCacheLocal();
-            renderSolicitudes(); renderMisNotificaciones();
+            renderSolicitudes(); renderMisNotificaciones(); if(c.assets){if(c.assets.fondo_interior)document.body.style.backgroundImage="url('"+c.assets.fondo_interior+"')";var ic=c.assets.contigo||c.assets.icono_512;if(ic){document.querySelectorAll(".brand-mark").forEach(function(e){e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>";});}}
           }
           $('sol-comentarios').value = '';
           mostrarToast('Solicitud enviada a Capital Humano.', 'ok');
