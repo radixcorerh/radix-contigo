@@ -2068,5 +2068,5 @@
       actualizarIndicadorRed();
     })();
   </script>
-</body>
+<script>function cargarAssetsRadix(){var u=localStorage.getItem('radix_contigo_endpoint_v1');if(!u)return;fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'obtener_assets'})}).then(r=>r.json()).then(d=>{var a=d.assets||{};if(a.fondo_interior||a.portada_login)document.body.style.backgroundImage="url('"+(a.fondo_interior||a.portada_login)+"')";var ic=a.contigo||a.icono_512;if(ic)document.querySelectorAll('.brand-mark,.logo,.brand-logo').forEach(e=>e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>");}).catch(()=>{});}window.addEventListener('load',cargarAssetsRadix);</script></body>
 </html>
