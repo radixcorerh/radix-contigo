@@ -543,7 +543,7 @@
         <button type="button" class="desktop-nav-btn" data-tab="checar">Checar</button>
         <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
         <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
-        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
+        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button><button type="button" class="desktop-nav-btn" data-tab="notificaciones">Mis notificaciones</button>
         <button type="button" class="desktop-nav-btn" data-tab="perfil">Mi Perfil</button>
       </nav>
 
@@ -834,6 +834,7 @@
         </div>
       </section>
 
+      <section id="tab-notificaciones" class="hidden"><div class="card"><div class="section-kicker">Mis notificaciones</div><div style="display:flex;gap:8px;margin:12px 0;"><button type="button" class="btn btn-primary" onclick="conmutarNotificacionesContigo('aut')">Autorizaciones</button><button type="button" class="btn btn-outline" onclick="conmutarNotificacionesContigo('pulse')">Mensajes Pulse</button></div><div id="lista-mis-autorizaciones"></div><div id="lista-mis-pulse" class="hidden"></div></div></section>
       <!-- TAB 5: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
       <section id="tab-perfil" class="hidden">
         <div class="grid-2">
@@ -885,7 +886,7 @@
       <button type="button" class="nav-btn" data-tab="solicitudes">
         <span>Solicitudes</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="perfil">
+      <button type="button" class="nav-btn" data-tab="notificaciones"><span>Notificaciones</span></button><button type="button" class="nav-btn" data-tab="perfil">
         <span>Mi Perfil</span>
       </button>
     </nav>
@@ -1197,7 +1198,7 @@
               ? '<img src="' + col.foto + '" alt="" style="width:100%;height:100%;object-fit:cover;" />'
               : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' +
                 String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('') + '</div>';
-            html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; aspect-ratio:3/4; border:2px solid ' + (cfg.accent_color || '#0d2b3e') + ';">' + fotoInner + '</div>';
+            html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + (cfg.accent_color || '#0d2b3e') + ';">' + fotoInner + '</div>';
           }
 
           if (cfg.mostrar_nombre !== false) {
@@ -1213,7 +1214,7 @@
             html += '<div style="position:absolute; left:' + qrBox.x + '%; top:' + qrBox.y + '%; width:' + qrBox.w + '%; height:' + qrBox.h + '%; padding:4px; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">' +
               generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>';
           }
-          html += '<div style="position:absolute;left:0;right:0;bottom:0;background:'+(cfg.accent_color||'#0D3B34')+';color:#fff;text-align:center;padding:8px;font-weight:800;">No. Emp: '+numEmp+'</div>'; cont.innerHTML = html;
+          cont.innerHTML = html;
         }
 
         // Llenar panel de datos identidad
@@ -1544,7 +1545,7 @@
           return '<div class="list-row">' +
             '<div>' +
               '<div style="font-weight:700;font-size:13px;">' + s.tipo_evento + '</div>' +
-              '<div style="font-size:12px;color:var(--radix-muted);">' + s.motivo + ' · <span class="mono">' + String(s.fecha_inicio||'').slice(0,10) + (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + String(s.fecha_fin).slice(0,10) : '') + '</span></div>' +
+              '<div style="font-size:12px;color:var(--radix-muted);">' + s.motivo + ' · <span class="mono">' + s.fecha_inicio + (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + s.fecha_fin : '') + '</span></div>' +
             '</div>' +
             '<span class="mono" style="font-size:11px;font-weight:800;color:' + colEst + ';">' + s.estatus + '</span>' +
           '</div>';
@@ -1552,7 +1553,7 @@
       }
 
       function conmutarNotificacionesContigo(t){$('lista-mis-autorizaciones').classList.toggle('hidden',t!=='aut');$('lista-mis-pulse').classList.toggle('hidden',t!=='pulse');}
-      window.conmutarNotificacionesContigo=conmutarNotificacionesContigo; window.autorizarContigo=function(id,d){var c=appState.cache;invocarBackend("contigo_autorizar","contigoAutorizarServidor",{session_token:c.session_token,dispositivo_id:c.dispositivo_id,token_empresa:c.empresa.token_empresa,correo:c.colaborador.correo,id_persona:c.colaborador.id_persona,id_solicitud:id,decision:d}).then(function(){mostrarToast("Solicitud actualizada.","ok");});}; window.responderPulseContigo=function(f){var c=appState.cache;invocarBackend("contigo_pulse_responder","contigoPulseResponderServidor",{session_token:c.session_token,dispositivo_id:c.dispositivo_id,token_empresa:c.empresa.token_empresa,correo:c.colaborador.correo,id_persona:c.colaborador.id_persona,folio:f,accion_respuesta:"Enterado"}).then(function(){mostrarToast("Pulse actualizado.","ok");});};
+      window.conmutarNotificacionesContigo=conmutarNotificacionesContigo;
       function renderMisNotificaciones(){var c=appState.cache||{};var a=c.mis_autorizaciones||[];$('lista-mis-autorizaciones').innerHTML=a.length?a.map(function(s){return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">'+(s.nombre_concepto||s.codigo_evento||'Solicitud')+'</div><div style="font-size:12px;color:var(--radix-muted);">'+(s.nombre||'')+' · '+(s.fecha_inicio||'')+' al '+(s.fecha_fin||'')+'</div></div><span class="mono" style="font-size:11px;font-weight:800;">'+s.id_solicitud+'</span></div>';}).join(''):'<p style="font-size:13px;color:var(--radix-muted);">Sin autorizaciones pendientes.</p>';var p=c.mis_notificaciones_pulse||[];$('lista-mis-pulse').innerHTML=p.length?p.map(function(x){return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">'+x.nombre_proceso+'</div><div style="font-size:12px;color:var(--radix-muted);">'+(x.mensaje_preview||'')+'</div></div><span class="mono" style="font-size:11px;font-weight:800;">'+x.estatus_seguimiento+'</span></div>';}).join(''):'<p style="font-size:13px;color:var(--radix-muted);">Sin mensajes Pulse.</p>';}
       function pintarSesionActiva() {
         var c = appState.cache;
@@ -1603,7 +1604,7 @@
           tab = 'inicio';
         }
         appState.tab = tab;
-        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'perfil'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
@@ -2067,5 +2068,5 @@
       actualizarIndicadorRed();
     })();
   </script>
-</body>
+<script>function cargarAssetsRadix(){var u=localStorage.getItem('radix_contigo_endpoint_v1');if(!u)return;fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'obtener_assets'})}).then(r=>r.json()).then(d=>{var a=d.assets||{};if(a.fondo_interior||a.portada_login)document.body.style.backgroundImage="url('"+(a.fondo_interior||a.portada_login)+"')";var ic=a.contigo||a.icono_512;if(ic)document.querySelectorAll('.brand-mark,.logo,.brand-logo').forEach(e=>e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>");}).catch(()=>{});}window.addEventListener('load',cargarAssetsRadix);</script></body>
 </html>
