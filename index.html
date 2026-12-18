@@ -60,7 +60,6 @@
 
     .hidden { display: none !important; }
 
-    /* Layout responsivo: móvil-first + escritorio limpio */
     .app-shell {
       min-height: 100dvh;
       display: flex;
@@ -250,7 +249,6 @@
       box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.14);
     }
 
-    /* Selector eventos 2x2 táctil */
     .event-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -281,7 +279,6 @@
       color: var(--radix-petrol);
     }
 
-    /* Bottom Navigation Móvil */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -421,7 +418,6 @@
       font-weight: 700;
     }
 
-    /* Gafete CR80 proporcional */
     .cr80-card {
       position: relative;
       width: 100%;
@@ -898,7 +894,7 @@
       </section>
     </main>
 
-    <!-- MODAL QR AMPLIADO SIN POPUPS NATIVOS -->
+    <!-- MODAL QR AMPLIADO -->
     <div id="modal-qr-overlay" class="hidden" style="position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.78); display: flex; align-items: center; justify-content: center; padding: 20px;">
       <div class="card" style="max-width: 340px; width: 100%; text-align: center; padding: 24px;">
         <div class="section-kicker">Escaneo en Kiosco Checador</div>
@@ -1077,16 +1073,14 @@
         fetch(endpointUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ accion: 'contigo_assets' })
+          body: JSON.stringify({ accion: 'obtener_assets' })
         }).then(function(r) {
           return r.text().then(function(txt) { return JSON.parse(txt); });
         }).then(function(res) {
           if (res && res.assets && typeof res.assets === 'object') {
             aplicarAssetsContigo(res.assets);
           }
-        }).catch(function() {
-          // Silencioso: si el backend aún no expone contigo_assets, conserva caché o fallback
-        });
+        }).catch(function() {});
       }
 
       function cargarMotorFacialContigo() {
@@ -1146,7 +1140,6 @@
         if (txt) txt.textContent = off ? 'Sin conexión (Local)' : 'En línea';
       }
 
-      // Puente universal: Sandbox postMessage -> google.script.run -> Fetch doPost
       var pendingRpc = {};
       window.addEventListener('message', function(ev) {
         var d = ev.data;
@@ -1185,7 +1178,6 @@
           return Promise.reject(new Error('MODO_OFFLINE'));
         }
 
-        // 1. Sandbox Simulator (parent iframe)
         if (window.__RADIX_CONTIGO_SANDBOX__ && window.parent && window.parent !== window) {
           return new Promise(function(resolve, reject) {
             var reqId = 'ctg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
@@ -1200,7 +1192,6 @@
           });
         }
 
-        // 2. Fetch directo a doPost (GitHub Pages / PWA instalada fuera de GAS)
         var customUrl = String(localStorage.getItem(ENDPOINT_KEY) || '').trim();
         var tieneGas = typeof google !== 'undefined' && google.script && google.script.run;
         if (customUrl || !tieneGas) {
@@ -1226,7 +1217,6 @@
           });
         }
 
-        // 3. Google Apps Script google.script.run
         return new Promise(function(resolve, reject) {
           google.script.run
             .withSuccessHandler(resolve)
@@ -1362,7 +1352,7 @@
           if (cfg.mostrar_foto !== false) {
             var iniciales = String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('');
             var fotoInner = col.foto
-              ? '<img src="' + escHtml(col.foto) + '" alt="" style="width:100%;height:100%;object-fit:cover;" />'
+              ? '<img src="' + escHtml(col.foto) + '" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" />'
               : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' + escHtml(iniciales) + '</div>';
             html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + escHtml(accent) + ';">' + fotoInner + '</div>';
           }
@@ -1864,6 +1854,7 @@
           .then(function(res) {
             btn.disabled = false;
             if (res && res.session_token) appState.cache.session_token = res.session_token;
+            if (res && res.assets) aplicarAssetsContigo(res.assets);
             if (res && Array.isArray(res.historial_reciente)) {
               appState.cache.historial_reciente = res.historial_reciente;
             } else {
@@ -1940,7 +1931,6 @@
         });
       }
 
-      // Eventos UI
       $('form-login-contigo').addEventListener('submit', function(ev) {
         ev.preventDefault();
         var errBox = $('login-error');
@@ -2166,6 +2156,7 @@
           comentarios: $('sol-comentarios').value.trim()
         }).then(function(res) {
           btn.disabled = false;
+          if (res && res.assets) aplicarAssetsContigo(res.assets);
           if (res && Array.isArray(res.solicitudes)) {
             appState.cache.solicitudes = res.solicitudes;
             guardarCacheLocal();
@@ -2222,7 +2213,6 @@
       });
       window.addEventListener('offline', actualizarIndicadorRed);
 
-      // Reloj en vivo tabular-nums
       setInterval(function() {
         var d = new Date();
         if ($('reloj-hora')) {
@@ -2233,7 +2223,6 @@
         }
       }, 1000);
 
-      // Arranque desde URL params (?api= / ?token=)
       try {
         var qsContigo = new URLSearchParams(window.location.search);
         var apiQ = (qsContigo.get('api') || '').trim();
@@ -2245,6 +2234,15 @@
       var tieneGasBoot = typeof google !== 'undefined' && google.script && google.script.run;
       var savedEndpoint = localStorage.getItem(ENDPOINT_KEY);
       if (savedEndpoint && $('inp-endpoint')) $('inp-endpoint').value = savedEndpoint;
+      if ($('inp-endpoint')) {
+        $('inp-endpoint').addEventListener('change', function() {
+          var v = $('inp-endpoint').value.trim();
+          if (v && /^https?:\/\//i.test(v)) {
+            localStorage.setItem(ENDPOINT_KEY, v);
+            cargarAssetsDesdeEndpointSiAplica();
+          }
+        });
+      }
       if (!tieneGasBoot && !window.__RADIX_CONTIGO_SANDBOX__ && !savedEndpoint && $('det-endpoint')) {
         $('det-endpoint').open = true;
       }
