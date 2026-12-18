@@ -543,7 +543,7 @@
         <button type="button" class="desktop-nav-btn" data-tab="checar">Checar</button>
         <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
         <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
-        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button><button type="button" class="desktop-nav-btn" data-tab="notificaciones">Mis notificaciones</button>
+        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
         <button type="button" class="desktop-nav-btn" data-tab="perfil">Mi Perfil</button>
       </nav>
 
@@ -834,7 +834,6 @@
         </div>
       </section>
 
-      <section id="tab-notificaciones" class="hidden"><div class="card"><div class="section-kicker">Mis notificaciones</div><div style="display:flex;gap:8px;margin:12px 0;"><button type="button" class="btn btn-primary" onclick="conmutarNotificacionesContigo('aut')">Autorizaciones</button><button type="button" class="btn btn-outline" onclick="conmutarNotificacionesContigo('pulse')">Mensajes Pulse</button></div><div id="lista-mis-autorizaciones"></div><div id="lista-mis-pulse" class="hidden"></div></div></section>
       <!-- TAB 5: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
       <section id="tab-perfil" class="hidden">
         <div class="grid-2">
@@ -886,7 +885,7 @@
       <button type="button" class="nav-btn" data-tab="solicitudes">
         <span>Solicitudes</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="notificaciones"><span>Notificaciones</span></button><button type="button" class="nav-btn" data-tab="perfil">
+      <button type="button" class="nav-btn" data-tab="perfil">
         <span>Mi Perfil</span>
       </button>
     </nav>
@@ -1604,7 +1603,7 @@
           tab = 'inicio';
         }
         appState.tab = tab;
-        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'perfil'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
@@ -2068,5 +2067,5 @@
       actualizarIndicadorRed();
     })();
   </script>
-<script>function cargarAssetsRadix(){var u=localStorage.getItem('radix_contigo_endpoint_v1');if(!u)return;fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'obtener_assets'})}).then(r=>r.json()).then(d=>{var a=d.assets||{};if(a.fondo_interior||a.portada_login)document.body.style.backgroundImage="url('"+(a.fondo_interior||a.portada_login)+"')";var ic=a.contigo||a.icono_512;if(ic)document.querySelectorAll('.brand-mark,.logo,.brand-logo').forEach(e=>e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>");}).catch(()=>{});}window.addEventListener('load',cargarAssetsRadix);</script></body>
+</body>
 </html>
