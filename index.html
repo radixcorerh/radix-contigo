@@ -3,16 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0D2B3E" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Radix Contigo · Asistencia Móvil</title>
-  <link id="contigo-manifest-link" rel="manifest" href="?app=manifest_contigo" /><!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0D3B34" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -27,7 +17,7 @@
   <script id="radix-assets-seed" type="application/json"><?!= JSON.stringify(typeof RADIX_ASSETS !== 'undefined' ? RADIX_ASSETS : {}) ?></script>
   <style>
     :root {
-      --radix-ink: #0f172a;
+      --radix-ink: #0f172a;|
       --radix-muted: #64748b;
       --radix-surface: #f8fafc;
       --radix-card: #ffffff;
@@ -575,9 +565,8 @@
         <button type="button" class="desktop-nav-btn active" data-tab="inicio">Inicio</button>
         <button type="button" class="desktop-nav-btn" data-tab="checar">Checar</button>
         <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
-        <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
+        <button type="button" class="desktop-nav-btn" data-tab="historial">Mis marcajes</button>
         <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
-        <button type="button" class="desktop-nav-btn" data-tab="notificaciones">Mis notificaciones</button>
         <button type="button" class="desktop-nav-btn" data-tab="perfil">Mi Perfil</button>
       </nav>
 
@@ -586,6 +575,13 @@
           <span class="dot dot-online" id="hdr-net-dot"></span>
           <span id="hdr-net-text">En línea</span>
         </span>
+        <button type="button" id="btn-avisos-top" data-tab="notificaciones" aria-label="Mis notificaciones" title="Mis notificaciones" style="position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="badge-avisos-top" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;">0</span>
+        </button>
+        <button type="button" id="btn-config-top" data-tab="configuracion" aria-label="Configuración" title="Configuración" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
+        </button>
         <button type="button" id="btn-sync-top" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
           Sincronizar
         </button>
@@ -595,7 +591,7 @@
     <main class="main-content">
       <!-- TAB 0: INICIO (PANTALLA DE BIENVENIDA Y RESUMEN) -->
       <section id="tab-inicio" class="grid-2">
-        <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; order: 2;">
           <div class="card" style="background: linear-gradient(135deg, #0D3B34 0%, #0EA5A4 100%); color: #ffffff; border: none;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
               <div>
@@ -617,44 +613,39 @@
             </div>
           </div>
 
-          <div class="card">
-            <div class="section-kicker" style="margin-bottom: 10px;">Accesos Rápidos</div>
-            <div class="home-actions-grid">
-              <button type="button" class="home-action-card" data-tab="checar">
-                <span style="font-size: 14px; font-weight: 800; color: var(--radix-emerald);">Registrar Asistencia</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Marcaje GPS, geocerca y biometría</span>
-              </button>
-              <button type="button" id="home-card-gafete" class="home-action-card" data-tab="gafete">
-                <span style="font-size: 14px; font-weight: 800; color: var(--radix-petrol);">Mi Gafete Digital</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Credencial frente/reverso y QR</span>
-              </button>
-              <button type="button" class="home-action-card" data-tab="perfil">
-                <span style="font-size: 14px; font-weight: 800; color: var(--radix-ink);">Mi Perfil Laboral</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Expediente e historia laboral</span>
-              </button>
-              <button type="button" class="home-action-card" data-tab="solicitudes">
-                <span style="font-size: 14px; font-weight: 800; color: #0f766e;">Mis Solicitudes</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Permisos, vacaciones e incidencias</span>
-              </button>
-            </div>
-          </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; order: 1;">
           <div class="card">
             <div class="section-kicker">Resumen de Hoy</div>
-            <h3 style="margin: 6px 0 12px; font-size: 16px;">Actividad y Sincronización</h3>
+            <h3 style="margin: 6px 0 12px; font-size: 16px;">Actividad de hoy</h3>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Turno de hoy</span>
+              <span id="home-resumen-turno" style="font-weight: 700; text-align: right; font-size: 13px;">--</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Marcajes del turno</span>
+              <span id="home-marcajes-turno" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
             <div class="list-row">
               <span style="color: var(--radix-muted); font-size: 13px;">Último marcaje</span>
-              <span id="home-ultimo-marcaje" style="font-weight: 700; text-align: right; font-size: 13px;">Sin registros recientes</span>
+              <span id="home-ultimo-marcaje" style="font-weight: 700; text-align: right; font-size: 13px;">Sin marcajes en este turno</span>
             </div>
             <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Cola offline local</span>
-              <span id="home-cola-pendiente" class="mono" style="font-weight: 700; font-size: 13px;">0 pendientes</span>
+              <span style="color: var(--radix-muted); font-size: 13px;">Solicitudes en proceso</span>
+              <span id="home-solicitudes-proceso" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
             </div>
             <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Solicitudes registradas</span>
-              <span id="home-solicitudes-total" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+              <span style="color: var(--radix-muted); font-size: 13px;">Por autorizar</span>
+              <span id="home-por-autorizar" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Mensajes Pulse por responder</span>
+              <span id="home-pulse-responder" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
+            <div class="list-row hidden" id="home-cola-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Marcajes por sincronizar</span>
+              <span id="home-cola-pendiente" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
             </div>
             <div class="list-row">
               <span style="color: var(--radix-muted); font-size: 13px;">Última actualización</span>
@@ -757,14 +748,14 @@
             <div id="contigo-map"></div>
           </div>
 
-          <div class="card" id="card-cola-offline">
+          <div class="card hidden" id="card-cola-offline">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
               <div>
-                <div class="section-kicker">Cola Local Offline</div>
+                <div class="section-kicker">Marcajes por sincronizar</div>
                 <div id="cola-resumen" style="font-size: 14px; font-weight: 700; margin-top: 3px;">0 marcajes pendientes</div>
               </div>
               <button type="button" id="btn-sincronizar-cola" class="btn btn-primary" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
-                Enviar ahora
+                Enviar marcajes
               </button>
             </div>
             <div id="cola-lista" style="margin-top: 8px; font-size: 12px; color: var(--radix-muted);">
@@ -776,7 +767,7 @@
 
       <!-- TAB 2: MI GAFETE DIGITAL + QR PARA KIOSCO -->
       <section id="tab-gafete" class="hidden">
-        <div class="grid-2">
+        <div class="grid-2" style="max-width: 520px; margin: 0 auto; grid-template-columns: 1fr;">
           <div class="card" style="text-align: center;">
             <div class="section-kicker" style="margin-bottom: 10px;">Credencial Digital CR80 (Offline)</div>
             <div id="cr80-cara-tabs" class="cara-toggle">
@@ -789,16 +780,6 @@
             </div>
           </div>
 
-          <div class="card">
-            <div class="section-kicker">Datos de Vinculación Local</div>
-            <h3 style="margin: 6px 0 12px; font-size: 16px;">Identidad del Colaborador</h3>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">No. Empleado</span><span id="gaf-id" class="mono" style="font-weight: 700;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Nombre</span><span id="gaf-nombre" style="font-weight: 700; text-align: right;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Departamento</span><span id="gaf-depto" style="font-weight: 600; text-align: right;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Puesto</span><span id="gaf-puesto" style="font-weight: 600; text-align: right;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Biometría 128D</span><span id="gaf-bio" style="font-weight: 700;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Última sincronización</span><span id="gaf-sync" class="mono" style="font-size: 12px;">--</span></div>
-          </div>
         </div>
       </section>
 
@@ -807,8 +788,8 @@
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
             <div>
-              <div class="section-kicker">Registro Personal de Marcajes</div>
-              <h3 style="margin: 4px 0 0; font-size: 16px;">Últimos pases sincronizados y locales</h3>
+              <div class="section-kicker">Mis marcajes</div>
+              <h3 style="margin: 4px 0 0; font-size: 16px;">Marcajes del turno actual</h3>
             </div>
           </div>
           <div id="historial-contenedor"></div>
@@ -854,16 +835,6 @@
               <div id="lista-solicitudes" style="margin-top: 8px;"></div>
             </div>
 
-            <div class="card">
-              <div class="section-kicker">Dispositivo &amp; Sesión</div>
-              <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
-                Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
-              </p>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App PWA</button>
-                <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar Sesión en Dispositivo</button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -880,6 +851,21 @@
           <div id="lista-mis-pulse" class="hidden"></div>
         </div>
       </section>
+      <!-- TAB CONFIGURACIÓN -->
+      <section id="tab-configuracion" class="hidden">
+        <div class="card" style="max-width: 640px; margin: 0 auto;">
+          <div class="section-kicker">Configuración</div>
+          <h3 style="margin: 6px 0 12px; font-size: 16px;">Dispositivo y sesión</h3>
+          <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
+            Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App</button>
+            <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar sesión en este dispositivo</button>
+          </div>
+        </div>
+      </section>
+
 
       <!-- TAB 6: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
       <section id="tab-perfil" class="hidden">
@@ -920,9 +906,8 @@
       <button type="button" class="nav-btn active" data-tab="inicio"><span>Inicio</span></button>
       <button type="button" class="nav-btn" data-tab="checar"><span>Checar</span></button>
       <button type="button" class="nav-btn" data-tab="gafete"><span>Mi Gafete</span></button>
-      <button type="button" class="nav-btn" data-tab="historial"><span>Historial</span></button>
+      <button type="button" class="nav-btn" data-tab="historial"><span>Mis marcajes</span></button>
       <button type="button" class="nav-btn" data-tab="solicitudes"><span>Solicitudes</span></button>
-      <button type="button" class="nav-btn" data-tab="notificaciones"><span>Avisos</span></button>
       <button type="button" class="nav-btn" data-tab="perfil"><span>Mi Perfil</span></button>
     </nav>
   </div>
@@ -1303,94 +1288,158 @@
         return '\x3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + cells + ' ' + cells + '" style="width:100%;height:100%;display:block;background:#fff;">' + rects + '\x3C/svg>';
       }
 
+      function inicialesGafeteContigo(nombre) {
+        return String(nombre || 'R').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+          .map(function(p) { return p[0].toUpperCase(); }).join('') || 'R';
+      }
+
+      function tipoSangreGafeteContigo(datos) {
+        var t = String((datos && (datos.tipo_sangre || datos.tipoSangre)) || '').trim().toUpperCase().replace(/\s+/g, '');
+        return ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].indexOf(t) > -1 ? t : '';
+      }
+
+      function construirGafeteAquaContigo(cfg, datos, qrSvg) {
+        var esHoriz = String(cfg.orientacion || 'vertical') === 'horizontal';
+        var wPx = esHoriz ? 340 : 216;
+        var hPx = esHoriz ? 216 : 340;
+        var bg = cfg.bg_color || '#F4FBFC';
+        var accent = cfg.accent_color || '#0A4F66';
+        var aqua = cfg.aqua_color || '#7FD4E0';
+        var txtColor = cfg.text_color || '#06384A';
+        var tituloEmp = escHtml(cfg.titulo_empresa || 'RADIX CORE RH');
+        var fotoHtml = cfg.mostrar_foto !== false
+          ? (datos.foto
+              ? '<img src="' + escHtml(datos.foto) + '" referrerpolicy="no-referrer" style="width:' + (esHoriz ? 74 : 96) + 'px;height:' + (esHoriz ? 92 : ((cfg.mostrar_qr !== false && qrSvg) ? 104 : 132)) + 'px;object-fit:cover;object-position:center top;border-radius:16px;border:3px solid ' + aqua + ';background:#e6f6f9;box-shadow:0 4px 14px rgba(10,79,102,.18);">'
+              : '<div style="width:' + (esHoriz ? 74 : 96) + 'px;height:' + (esHoriz ? 92 : ((cfg.mostrar_qr !== false && qrSvg) ? 104 : 132)) + 'px;border-radius:16px;border:3px solid ' + aqua + ';background:linear-gradient(160deg,#e6f6f9,' + aqua + ');color:' + accent + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;box-shadow:0 4px 14px rgba(10,79,102,.18);box-sizing:border-box;">' + escHtml(inicialesGafeteContigo(datos.nombre)) + '</div>')
+          : '';
+        var qrHtml = cfg.mostrar_qr !== false && qrSvg
+          ? '<div style="width:' + (esHoriz ? 62 : 76) + 'px;height:' + (esHoriz ? 62 : 76) + 'px;background:#fff;padding:4px;border-radius:10px;border:1px solid ' + aqua + ';box-sizing:border-box;">' + qrSvg + '</div>'
+          : '';
+        return '<div style="position:relative;width:' + wPx + 'px;height:' + hPx + 'px;background:linear-gradient(165deg,' + bg + ' 55%,' + aqua + '33 100%);font-family:\'Plus Jakarta Sans\',Arial,sans-serif;overflow:hidden;border-radius:14px;box-sizing:border-box;border:1px solid ' + aqua + ';display:flex;flex-direction:column;text-align:left;">' +
+          '<div style="position:absolute;top:-34px;right:-34px;width:110px;height:110px;border-radius:50%;background:' + aqua + ';opacity:.35;"></div>' +
+          '<div style="position:relative;background:linear-gradient(100deg,' + accent + ',' + accent + ' 62%,' + aqua + ');color:#fff;padding:' + (esHoriz ? '7px 12px' : '10px 12px') + ';display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;">' +
+            (cfg.logo_url ? '<img src="' + escHtml(cfg.logo_url) + '" referrerpolicy="no-referrer" style="max-height:30px;max-width:38%;object-fit:contain;flex-shrink:0;">' : '<span style="font-size:16px;line-height:1;">&#127793;</span>') +
+            '<span style="font-weight:800;font-size:11px;letter-spacing:.07em;line-height:1.15;text-align:center;">' + tituloEmp + '</span>' +
+          '</div>' +
+          '<div style="position:relative;flex:1;display:flex;' + (esHoriz ? 'flex-direction:row;align-items:center;gap:14px;padding:10px 16px;' : 'flex-direction:column;align-items:center;justify-content:' + (qrHtml ? 'flex-start' : 'center') + ';padding:14px 14px 10px;') + 'box-sizing:border-box;">' +
+            fotoHtml +
+            '<div style="display:flex;flex-direction:column;align-items:' + (esHoriz ? 'flex-start' : 'center') + ';text-align:' + (esHoriz ? 'left' : 'center') + ';gap:3px;' + (esHoriz ? 'flex:1;min-width:0;' : 'margin-top:10px;width:100%;') + '">' +
+              (cfg.mostrar_nombre !== false ? '<div style="font-weight:800;font-size:' + (esHoriz ? 15 : 16) + 'px;color:' + txtColor + ';line-height:1.15;text-transform:uppercase;">' + escHtml(datos.nombre || '') + '</div>' : '') +
+              '<div style="display:flex;align-items:center;gap:6px;width:72%;margin:2px 0;"><span style="flex:1;height:1px;background:' + aqua + ';"></span><span style="width:5px;height:5px;border-radius:50%;background:' + accent + ';"></span><span style="flex:1;height:1px;background:' + aqua + ';"></span></div>' +
+              (cfg.mostrar_puesto !== false ? '<div style="font-weight:600;font-size:10.5px;color:' + accent + ';line-height:1.2;">' + escHtml(datos.subtitulo || '') + '</div>' : '') +
+            '</div>' +
+            (qrHtml ? '<div style="' + (esHoriz ? '' : 'margin-top:auto;padding-top:8px;') + 'display:flex;flex-direction:column;align-items:center;gap:3px;">' + qrHtml + '<span style="font-size:7.5px;font-weight:700;letter-spacing:.08em;color:' + accent + ';text-transform:uppercase;">Identificación</span></div>' : '') +
+          '</div>' +
+          '<div style="min-height:30px;background:linear-gradient(90deg,' + accent + ',' + aqua + ');color:#fff;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.04em;padding:4px 8px;box-sizing:border-box;">' + (cfg.mostrar_id !== false ? escHtml(datos.identificador || '') : '') + '</div>' +
+        '</div>';
+      }
+
+      function construirGafeteClasicaContigo(cfg, datos, qrSvg) {
+        var esHoriz = String(cfg.orientacion || 'vertical') === 'horizontal';
+        var wPx = esHoriz ? 340 : 216;
+        var hPx = esHoriz ? 216 : 340;
+        var el = cfg.elementos || {};
+        var fotoPos = el.foto || { x: 28, y: 19, w: 44, h: 28 };
+        var qrPos = el.qr || { x: 31, y: 67, w: 38, h: 26 };
+        var nomPos = el.nombre || { x: 6, y: 50, w: 88, size: 13 };
+        var puePos = el.puesto || { x: 6, y: 57, w: 88, size: 10 };
+        var idPos = el.id || { x: 6, y: 62, w: 88, size: 9 };
+        var bg = cfg.bg_color || '#FFFFFF';
+        var accent = cfg.accent_color || '#0D2B3E';
+        var txtColor = cfg.text_color || '#0F172A';
+        var tituloEmp = escHtml(cfg.titulo_empresa || 'CREDENCIAL DE COLABORADOR');
+        var headerHtml = cfg.logo_url
+          ? '<div style="position:absolute;top:0;left:0;right:0;height:16%;background:' + accent + ';z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;box-sizing:border-box;"><img src="' + escHtml(cfg.logo_url) + '" referrerpolicy="no-referrer" style="max-height:78%;max-width:34%;object-fit:contain;flex-shrink:0;"><span style="color:#ffffff;font-weight:800;font-size:9px;letter-spacing:0.05em;line-height:1.15;text-align:center;">' + tituloEmp + '</span></div>'
+          : '<div style="position:absolute;top:0;left:0;right:0;height:16%;background:' + accent + ';z-index:2;display:flex;align-items:center;justify-content:center;padding:4px 10px;box-sizing:border-box;"><span style="color:#ffffff;font-weight:800;font-size:10px;letter-spacing:0.06em;line-height:1.15;text-align:center;">' + tituloEmp + '</span></div>';
+        var fotoHtml = cfg.mostrar_foto !== false
+          ? (datos.foto
+              ? '<img src="' + escHtml(datos.foto) + '" referrerpolicy="no-referrer" style="position:absolute;left:' + fotoPos.x + '%;top:' + fotoPos.y + '%;width:' + fotoPos.w + '%;height:' + fotoPos.h + '%;object-fit:cover;border-radius:10px;border:2px solid ' + accent + ';background:#f1f5f9;z-index:2;">'
+              : '<div style="position:absolute;left:' + fotoPos.x + '%;top:' + fotoPos.y + '%;width:' + fotoPos.w + '%;height:' + fotoPos.h + '%;border-radius:10px;border:2px solid ' + accent + ';background:#e2e8f0;color:' + accent + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;z-index:2;box-sizing:border-box;">' + escHtml(inicialesGafeteContigo(datos.nombre)) + '</div>')
+          : '';
+        var qrHtml = cfg.mostrar_qr !== false && qrSvg
+          ? '<div style="position:absolute;left:' + qrPos.x + '%;top:' + qrPos.y + '%;width:' + qrPos.w + '%;height:' + qrPos.h + '%;background:#fff;padding:3px;border-radius:6px;border:1px solid #e2e8f0;z-index:2;box-sizing:border-box;">' + qrSvg + '</div>' : '';
+        var nomHtml = cfg.mostrar_nombre !== false
+          ? '<div style="position:absolute;left:' + nomPos.x + '%;top:' + nomPos.y + '%;width:' + nomPos.w + '%;text-align:center;font-weight:800;font-size:' + (nomPos.size || 13) + 'px;color:' + txtColor + ';line-height:1.15;z-index:2;">' + escHtml(datos.nombre || '') + '</div>' : '';
+        var pueHtml = cfg.mostrar_puesto !== false
+          ? '<div style="position:absolute;left:' + puePos.x + '%;top:' + puePos.y + '%;width:' + puePos.w + '%;text-align:center;font-weight:600;font-size:' + (puePos.size || 10) + 'px;color:#475569;line-height:1.15;z-index:2;">' + escHtml(datos.subtitulo || '') + '</div>' : '';
+        var idHtml = cfg.mostrar_id !== false
+          ? '<div style="position:absolute;left:' + idPos.x + '%;top:' + idPos.y + '%;width:' + idPos.w + '%;text-align:center;font-family:monospace;font-weight:700;font-size:' + (idPos.size || 9) + 'px;color:' + accent + ';z-index:2;">' + escHtml(datos.identificador || '') + '</div>' : '';
+        return '<div style="position:relative;width:' + wPx + 'px;height:' + hPx + 'px;background:' + bg + ';font-family:\'Plus Jakarta Sans\',Arial,sans-serif;overflow:hidden;border-radius:10px;box-sizing:border-box;border:1px solid #e2e8f0;text-align:left;">' +
+          headerHtml + '<div style="position:absolute;bottom:0;left:0;right:0;height:5px;background:' + accent + ';z-index:2;"></div>' +
+          fotoHtml + nomHtml + pueHtml + idHtml + qrHtml + '</div>';
+      }
+
+      function construirGafeteReversoContigo(cfg, datos, qrSvg) {
+        var esHoriz = String(cfg.orientacion || 'vertical') === 'horizontal';
+        var wPx = esHoriz ? 340 : 216;
+        var hPx = esHoriz ? 216 : 340;
+        var accent = cfg.accent_color || '#0A4F66';
+        var txtColor = cfg.text_color || '#06384A';
+        var revBg = cfg.reverso_bg_color || '#F4FBFC';
+        var revTitulo = escHtml(cfg.reverso_titulo || 'EN CASO DE EMERGENCIA');
+        var revTexto = escHtml(cfg.reverso_texto || 'Esta credencial es personal e intransferible y propiedad de la empresa. En caso de emergencia o extravío, favor de contactar a Capital Humano / RH de la empresa.');
+        var revTel = escHtml(cfg.reverso_tel_emergencia || '');
+        var sangreRev = cfg.mostrar_tipo_sangre !== false ? tipoSangreGafeteContigo(datos) : '';
+        var aquaRev = cfg.aqua_color || '#7FD4E0';
+        var incluirQr = Boolean(cfg.reverso_qr_emergencia && qrSvg);
+        return '<div style="position:relative;width:' + wPx + 'px;height:' + hPx + 'px;background:' + revBg + ';font-family:\'Plus Jakarta Sans\',Arial,sans-serif;overflow:hidden;border-radius:10px;box-sizing:border-box;border:1px solid #e2e8f0;display:flex;flex-direction:column;text-align:left;">' +
+          '<div style="background:' + accent + ';color:#ffffff;padding:8px 10px;text-align:center;font-size:9px;font-weight:800;letter-spacing:0.06em;">' + revTitulo + '</div>' +
+          '<div style="flex:1;padding:12px;display:flex;flex-direction:column;justify-content:' + (incluirQr ? 'space-between' : 'center') + ';gap:10px;align-items:center;text-align:center;color:' + txtColor + ';">' +
+            '<div style="width:100%;">' +
+              (datos.identificador ? '<div style="font-family:monospace;font-size:10px;font-weight:800;color:' + accent + ';margin-bottom:6px;">' + escHtml(datos.identificador) + '</div>' : '') +
+              '<div style="background:#eef9fb;border:1px solid ' + aquaRev + ';border-radius:10px;padding:8px 6px;margin-bottom:8px;">' +
+                '<div style="font-size:8px;text-transform:uppercase;color:#52707c;font-weight:700;letter-spacing:.05em;">En caso de emergencia notificar a</div>' +
+                '<div style="font-size:11px;font-weight:800;color:' + accent + ';margin-top:2px;">Capital Humano / RH de la empresa</div>' +
+                (revTel ? '<div style="font-size:11px;font-weight:800;color:' + accent + ';margin-top:2px;">' + revTel + '</div>' : '') +
+              '</div>' +
+              (sangreRev ? '<div style="display:flex;align-items:center;justify-content:center;gap:8px;background:' + accent + ';color:#fff;border-radius:10px;padding:7px 6px;margin-bottom:8px;"><span style="font-size:14px;line-height:1;">&#128167;</span><span style="font-size:8px;text-transform:uppercase;font-weight:700;letter-spacing:.06em;">Tipo de sangre</span><span style="font-size:15px;font-weight:800;">' + sangreRev + '</span></div>' : '') +
+              '<p style="font-size:8.5px;line-height:1.4;color:#475569;margin:0;">' + revTexto + '</p>' +
+            '</div>' +
+            (incluirQr
+              ? '<div style="width:84px;height:84px;background:#fff;padding:2px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">' + qrSvg + '</div>'
+              : '<div style="font-size:8px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;">' + escHtml(cfg.titulo_empresa || 'RADIX CORE') + '</div>') +
+          '</div>' +
+          '<div style="height:5px;background:' + accent + ';width:100%;"></div>' +
+        '</div>';
+      }
+
       function renderGafeteCr80() {
         var cont = $('cr80-preview');
         if (!cont || !appState.cache || !appState.cache.colaborador) return;
         var col = appState.cache.colaborador;
+        var perfil = appState.cache.perfil_completo || {};
         var cfg = appState.cache.config_gafete || {};
-        var els = cfg.elementos || {};
-        var horiz = cfg.orientacion === 'horizontal';
-        var numEmp = col.numero_empleado || col.id_persona || '--';
+        var numEmp = String(perfil.numero_empleado || col.numero_empleado || col.id_persona || '--').replace(/^EMP-/i, '');
         var reversoHab = cfg.reverso_habilitado !== false;
 
-        if (!reversoHab && appState.gafeteCara === 'reverso') {
-          appState.gafeteCara = 'frente';
-        }
+        if (!reversoHab && appState.gafeteCara === 'reverso') appState.gafeteCara = 'frente';
         var tabsCara = $('cr80-cara-tabs');
         if (tabsCara) tabsCara.classList.toggle('hidden', !reversoHab);
         if ($('btn-cr80-frente')) $('btn-cr80-frente').classList.toggle('active', appState.gafeteCara !== 'reverso');
         if ($('btn-cr80-reverso')) $('btn-cr80-reverso').classList.toggle('active', appState.gafeteCara === 'reverso');
 
-        cont.className = 'cr80-card' + (horiz ? ' horizontal' : '');
-        cont.style.color = cfg.text_color || '#0f172a';
-        var accent = cfg.accent_color || '#0D3B34';
+        var datos = {
+          nombre: perfil.nombre || col.nombre || '',
+          subtitulo: (perfil.puesto || col.puesto || '') +
+            ((perfil.departamento || col.departamento) ? ' · ' + (perfil.departamento || col.departamento) : ''),
+          identificador: 'No. Emp: ' + numEmp,
+          foto: col.foto || perfil.foto || '',
+          tipo_sangre: perfil.tipo_sangre || col.tipo_sangre || ''
+        };
+        var qrSvg = generarSvgQr(col.qr_payload || col.id_persona);
 
-        if (appState.gafeteCara === 'reverso' && reversoHab) {
-          cont.style.background = cfg.reverso_bg_color || '#f8fafc';
-          var revQr = cfg.reverso_mostrar_qr !== false
-            ? '<div style="width:78px;height:78px;margin:8px auto 0;padding:4px;background:#fff;border-radius:8px;border:1px solid #cbd5e1;">' + generarSvgQr(col.qr_payload || col.id_persona) + '</div>'
-            : '';
-          cont.innerHTML =
-            '<div style="height: 15%; background:' + escHtml(accent) + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
-              '<span>' + escHtml(String(cfg.reverso_titulo || 'EN CASO DE EMERGENCIA').slice(0, 26)) + '</span>' +
-              '<span class="mono">No. Emp: ' + escHtml(numEmp) + '</span>' +
-            '</div>' +
-            '<div style="padding:14px 14px 10px; display:flex; flex-direction:column; justify-content:space-between; height:85%; text-align:center;">' +
-              '<div>' +
-                '<div style="font-size:11px;font-weight:800;color:' + escHtml(accent) + ';margin-bottom:6px;">' + escHtml(cfg.titulo_empresa || (appState.cache.empresa && appState.cache.empresa.nombre) || 'RADIX') + '</div>' +
-                '<p style="margin:0;font-size:10px;line-height:1.45;color:#475569;">' + escHtml(cfg.reverso_texto || 'Esta credencial es personal e intransferible. En caso de extravío reportar de inmediato a Capital Humano.') + '</p>' +
-                revQr +
-              '</div>' +
-              '<div style="border-top:1px solid #cbd5e1;padding-top:8px;">' +
-                '<div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;">Contacto de Emergencia</div>' +
-                '<div class="mono" style="font-size:10px;font-weight:700;color:#0f172a;margin-top:2px;">' + escHtml(cfg.reverso_telefono_emergencia || 'Emergencias 911 · RH') + '</div>' +
-              '</div>' +
-            '</div>';
-        } else {
-          cont.style.background = cfg.bg_color || '#ffffff';
-          var qrBox = els.qr || { x: 31, y: 67, w: 38, h: 26 };
-          var fotoBox = els.foto || { x: 28, y: 19, w: 44, h: 28 };
-          var nomBox = els.nombre || { x: 6, y: 50, w: 88, size: 13 };
-          var pueBox = els.puesto || { x: 6, y: 57, w: 88, size: 10 };
-          var idBox = els.id || { x: 6, y: 62, w: 88, size: 9 };
+        cont.className = '';
+        cont.style.width = 'fit-content';
+        cont.style.maxWidth = '100%';
+        cont.style.margin = '0 auto';
+        cont.style.overflowX = 'auto';
+        cont.innerHTML = appState.gafeteCara === 'reverso' && reversoHab
+          ? construirGafeteReversoContigo(cfg, datos, qrSvg)
+          : (String(cfg.plantilla || 'radix_aqua') === 'clasica'
+              ? construirGafeteClasicaContigo(cfg, datos, qrSvg)
+              : construirGafeteAquaContigo(cfg, datos, qrSvg));
 
-          var html = '<div style="height: 15%; background:' + escHtml(accent) + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
-            '<span>' + escHtml(String(cfg.titulo_empresa || (appState.cache.empresa && appState.cache.empresa.nombre) || 'RADIX').slice(0, 24)) + '</span>' +
-            '<span class="mono">No. Emp: ' + escHtml(numEmp) + '</span>' +
-            '</div>';
-
-          if (cfg.mostrar_foto !== false) {
-            var iniciales = String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('');
-            var fotoInner = col.foto
-              ? '<img src="' + escHtml(col.foto) + '" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" />'
-              : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' + escHtml(iniciales) + '</div>';
-            html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + escHtml(accent) + ';">' + fotoInner + '</div>';
-          }
-
-          if (cfg.mostrar_nombre !== false) {
-            html += '<div style="position:absolute; left:' + nomBox.x + '%; top:' + nomBox.y + '%; width:' + nomBox.w + '%; font-weight:800; font-size:' + (nomBox.size || 13) + 'px; line-height:1.15; text-align:center;">' + escHtml(col.nombre) + '</div>';
-          }
-          if (cfg.mostrar_puesto !== false) {
-            html += '<div style="position:absolute; left:' + pueBox.x + '%; top:' + pueBox.y + '%; width:' + pueBox.w + '%; color:#475569; font-weight:600; font-size:' + (pueBox.size || 10) + 'px; text-align:center;">' + escHtml(col.puesto || col.departamento) + '</div>';
-          }
-          if (cfg.mostrar_id !== false) {
-            html += '<div class="mono" style="position:absolute; left:' + idBox.x + '%; top:' + idBox.y + '%; width:' + idBox.w + '%; color:#64748b; font-size:' + (idBox.size || 9) + 'px; text-align:center;">No. Emp: ' + escHtml(numEmp) + ' · ' + escHtml(col.departamento || '') + '</div>';
-          }
-          if (cfg.mostrar_qr !== false) {
-            html += '<div style="position:absolute; left:' + qrBox.x + '%; top:' + qrBox.y + '%; width:' + qrBox.w + '%; height:' + qrBox.h + '%; padding:4px; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">' +
-              generarSvgQr(col.qr_payload || col.id_persona) + '</div>';
-          }
-          cont.innerHTML = html;
-        }
-
-        $('gaf-id').textContent = numEmp;
-        $('gaf-nombre').textContent = col.nombre || '--';
-        $('gaf-depto').textContent = col.departamento || '--';
-        $('gaf-puesto').textContent = col.puesto || '--';
-        $('gaf-bio').textContent = col.tiene_biometrico ? 'Enrolado (128D)' : 'No enrolado';
-        $('gaf-sync').textContent = appState.cache.sincronizado_en ? appState.cache.sincronizado_en.slice(0, 19).replace('T', ' ') : '--';
       }
-
       function actualizarVisibilidadGafeteContigo() {
         var cfg = (appState.cache && appState.cache.config_gafete) || {};
         var visible = cfg.mostrar_contigo_mi_gafete !== false;
@@ -1429,16 +1478,49 @@
 
         var hist = c.historial_reciente || [];
         var cola = appState.queue || [];
-        var ultimo = cola[0] || hist[0];
+        var fechasTurno = fechasTurnoActualContigo();
+        var marcajesTurno = cola.concat(hist).filter(function(item) {
+          return fechasTurno.indexOf(String(item.fecha || '')) > -1;
+        }).sort(function(a, b) {
+          return (String(b.fecha || '') + String(b.hora || '')).localeCompare(String(a.fecha || '') + String(a.hora || ''));
+        });
+        var ultimo = marcajesTurno[0];
+        if ($('home-resumen-turno')) {
+          $('home-resumen-turno').textContent = (hor.nombre || col.turno || '--') + ' · ' +
+            (hor.hora_entrada || '09:00') + ' – ' + (hor.hora_salida || '18:00');
+        }
+        if ($('home-marcajes-turno')) $('home-marcajes-turno').textContent = String(marcajesTurno.length);
         if ($('home-ultimo-marcaje')) {
-          $('home-ultimo-marcaje').textContent = ultimo ? (ultimo.evento + ' · ' + ultimo.fecha + ' ' + ultimo.hora) : 'Sin registros recientes';
+          $('home-ultimo-marcaje').textContent = ultimo ? (ultimo.evento + ' · ' + ultimo.fecha + ' ' + ultimo.hora) : 'Sin marcajes en este turno';
         }
-        if ($('home-cola-pendiente')) {
-          $('home-cola-pendiente').textContent = cola.length + (cola.length === 1 ? ' pendiente' : ' pendientes');
+        if ($('home-solicitudes-proceso')) {
+          $('home-solicitudes-proceso').textContent = String((c.solicitudes || []).filter(function(sol) {
+            return String(sol.estatus || '').trim().toUpperCase() === 'PENDIENTE';
+          }).length);
         }
-        if ($('home-solicitudes-total')) {
-          $('home-solicitudes-total').textContent = String((c.solicitudes || []).length);
+        if ($('home-por-autorizar')) {
+          $('home-por-autorizar').textContent = String((c.mis_autorizaciones || []).length);
         }
+        if ($('home-pulse-responder')) {
+          $('home-pulse-responder').textContent = String((c.mis_notificaciones_pulse || []).filter(function(msg) {
+            var tipo = String(msg.tipo_seguimiento || '').trim();
+            var estatus = String(msg.estatus || '').trim();
+            return tipo && tipo !== 'Informativo' &&
+              ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
+          }).length);
+        }
+        var totalAvisos = (c.mis_autorizaciones || []).length + (c.mis_notificaciones_pulse || []).filter(function(msg) {
+          var tipo = String(msg.tipo_seguimiento || '').trim();
+          var estatus = String(msg.estatus || '').trim();
+          return tipo && tipo !== 'Informativo' &&
+            ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
+        }).length;
+        if ($('badge-avisos-top')) {
+          $('badge-avisos-top').textContent = totalAvisos > 99 ? '99+' : String(totalAvisos);
+          $('badge-avisos-top').classList.toggle('hidden', totalAvisos === 0);
+        }
+        if ($('home-cola-row')) $('home-cola-row').classList.toggle('hidden', cola.length === 0);
+        if ($('home-cola-pendiente')) $('home-cola-pendiente').textContent = String(cola.length);
         if ($('home-sync-fecha')) {
           $('home-sync-fecha').textContent = c.sincronizado_en ? c.sincronizado_en.slice(0, 16).replace('T', ' ') : '--';
         }
@@ -1547,9 +1629,13 @@
         });
 
         if (dentro) {
-          $('geo-titulo').textContent = 'Dentro de ' + dentro.g.nombre;
+          var modoTxt = dentro.g.modo_geo === 'MIXTO' ? 'Mixto'
+            : dentro.g.modo_geo === 'GPS_ABIERTO' ? 'GPS abierto' : 'Radio fijo';
+          $('geo-titulo').textContent = dentro.g.modo_geo === 'GPS_ABIERTO'
+            ? 'Ubicación abierta · ' + dentro.g.nombre
+            : 'Dentro de ' + dentro.g.nombre;
           $('geo-titulo').style.color = 'var(--radix-emerald)';
-          $('geo-detalle').textContent = 'Modo ' + dentro.g.modo_geo + ' · Radio permitido: ' + dentro.g.radio_m + ' m.';
+          $('geo-detalle').textContent = 'Modo ' + modoTxt + ' · Radio permitido: ' + dentro.g.radio_m + ' m.';
           $('geo-dist').textContent = dentro.dist + ' m';
           appState.gpsEstado = { permitido: true, ubicacion: dentro.g.nombre, distancia_m: dentro.dist };
         } else {
@@ -1643,10 +1729,11 @@
 
       function renderColaOffline() {
         var q = appState.queue || [];
+        if ($('card-cola-offline')) $('card-cola-offline').classList.toggle('hidden', q.length === 0);
         $('cola-resumen').textContent = q.length + (q.length === 1 ? ' marcaje pendiente' : ' marcajes pendientes');
         $('btn-sincronizar-cola').disabled = q.length === 0;
         if (q.length === 0) {
-          $('cola-lista').textContent = 'Todo sincronizado con tu expediente en la nube.';
+          $('cola-lista').textContent = '';
           return;
         }
         $('cola-lista').innerHTML = q.map(function(item) {
@@ -1654,14 +1741,43 @@
         }).join('');
       }
 
+      function fechasTurnoActualContigo() {
+        var hor = (appState.cache && appState.cache.horario_asignado) || {};
+        var aMin = function(h) {
+          var p = String(h || '').split(':');
+          return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+        };
+        var fmt = function(d) {
+          var pad = function(n) { return String(n).padStart(2, '0'); };
+          return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        };
+        var ahora = new Date();
+        var entrada = aMin(hor.hora_entrada || '09:00');
+        var salida = aMin(hor.hora_salida || '18:00');
+        if (salida > entrada) return [fmt(ahora)];
+
+        var inicio = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+        if ((ahora.getHours() * 60 + ahora.getMinutes()) < salida) {
+          inicio.setDate(inicio.getDate() - 1);
+        }
+        var fin = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 1);
+        return [fmt(inicio), fmt(fin)];
+      }
+
       function renderHistorial() {
         var hist = (appState.cache && appState.cache.historial_reciente) || [];
         var cola = (appState.queue || []).map(function(q) {
           return Object.assign({}, q, { sincronizado: false });
         });
-        var todo = cola.concat(hist);
+        var fechasTurno = fechasTurnoActualContigo();
+        var todo = cola.concat(hist).filter(function(m) {
+          return fechasTurno.indexOf(String(m.fecha || '').slice(0, 10)) > -1;
+        }).sort(function(a, b) {
+          return (String(b.fecha || '') + ' ' + String(b.hora || ''))
+            .localeCompare(String(a.fecha || '') + ' ' + String(a.hora || ''));
+        });
         if (todo.length === 0) {
-          $('historial-contenedor').innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Aún no hay marcaciones registradas en tu historial.</p>';
+          $('historial-contenedor').innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Aún no hay marcajes en el turno de hoy.</p>';
           return;
         }
         $('historial-contenedor').innerHTML = todo.slice(0, 40).map(function(m) {
@@ -1737,19 +1853,104 @@
       }
       window.conmutarNotificacionesContigo = conmutarNotificacionesContigo;
 
+      function payloadSesionContigo(extra) {
+        var c = appState.cache || {};
+        return Object.assign({
+          session_token: c.session_token || '',
+          dispositivo_id: c.dispositivo_id || '',
+          token_empresa: c.empresa ? c.empresa.token_empresa : '',
+          correo: c.colaborador ? c.colaborador.correo : '',
+          id_persona: c.colaborador ? c.colaborador.id_persona : ''
+        }, extra || {});
+      }
+
+      function aplicarRespuestaNotificaciones(res, mensaje) {
+        if (res && appState.cache) {
+          if (Array.isArray(res.mis_autorizaciones)) appState.cache.mis_autorizaciones = res.mis_autorizaciones;
+          if (Array.isArray(res.mis_notificaciones_pulse)) appState.cache.mis_notificaciones_pulse = res.mis_notificaciones_pulse;
+          if (res.session_token) appState.cache.session_token = res.session_token;
+          guardarCacheLocal();
+        }
+        renderMisNotificaciones();
+        mostrarToast(mensaje, 'ok');
+      }
+
+      function responderAutorizacionContigo(idSolicitud, accion) {
+        var esAutorizar = accion === 'autorizar';
+        invocarBackend(
+          esAutorizar ? 'contigo_autorizar_solicitud' : 'contigo_rechazar_solicitud',
+          esAutorizar ? 'contigoAutorizarSolicitudServidor' : 'contigoRechazarSolicitudServidor',
+          payloadSesionContigo({ id_solicitud: idSolicitud })
+        ).then(function(res) {
+          aplicarRespuestaNotificaciones(res, esAutorizar ? 'Solicitud autorizada.' : 'Solicitud rechazada.');
+        }).catch(function(err) {
+          mostrarToast((err && err.message) || 'No se pudo responder la solicitud.', 'error');
+        });
+      }
+      window.responderAutorizacionContigo = responderAutorizacionContigo;
+
+      function responderPulseContigo(folio, accion) {
+        invocarBackend('contigo_responder_pulse', 'contigoResponderPulseServidor',
+          payloadSesionContigo({ folio: folio, accion_pulse: accion })
+        ).then(function(res) {
+          aplicarRespuestaNotificaciones(res, 'Respuesta Pulse registrada.');
+        }).catch(function(err) {
+          mostrarToast((err && err.message) || 'No se pudo responder el mensaje Pulse.', 'error');
+        });
+      }
+      window.responderPulseContigo = responderPulseContigo;
+
+      function botonesPulseContigo(x) {
+        if (['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(x.estatus_seguimiento) > -1 ||
+            x.tipo_seguimiento === 'Informativo') return '';
+        var folio = escHtml(x.folio || '');
+        if (x.tipo_seguimiento === 'Autorizar / Rechazar') {
+          return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+            '<button type="button" class="btn btn-primary" onclick="responderPulseContigo(\'' + folio + '\',\'autorizar\')">Autorizar</button>' +
+            '<button type="button" class="btn btn-outline" onclick="responderPulseContigo(\'' + folio + '\',\'rechazar\')">Rechazar</button></div>';
+        }
+        if (x.tipo_seguimiento === 'Confirmar de Enterado') {
+          return '<div style="margin-top:10px;"><button type="button" class="btn btn-primary" onclick="responderPulseContigo(\'' + folio + '\',\'enterado\')">Enterado</button></div>';
+        }
+        if (x.tipo_seguimiento === 'Actividad Realizada') {
+          return '<div style="margin-top:10px;"><button type="button" class="btn btn-primary" onclick="responderPulseContigo(\'' + folio + '\',\'completar\')">Actividad realizada</button></div>';
+        }
+        return '';
+      }
+
       function renderMisNotificaciones() {
         var c = appState.cache || {};
         var a = c.mis_autorizaciones || [];
         $('lista-mis-autorizaciones').innerHTML = a.length
           ? a.map(function(s) {
-              return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">' + escHtml(s.nombre_concepto || s.codigo_evento || 'Solicitud') + '</div><div style="font-size:12px;color:var(--radix-muted);">' + escHtml(s.nombre || '') + ' · ' + escHtml(s.fecha_inicio || '') + ' al ' + escHtml(s.fecha_fin || '') + '</div></div><span class="mono" style="font-size:11px;font-weight:800;">' + escHtml(s.id_solicitud || '') + '</span></div>';
+              var idSol = escHtml(s.id_solicitud || '');
+              return '<div class="list-row" style="align-items:flex-start;"><div style="min-width:0;">' +
+                '<div style="font-weight:700;font-size:13px;">' + escHtml(s.tipo_evento || s.nombre_concepto || s.codigo_evento || 'Solicitud') + '</div>' +
+                '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(s.nombre || '') +
+                (s.departamento ? ' · ' + escHtml(s.departamento) : '') + '</div>' +
+                '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(s.motivo || '') +
+                ' · <span class="mono">' + escHtml(s.fecha_inicio || '') +
+                (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + escHtml(s.fecha_fin) : '') + '</span></div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+                '<button type="button" class="btn btn-primary" onclick="responderAutorizacionContigo(\'' + idSol + '\',\'autorizar\')">Autorizar</button>' +
+                '<button type="button" class="btn btn-outline" onclick="responderAutorizacionContigo(\'' + idSol + '\',\'rechazar\')">Rechazar</button></div>' +
+                '</div><span class="mono" style="font-size:11px;font-weight:800;">' + idSol + '</span></div>';
             }).join('')
           : '<p style="font-size:13px;color:var(--radix-muted);">Sin autorizaciones pendientes.</p>';
 
         var p = c.mis_notificaciones_pulse || [];
         $('lista-mis-pulse').innerHTML = p.length
           ? p.map(function(x) {
-              return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">' + escHtml(x.nombre_proceso || 'Notificación') + '</div><div style="font-size:12px;color:var(--radix-muted);">' + escHtml(x.mensaje_preview || '') + '</div></div><span class="mono" style="font-size:11px;font-weight:800;">' + escHtml(x.estatus_seguimiento || '') + '</span></div>';
+              return '<div class="list-row" style="align-items:flex-start;"><div style="min-width:0;">' +
+                '<div style="font-weight:700;font-size:13px;">' + escHtml(x.nombre_proceso || 'Notificación') + '</div>' +
+                (x.mensaje_preview ? '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(x.mensaje_preview) + '</div>' : '') +
+                '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(x.nombre_origen || '') +
+                (x.fecha ? ' · <span class="mono">' + escHtml(x.fecha) + '</span>' : '') +
+                (x.canal ? ' · ' + escHtml(x.canal) : '') + '</div>' +
+                botonesPulseContigo(x) +
+                '</div><span class="mono" style="font-size:11px;font-weight:800;text-align:right;">' +
+                escHtml(x.estatus_seguimiento || '') + '<br/><span style="color:var(--radix-muted);">#' +
+                escHtml(x.folio || '') + '</span></span></div>';
             }).join('')
           : '<p style="font-size:13px;color:var(--radix-muted);">Sin mensajes Pulse.</p>';
       }
@@ -1762,8 +1963,8 @@
 
         var col = c.colaborador;
         $('hdr-logo-inicial').textContent = String(col.nombre || 'R').trim().slice(0, 1).toUpperCase();
-        $('hdr-nombre-colab').textContent = col.nombre || 'Colaborador';
-        $('hdr-empresa-meta').textContent = (c.empresa ? c.empresa.nombre : '') + ' · ' + (col.puesto || col.departamento || '');
+        $('hdr-nombre-colab').textContent = (c.perfil_completo && c.perfil_completo.nombres) || String(col.nombre || 'Colaborador').trim().split(/\s+/)[0];
+        $('hdr-empresa-meta').textContent = (c.perfil_completo && c.perfil_completo.puesto) || col.puesto || col.departamento || '';
 
         var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
         $('chk-turno-nombre').textContent = hor.nombre;
@@ -1809,7 +2010,7 @@
           tab = 'inicio';
         }
         appState.tab = tab;
-        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'perfil'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'configuracion', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
@@ -2803,8 +3004,8 @@
         <button type="button" class="desktop-nav-btn active" data-tab="inicio">Inicio</button>
         <button type="button" class="desktop-nav-btn" data-tab="checar">Checar</button>
         <button type="button" class="desktop-nav-btn" data-tab="gafete">Mi Gafete</button>
-        <button type="button" class="desktop-nav-btn" data-tab="historial">Historial</button>
-        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button><button type="button" class="desktop-nav-btn" data-tab="notificaciones">Mis notificaciones</button>
+        <button type="button" class="desktop-nav-btn" data-tab="historial">Mis marcajes</button>
+        <button type="button" class="desktop-nav-btn" data-tab="solicitudes">Solicitudes</button>
         <button type="button" class="desktop-nav-btn" data-tab="perfil">Mi Perfil</button>
       </nav>
 
@@ -2813,6 +3014,13 @@
           <span class="dot dot-online" id="hdr-net-dot"></span>
           <span id="hdr-net-text">En línea</span>
         </span>
+        <button type="button" id="btn-avisos-top" data-tab="notificaciones" aria-label="Mis notificaciones" title="Mis notificaciones" style="position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="badge-avisos-top" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;">0</span>
+        </button>
+        <button type="button" id="btn-config-top" data-tab="configuracion" aria-label="Configuración" title="Configuración" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
+        </button>
         <button type="button" id="btn-sync-top" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
           Sincronizar
         </button>
@@ -2822,7 +3030,7 @@
     <main class="main-content">
       <!-- TAB 0: INICIO (PANTALLA DE BIENVENIDA Y RESUMEN) -->
       <section id="tab-inicio" class="grid-2">
-        <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; order: 2;">
           <div class="card" style="background: linear-gradient(135deg, #0d2b3e 0%, #164461 100%); color: #ffffff; border: none;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
               <div>
@@ -2844,44 +3052,39 @@
             </div>
           </div>
 
-          <div class="card">
-            <div class="section-kicker" style="margin-bottom: 10px;">Accesos Rápidos</div>
-            <div class="home-actions-grid">
-              <button type="button" class="home-action-card" data-tab="checar">
-                <span style="font-size: 14px; font-weight: 800; color: var(--radix-emerald);">Registrar Asistencia</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Marcaje GPS, geocerca y biometría</span>
-              </button>
-              <button type="button" id="home-card-gafete" class="home-action-card" data-tab="gafete">
-                <span style="font-size: 14px; font-weight: 800; color: var(--radix-petrol);">Mi Gafete Digital</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Credencial frente/reverso y QR</span>
-              </button>
-              <button type="button" class="home-action-card" data-tab="perfil">
-                <span style="font-size: 14px; font-weight: 800; color: var(--radix-ink);">Mi Perfil Laboral</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Expediente e historia laboral</span>
-              </button>
-              <button type="button" class="home-action-card" data-tab="solicitudes">
-                <span style="font-size: 14px; font-weight: 800; color: #4f46e5;">Mis Solicitudes</span>
-                <span style="font-size: 11px; color: var(--radix-muted);">Permisos, vacaciones e incidencias</span>
-              </button>
-            </div>
-          </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; order: 1;">
           <div class="card">
             <div class="section-kicker">Resumen de Hoy</div>
-            <h3 style="margin: 6px 0 12px; font-size: 16px;">Actividad y Sincronización</h3>
+            <h3 style="margin: 6px 0 12px; font-size: 16px;">Actividad de hoy</h3>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Turno de hoy</span>
+              <span id="home-resumen-turno" style="font-weight: 700; text-align: right; font-size: 13px;">--</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Marcajes del turno</span>
+              <span id="home-marcajes-turno" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
             <div class="list-row">
               <span style="color: var(--radix-muted); font-size: 13px;">Último marcaje</span>
-              <span id="home-ultimo-marcaje" style="font-weight: 700; text-align: right; font-size: 13px;">Sin registros recientes</span>
+              <span id="home-ultimo-marcaje" style="font-weight: 700; text-align: right; font-size: 13px;">Sin marcajes en este turno</span>
             </div>
             <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Cola offline local</span>
-              <span id="home-cola-pendiente" class="mono" style="font-weight: 700; font-size: 13px;">0 pendientes</span>
+              <span style="color: var(--radix-muted); font-size: 13px;">Solicitudes en proceso</span>
+              <span id="home-solicitudes-proceso" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
             </div>
             <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Solicitudes registradas</span>
-              <span id="home-solicitudes-total" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+              <span style="color: var(--radix-muted); font-size: 13px;">Por autorizar</span>
+              <span id="home-por-autorizar" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
+            <div class="list-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Mensajes Pulse por responder</span>
+              <span id="home-pulse-responder" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
+            </div>
+            <div class="list-row hidden" id="home-cola-row">
+              <span style="color: var(--radix-muted); font-size: 13px;">Marcajes por sincronizar</span>
+              <span id="home-cola-pendiente" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
             </div>
             <div class="list-row">
               <span style="color: var(--radix-muted); font-size: 13px;">Última actualización</span>
@@ -2984,14 +3187,14 @@
             <div id="contigo-map"></div>
           </div>
 
-          <div class="card" id="card-cola-offline">
+          <div class="card hidden" id="card-cola-offline">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
               <div>
-                <div class="section-kicker">Cola Local Offline</div>
+                <div class="section-kicker">Marcajes por sincronizar</div>
                 <div id="cola-resumen" style="font-size: 14px; font-weight: 700; margin-top: 3px;">0 marcajes pendientes</div>
               </div>
               <button type="button" id="btn-sincronizar-cola" class="btn btn-primary" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
-                Enviar ahora
+                Enviar marcajes
               </button>
             </div>
             <div id="cola-lista" style="margin-top: 8px; font-size: 12px; color: var(--radix-muted);">
@@ -3003,7 +3206,7 @@
 
       <!-- TAB 2: MI GAFETE DIGITAL + QR PARA KIOSCO -->
       <section id="tab-gafete" class="hidden">
-        <div class="grid-2">
+        <div class="grid-2" style="max-width: 520px; margin: 0 auto; grid-template-columns: 1fr;">
           <div class="card" style="text-align: center;">
             <div class="section-kicker" style="margin-bottom: 10px;">Credencial Digital CR80 (Offline)</div>
             <div id="cr80-cara-tabs" class="cara-toggle">
@@ -3016,16 +3219,6 @@
             </div>
           </div>
 
-          <div class="card">
-            <div class="section-kicker">Datos de Vinculación Local</div>
-            <h3 style="margin: 6px 0 12px; font-size: 16px;">Identidad del Colaborador</h3>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">No. Empleado</span><span id="gaf-id" class="mono" style="font-weight: 700;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Nombre</span><span id="gaf-nombre" style="font-weight: 700; text-align: right;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Departamento</span><span id="gaf-depto" style="font-weight: 600; text-align: right;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Puesto</span><span id="gaf-puesto" style="font-weight: 600; text-align: right;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Biometría 128D</span><span id="gaf-bio" style="font-weight: 700;">--</span></div>
-            <div class="list-row"><span style="color: var(--radix-muted); font-size: 13px;">Última sincronización</span><span id="gaf-sync" class="mono" style="font-size: 12px;">--</span></div>
-          </div>
         </div>
       </section>
 
@@ -3034,8 +3227,8 @@
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
             <div>
-              <div class="section-kicker">Registro Personal de Marcajes</div>
-              <h3 style="margin: 4px 0 0; font-size: 16px;">Últimos pases sincronizados y locales</h3>
+              <div class="section-kicker">Mis marcajes</div>
+              <h3 style="margin: 4px 0 0; font-size: 16px;">Marcajes del turno actual</h3>
             </div>
           </div>
           <div id="historial-contenedor"></div>
@@ -3081,22 +3274,27 @@
               <div id="lista-solicitudes" style="margin-top: 8px;"></div>
             </div>
 
-            <div class="card">
-              <div class="section-kicker">Dispositivo &amp; Sesión</div>
-              <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
-                Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
-              </p>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App PWA</button>
-                <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar Sesión en Dispositivo</button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       <section id="tab-notificaciones" class="hidden"><div class="card"><div class="section-kicker">Mis notificaciones</div><div style="display:flex;gap:8px;margin:12px 0;"><button type="button" class="btn btn-primary" onclick="conmutarNotificacionesContigo('aut')">Autorizaciones</button><button type="button" class="btn btn-outline" onclick="conmutarNotificacionesContigo('pulse')">Mensajes Pulse</button></div><div id="lista-mis-autorizaciones"></div><div id="lista-mis-pulse" class="hidden"></div></div></section>
       <!-- TAB 5: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
+<!-- TAB CONFIGURACIÓN -->
+      <section id="tab-configuracion" class="hidden">
+        <div class="card" style="max-width: 640px; margin: 0 auto;">
+          <div class="section-kicker">Configuración</div>
+          <h3 style="margin: 6px 0 12px; font-size: 16px;">Dispositivo y sesión</h3>
+          <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
+            Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App</button>
+            <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar sesión en este dispositivo</button>
+          </div>
+        </div>
+      </section>
+
       <section id="tab-perfil" class="hidden">
         <div class="grid-2">
           <div class="card">
@@ -3142,12 +3340,11 @@
         <span>Mi Gafete</span>
       </button>
       <button type="button" class="nav-btn" data-tab="historial">
-        <span>Historial</span>
+        <span>Mis marcajes</span>
       </button>
       <button type="button" class="nav-btn" data-tab="solicitudes">
         <span>Solicitudes</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="notificaciones"><span>Notificaciones</span></button><button type="button" class="nav-btn" data-tab="perfil">
+      </button><button type="button" class="nav-btn" data-tab="perfil">
         <span>Mi Perfil</span>
       </button>
     </nav>
@@ -3399,94 +3596,158 @@
         return '\x3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + cells + ' ' + cells + '" style="width:100%;height:100%;display:block;background:#fff;">' + rects + '\x3C/svg>';
       }
 
+      function inicialesGafeteContigo(nombre) {
+        return String(nombre || 'R').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+          .map(function(p) { return p[0].toUpperCase(); }).join('') || 'R';
+      }
+
+      function tipoSangreGafeteContigo(datos) {
+        var t = String((datos && (datos.tipo_sangre || datos.tipoSangre)) || '').trim().toUpperCase().replace(/\s+/g, '');
+        return ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].indexOf(t) > -1 ? t : '';
+      }
+
+      function construirGafeteAquaContigo(cfg, datos, qrSvg) {
+        var esHoriz = String(cfg.orientacion || 'vertical') === 'horizontal';
+        var wPx = esHoriz ? 340 : 216;
+        var hPx = esHoriz ? 216 : 340;
+        var bg = cfg.bg_color || '#F4FBFC';
+        var accent = cfg.accent_color || '#0A4F66';
+        var aqua = cfg.aqua_color || '#7FD4E0';
+        var txtColor = cfg.text_color || '#06384A';
+        var tituloEmp = escHtml(cfg.titulo_empresa || 'RADIX CORE RH');
+        var fotoHtml = cfg.mostrar_foto !== false
+          ? (datos.foto
+              ? '<img src="' + escHtml(datos.foto) + '" referrerpolicy="no-referrer" style="width:' + (esHoriz ? 74 : 96) + 'px;height:' + (esHoriz ? 92 : ((cfg.mostrar_qr !== false && qrSvg) ? 104 : 132)) + 'px;object-fit:cover;object-position:center top;border-radius:16px;border:3px solid ' + aqua + ';background:#e6f6f9;box-shadow:0 4px 14px rgba(10,79,102,.18);">'
+              : '<div style="width:' + (esHoriz ? 74 : 96) + 'px;height:' + (esHoriz ? 92 : ((cfg.mostrar_qr !== false && qrSvg) ? 104 : 132)) + 'px;border-radius:16px;border:3px solid ' + aqua + ';background:linear-gradient(160deg,#e6f6f9,' + aqua + ');color:' + accent + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;box-shadow:0 4px 14px rgba(10,79,102,.18);box-sizing:border-box;">' + escHtml(inicialesGafeteContigo(datos.nombre)) + '</div>')
+          : '';
+        var qrHtml = cfg.mostrar_qr !== false && qrSvg
+          ? '<div style="width:' + (esHoriz ? 62 : 76) + 'px;height:' + (esHoriz ? 62 : 76) + 'px;background:#fff;padding:4px;border-radius:10px;border:1px solid ' + aqua + ';box-sizing:border-box;">' + qrSvg + '</div>'
+          : '';
+        return '<div style="position:relative;width:' + wPx + 'px;height:' + hPx + 'px;background:linear-gradient(165deg,' + bg + ' 55%,' + aqua + '33 100%);font-family:\'Plus Jakarta Sans\',Arial,sans-serif;overflow:hidden;border-radius:14px;box-sizing:border-box;border:1px solid ' + aqua + ';display:flex;flex-direction:column;text-align:left;">' +
+          '<div style="position:absolute;top:-34px;right:-34px;width:110px;height:110px;border-radius:50%;background:' + aqua + ';opacity:.35;"></div>' +
+          '<div style="position:relative;background:linear-gradient(100deg,' + accent + ',' + accent + ' 62%,' + aqua + ');color:#fff;padding:' + (esHoriz ? '7px 12px' : '10px 12px') + ';display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;">' +
+            (cfg.logo_url ? '<img src="' + escHtml(cfg.logo_url) + '" referrerpolicy="no-referrer" style="max-height:30px;max-width:38%;object-fit:contain;flex-shrink:0;">' : '<span style="font-size:16px;line-height:1;">&#127793;</span>') +
+            '<span style="font-weight:800;font-size:11px;letter-spacing:.07em;line-height:1.15;text-align:center;">' + tituloEmp + '</span>' +
+          '</div>' +
+          '<div style="position:relative;flex:1;display:flex;' + (esHoriz ? 'flex-direction:row;align-items:center;gap:14px;padding:10px 16px;' : 'flex-direction:column;align-items:center;justify-content:' + (qrHtml ? 'flex-start' : 'center') + ';padding:14px 14px 10px;') + 'box-sizing:border-box;">' +
+            fotoHtml +
+            '<div style="display:flex;flex-direction:column;align-items:' + (esHoriz ? 'flex-start' : 'center') + ';text-align:' + (esHoriz ? 'left' : 'center') + ';gap:3px;' + (esHoriz ? 'flex:1;min-width:0;' : 'margin-top:10px;width:100%;') + '">' +
+              (cfg.mostrar_nombre !== false ? '<div style="font-weight:800;font-size:' + (esHoriz ? 15 : 16) + 'px;color:' + txtColor + ';line-height:1.15;text-transform:uppercase;">' + escHtml(datos.nombre || '') + '</div>' : '') +
+              '<div style="display:flex;align-items:center;gap:6px;width:72%;margin:2px 0;"><span style="flex:1;height:1px;background:' + aqua + ';"></span><span style="width:5px;height:5px;border-radius:50%;background:' + accent + ';"></span><span style="flex:1;height:1px;background:' + aqua + ';"></span></div>' +
+              (cfg.mostrar_puesto !== false ? '<div style="font-weight:600;font-size:10.5px;color:' + accent + ';line-height:1.2;">' + escHtml(datos.subtitulo || '') + '</div>' : '') +
+            '</div>' +
+            (qrHtml ? '<div style="' + (esHoriz ? '' : 'margin-top:auto;padding-top:8px;') + 'display:flex;flex-direction:column;align-items:center;gap:3px;">' + qrHtml + '<span style="font-size:7.5px;font-weight:700;letter-spacing:.08em;color:' + accent + ';text-transform:uppercase;">Identificación</span></div>' : '') +
+          '</div>' +
+          '<div style="min-height:30px;background:linear-gradient(90deg,' + accent + ',' + aqua + ');color:#fff;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:800;font-size:11px;letter-spacing:.04em;padding:4px 8px;box-sizing:border-box;">' + (cfg.mostrar_id !== false ? escHtml(datos.identificador || '') : '') + '</div>' +
+        '</div>';
+      }
+
+      function construirGafeteClasicaContigo(cfg, datos, qrSvg) {
+        var esHoriz = String(cfg.orientacion || 'vertical') === 'horizontal';
+        var wPx = esHoriz ? 340 : 216;
+        var hPx = esHoriz ? 216 : 340;
+        var el = cfg.elementos || {};
+        var fotoPos = el.foto || { x: 28, y: 19, w: 44, h: 28 };
+        var qrPos = el.qr || { x: 31, y: 67, w: 38, h: 26 };
+        var nomPos = el.nombre || { x: 6, y: 50, w: 88, size: 13 };
+        var puePos = el.puesto || { x: 6, y: 57, w: 88, size: 10 };
+        var idPos = el.id || { x: 6, y: 62, w: 88, size: 9 };
+        var bg = cfg.bg_color || '#FFFFFF';
+        var accent = cfg.accent_color || '#0D2B3E';
+        var txtColor = cfg.text_color || '#0F172A';
+        var tituloEmp = escHtml(cfg.titulo_empresa || 'CREDENCIAL DE COLABORADOR');
+        var headerHtml = cfg.logo_url
+          ? '<div style="position:absolute;top:0;left:0;right:0;height:16%;background:' + accent + ';z-index:2;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 10px;box-sizing:border-box;"><img src="' + escHtml(cfg.logo_url) + '" referrerpolicy="no-referrer" style="max-height:78%;max-width:34%;object-fit:contain;flex-shrink:0;"><span style="color:#ffffff;font-weight:800;font-size:9px;letter-spacing:0.05em;line-height:1.15;text-align:center;">' + tituloEmp + '</span></div>'
+          : '<div style="position:absolute;top:0;left:0;right:0;height:16%;background:' + accent + ';z-index:2;display:flex;align-items:center;justify-content:center;padding:4px 10px;box-sizing:border-box;"><span style="color:#ffffff;font-weight:800;font-size:10px;letter-spacing:0.06em;line-height:1.15;text-align:center;">' + tituloEmp + '</span></div>';
+        var fotoHtml = cfg.mostrar_foto !== false
+          ? (datos.foto
+              ? '<img src="' + escHtml(datos.foto) + '" referrerpolicy="no-referrer" style="position:absolute;left:' + fotoPos.x + '%;top:' + fotoPos.y + '%;width:' + fotoPos.w + '%;height:' + fotoPos.h + '%;object-fit:cover;border-radius:10px;border:2px solid ' + accent + ';background:#f1f5f9;z-index:2;">'
+              : '<div style="position:absolute;left:' + fotoPos.x + '%;top:' + fotoPos.y + '%;width:' + fotoPos.w + '%;height:' + fotoPos.h + '%;border-radius:10px;border:2px solid ' + accent + ';background:#e2e8f0;color:' + accent + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;z-index:2;box-sizing:border-box;">' + escHtml(inicialesGafeteContigo(datos.nombre)) + '</div>')
+          : '';
+        var qrHtml = cfg.mostrar_qr !== false && qrSvg
+          ? '<div style="position:absolute;left:' + qrPos.x + '%;top:' + qrPos.y + '%;width:' + qrPos.w + '%;height:' + qrPos.h + '%;background:#fff;padding:3px;border-radius:6px;border:1px solid #e2e8f0;z-index:2;box-sizing:border-box;">' + qrSvg + '</div>' : '';
+        var nomHtml = cfg.mostrar_nombre !== false
+          ? '<div style="position:absolute;left:' + nomPos.x + '%;top:' + nomPos.y + '%;width:' + nomPos.w + '%;text-align:center;font-weight:800;font-size:' + (nomPos.size || 13) + 'px;color:' + txtColor + ';line-height:1.15;z-index:2;">' + escHtml(datos.nombre || '') + '</div>' : '';
+        var pueHtml = cfg.mostrar_puesto !== false
+          ? '<div style="position:absolute;left:' + puePos.x + '%;top:' + puePos.y + '%;width:' + puePos.w + '%;text-align:center;font-weight:600;font-size:' + (puePos.size || 10) + 'px;color:#475569;line-height:1.15;z-index:2;">' + escHtml(datos.subtitulo || '') + '</div>' : '';
+        var idHtml = cfg.mostrar_id !== false
+          ? '<div style="position:absolute;left:' + idPos.x + '%;top:' + idPos.y + '%;width:' + idPos.w + '%;text-align:center;font-family:monospace;font-weight:700;font-size:' + (idPos.size || 9) + 'px;color:' + accent + ';z-index:2;">' + escHtml(datos.identificador || '') + '</div>' : '';
+        return '<div style="position:relative;width:' + wPx + 'px;height:' + hPx + 'px;background:' + bg + ';font-family:\'Plus Jakarta Sans\',Arial,sans-serif;overflow:hidden;border-radius:10px;box-sizing:border-box;border:1px solid #e2e8f0;text-align:left;">' +
+          headerHtml + '<div style="position:absolute;bottom:0;left:0;right:0;height:5px;background:' + accent + ';z-index:2;"></div>' +
+          fotoHtml + nomHtml + pueHtml + idHtml + qrHtml + '</div>';
+      }
+
+      function construirGafeteReversoContigo(cfg, datos, qrSvg) {
+        var esHoriz = String(cfg.orientacion || 'vertical') === 'horizontal';
+        var wPx = esHoriz ? 340 : 216;
+        var hPx = esHoriz ? 216 : 340;
+        var accent = cfg.accent_color || '#0A4F66';
+        var txtColor = cfg.text_color || '#06384A';
+        var revBg = cfg.reverso_bg_color || '#F4FBFC';
+        var revTitulo = escHtml(cfg.reverso_titulo || 'EN CASO DE EMERGENCIA');
+        var revTexto = escHtml(cfg.reverso_texto || 'Esta credencial es personal e intransferible y propiedad de la empresa. En caso de emergencia o extravío, favor de contactar a Capital Humano / RH de la empresa.');
+        var revTel = escHtml(cfg.reverso_tel_emergencia || '');
+        var sangreRev = cfg.mostrar_tipo_sangre !== false ? tipoSangreGafeteContigo(datos) : '';
+        var aquaRev = cfg.aqua_color || '#7FD4E0';
+        var incluirQr = Boolean(cfg.reverso_qr_emergencia && qrSvg);
+        return '<div style="position:relative;width:' + wPx + 'px;height:' + hPx + 'px;background:' + revBg + ';font-family:\'Plus Jakarta Sans\',Arial,sans-serif;overflow:hidden;border-radius:10px;box-sizing:border-box;border:1px solid #e2e8f0;display:flex;flex-direction:column;text-align:left;">' +
+          '<div style="background:' + accent + ';color:#ffffff;padding:8px 10px;text-align:center;font-size:9px;font-weight:800;letter-spacing:0.06em;">' + revTitulo + '</div>' +
+          '<div style="flex:1;padding:12px;display:flex;flex-direction:column;justify-content:' + (incluirQr ? 'space-between' : 'center') + ';gap:10px;align-items:center;text-align:center;color:' + txtColor + ';">' +
+            '<div style="width:100%;">' +
+              (datos.identificador ? '<div style="font-family:monospace;font-size:10px;font-weight:800;color:' + accent + ';margin-bottom:6px;">' + escHtml(datos.identificador) + '</div>' : '') +
+              '<div style="background:#eef9fb;border:1px solid ' + aquaRev + ';border-radius:10px;padding:8px 6px;margin-bottom:8px;">' +
+                '<div style="font-size:8px;text-transform:uppercase;color:#52707c;font-weight:700;letter-spacing:.05em;">En caso de emergencia notificar a</div>' +
+                '<div style="font-size:11px;font-weight:800;color:' + accent + ';margin-top:2px;">Capital Humano / RH de la empresa</div>' +
+                (revTel ? '<div style="font-size:11px;font-weight:800;color:' + accent + ';margin-top:2px;">' + revTel + '</div>' : '') +
+              '</div>' +
+              (sangreRev ? '<div style="display:flex;align-items:center;justify-content:center;gap:8px;background:' + accent + ';color:#fff;border-radius:10px;padding:7px 6px;margin-bottom:8px;"><span style="font-size:14px;line-height:1;">&#128167;</span><span style="font-size:8px;text-transform:uppercase;font-weight:700;letter-spacing:.06em;">Tipo de sangre</span><span style="font-size:15px;font-weight:800;">' + sangreRev + '</span></div>' : '') +
+              '<p style="font-size:8.5px;line-height:1.4;color:#475569;margin:0;">' + revTexto + '</p>' +
+            '</div>' +
+            (incluirQr
+              ? '<div style="width:84px;height:84px;background:#fff;padding:2px;border:1px solid #cbd5e1;border-radius:6px;box-sizing:border-box;">' + qrSvg + '</div>'
+              : '<div style="font-size:8px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;">' + escHtml(cfg.titulo_empresa || 'RADIX CORE') + '</div>') +
+          '</div>' +
+          '<div style="height:5px;background:' + accent + ';width:100%;"></div>' +
+        '</div>';
+      }
+
       function renderGafeteCr80() {
         var cont = $('cr80-preview');
         if (!cont || !appState.cache || !appState.cache.colaborador) return;
         var col = appState.cache.colaborador;
+        var perfil = appState.cache.perfil_completo || {};
         var cfg = appState.cache.config_gafete || {};
-        var els = cfg.elementos || {};
-        var horiz = cfg.orientacion === 'horizontal';
-        var numEmp = col.numero_empleado || col.id_persona || '--';
+        var numEmp = String(perfil.numero_empleado || col.numero_empleado || col.id_persona || '--').replace(/^EMP-/i, '');
         var reversoHab = cfg.reverso_habilitado !== false;
 
-        if (!reversoHab && appState.gafeteCara === 'reverso') {
-          appState.gafeteCara = 'frente';
-        }
+        if (!reversoHab && appState.gafeteCara === 'reverso') appState.gafeteCara = 'frente';
         var tabsCara = $('cr80-cara-tabs');
         if (tabsCara) tabsCara.classList.toggle('hidden', !reversoHab);
         if ($('btn-cr80-frente')) $('btn-cr80-frente').classList.toggle('active', appState.gafeteCara !== 'reverso');
         if ($('btn-cr80-reverso')) $('btn-cr80-reverso').classList.toggle('active', appState.gafeteCara === 'reverso');
 
-        cont.className = 'cr80-card' + (horiz ? ' horizontal' : '');
-        cont.style.color = cfg.text_color || '#0f172a';
+        var datos = {
+          nombre: perfil.nombre || col.nombre || '',
+          subtitulo: (perfil.puesto || col.puesto || '') +
+            ((perfil.departamento || col.departamento) ? ' · ' + (perfil.departamento || col.departamento) : ''),
+          identificador: 'No. Emp: ' + numEmp,
+          foto: col.foto || perfil.foto || '',
+          tipo_sangre: perfil.tipo_sangre || col.tipo_sangre || ''
+        };
+        var qrSvg = generarSvgQr(col.qr_payload || col.id_persona);
 
-        if (appState.gafeteCara === 'reverso' && reversoHab) {
-          cont.style.background = cfg.reverso_bg_color || '#f8fafc';
-          var revQr = cfg.reverso_mostrar_qr !== false
-            ? '<div style="width:78px;height:78px;margin:8px auto 0;padding:4px;background:#fff;border-radius:8px;border:1px solid #cbd5e1;">' + generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>'
-            : '';
-          cont.innerHTML =
-            '<div style="height: 15%; background:' + (cfg.accent_color || '#0d2b3e') + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
-              '<span>' + String(cfg.reverso_titulo || 'EN CASO DE EMERGENCIA').slice(0, 26) + '</span>' +
-              '<span class="mono">No. Emp: ' + numEmp + '</span>' +
-            '</div>' +
-            '<div style="padding:14px 14px 10px; display:flex; flex-direction:column; justify-content:space-between; height:85%; text-align:center;">' +
-              '<div>' +
-                '<div style="font-size:11px;font-weight:800;color:' + (cfg.accent_color || '#0d2b3e') + ';margin-bottom:6px;">' + String(cfg.titulo_empresa || appState.cache.empresa.nombre || 'RADIX') + '</div>' +
-                '<p style="margin:0;font-size:10px;line-height:1.45;color:#475569;">' + String(cfg.reverso_texto || 'Esta credencial es personal e intransferible. En caso de extravío reportar de inmediato a Capital Humano.') + '</p>' +
-                revQr +
-              '</div>' +
-              '<div style="border-top:1px solid #cbd5e1;padding-top:8px;">' +
-                '<div style="font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;">Contacto de Emergencia</div>' +
-                '<div class="mono" style="font-size:10px;font-weight:700;color:#0f172a;margin-top:2px;">' + String(cfg.reverso_telefono_emergencia || 'Emergencias 911 · RH') + '</div>' +
-              '</div>' +
-            '</div>';
-        } else {
-          cont.style.background = cfg.bg_color || '#ffffff';
-          var qrBox = els.qr || { x: 31, y: 67, w: 38, h: 26 };
-          var fotoBox = els.foto || { x: 28, y: 19, w: 44, h: 28 };
-          var nomBox = els.nombre || { x: 6, y: 50, w: 88, size: 13 };
-          var pueBox = els.puesto || { x: 6, y: 57, w: 88, size: 10 };
-          var idBox = els.id || { x: 6, y: 62, w: 88, size: 9 };
+        cont.className = '';
+        cont.style.width = 'fit-content';
+        cont.style.maxWidth = '100%';
+        cont.style.margin = '0 auto';
+        cont.style.overflowX = 'auto';
+        cont.innerHTML = appState.gafeteCara === 'reverso' && reversoHab
+          ? construirGafeteReversoContigo(cfg, datos, qrSvg)
+          : (String(cfg.plantilla || 'radix_aqua') === 'clasica'
+              ? construirGafeteClasicaContigo(cfg, datos, qrSvg)
+              : construirGafeteAquaContigo(cfg, datos, qrSvg));
 
-          var html = '<div style="height: 15%; background:' + (cfg.accent_color || '#0d2b3e') + '; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10px; font-weight:800; letter-spacing:0.04em;">' +
-            '<span>' + String(cfg.titulo_empresa || appState.cache.empresa.nombre || 'RADIX').slice(0, 24) + '</span>' +
-            '<span class="mono">No. Emp: ' + numEmp + '</span>' +
-            '</div>';
-
-          if (cfg.mostrar_foto !== false) {
-            var fotoInner = col.foto
-              ? '<img src="' + col.foto + '" alt="" style="width:100%;height:100%;object-fit:cover;" />'
-              : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#334155;font-weight:800;font-size:18px;">' +
-                String(col.nombre || 'R').split(' ').map(function(p) { return p[0] || ''; }).slice(0, 2).join('') + '</div>';
-            html += '<div style="position:absolute; left:' + fotoBox.x + '%; top:' + fotoBox.y + '%; width:' + fotoBox.w + '%; height:' + fotoBox.h + '%; border-radius:12px; overflow:hidden; border:2px solid ' + (cfg.accent_color || '#0d2b3e') + ';">' + fotoInner + '</div>';
-          }
-
-          if (cfg.mostrar_nombre !== false) {
-            html += '<div style="position:absolute; left:' + nomBox.x + '%; top:' + nomBox.y + '%; width:' + nomBox.w + '%; font-weight:800; font-size:' + (nomBox.size || 13) + 'px; line-height:1.15; text-align:center;">' + col.nombre + '</div>';
-          }
-          if (cfg.mostrar_puesto !== false) {
-            html += '<div style="position:absolute; left:' + pueBox.x + '%; top:' + pueBox.y + '%; width:' + pueBox.w + '%; color:#475569; font-weight:600; font-size:' + (pueBox.size || 10) + 'px; text-align:center;">' + (col.puesto || col.departamento) + '</div>';
-          }
-          if (cfg.mostrar_id !== false) {
-            html += '<div class="mono" style="position:absolute; left:' + idBox.x + '%; top:' + idBox.y + '%; width:' + idBox.w + '%; color:#64748b; font-size:' + (idBox.size || 9) + 'px; text-align:center;">No. Emp: ' + numEmp + ' · ' + (col.departamento || '') + '</div>';
-          }
-          if (cfg.mostrar_qr !== false) {
-            html += '<div style="position:absolute; left:' + qrBox.x + '%; top:' + qrBox.y + '%; width:' + qrBox.w + '%; height:' + qrBox.h + '%; padding:4px; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">' +
-              generarSvgQr(col.qr_payload || col.id_persona, 120) + '</div>';
-          }
-          cont.innerHTML = html;
-        }
-
-        // Llenar panel de datos identidad
-        $('gaf-id').textContent = numEmp;
-        $('gaf-nombre').textContent = col.nombre;
-        $('gaf-depto').textContent = col.departamento || '--';
-        $('gaf-puesto').textContent = col.puesto || '--';
-        $('gaf-bio').textContent = col.tiene_biometrico ? 'Enrolado (128D)' : 'No enrolado';
-        $('gaf-sync').textContent = appState.cache.sincronizado_en ? appState.cache.sincronizado_en.slice(0, 19).replace('T', ' ') : '--';
       }
-
       function actualizarVisibilidadGafeteContigo() {
         var cfg = (appState.cache && appState.cache.config_gafete) || {};
         var visible = cfg.mostrar_contigo_mi_gafete !== false;
@@ -3522,16 +3783,49 @@
 
         var hist = c.historial_reciente || [];
         var cola = appState.queue || [];
-        var ultimo = cola[0] || hist[0];
+        var fechasTurno = fechasTurnoActualContigo();
+        var marcajesTurno = cola.concat(hist).filter(function(item) {
+          return fechasTurno.indexOf(String(item.fecha || '')) > -1;
+        }).sort(function(a, b) {
+          return (String(b.fecha || '') + String(b.hora || '')).localeCompare(String(a.fecha || '') + String(a.hora || ''));
+        });
+        var ultimo = marcajesTurno[0];
+        if ($('home-resumen-turno')) {
+          $('home-resumen-turno').textContent = (hor.nombre || col.turno || '--') + ' · ' +
+            (hor.hora_entrada || '09:00') + ' – ' + (hor.hora_salida || '18:00');
+        }
+        if ($('home-marcajes-turno')) $('home-marcajes-turno').textContent = String(marcajesTurno.length);
         if ($('home-ultimo-marcaje')) {
-          $('home-ultimo-marcaje').textContent = ultimo ? (ultimo.evento + ' · ' + ultimo.fecha + ' ' + ultimo.hora) : 'Sin registros recientes';
+          $('home-ultimo-marcaje').textContent = ultimo ? (ultimo.evento + ' · ' + ultimo.fecha + ' ' + ultimo.hora) : 'Sin marcajes en este turno';
         }
-        if ($('home-cola-pendiente')) {
-          $('home-cola-pendiente').textContent = cola.length + (cola.length === 1 ? ' pendiente' : ' pendientes');
+        if ($('home-solicitudes-proceso')) {
+          $('home-solicitudes-proceso').textContent = String((c.solicitudes || []).filter(function(sol) {
+            return String(sol.estatus || '').trim().toUpperCase() === 'PENDIENTE';
+          }).length);
         }
-        if ($('home-solicitudes-total')) {
-          $('home-solicitudes-total').textContent = String((c.solicitudes || []).length);
+        if ($('home-por-autorizar')) {
+          $('home-por-autorizar').textContent = String((c.mis_autorizaciones || []).length);
         }
+        if ($('home-pulse-responder')) {
+          $('home-pulse-responder').textContent = String((c.mis_notificaciones_pulse || []).filter(function(msg) {
+            var tipo = String(msg.tipo_seguimiento || '').trim();
+            var estatus = String(msg.estatus || '').trim();
+            return tipo && tipo !== 'Informativo' &&
+              ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
+          }).length);
+        }
+        var totalAvisos = (c.mis_autorizaciones || []).length + (c.mis_notificaciones_pulse || []).filter(function(msg) {
+          var tipo = String(msg.tipo_seguimiento || '').trim();
+          var estatus = String(msg.estatus || '').trim();
+          return tipo && tipo !== 'Informativo' &&
+            ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
+        }).length;
+        if ($('badge-avisos-top')) {
+          $('badge-avisos-top').textContent = totalAvisos > 99 ? '99+' : String(totalAvisos);
+          $('badge-avisos-top').classList.toggle('hidden', totalAvisos === 0);
+        }
+        if ($('home-cola-row')) $('home-cola-row').classList.toggle('hidden', cola.length === 0);
+        if ($('home-cola-pendiente')) $('home-cola-pendiente').textContent = String(cola.length);
         if ($('home-sync-fecha')) {
           $('home-sync-fecha').textContent = c.sincronizado_en ? c.sincronizado_en.slice(0, 16).replace('T', ' ') : '--';
         }
@@ -3638,9 +3932,13 @@
         });
 
         if (dentro) {
-          $('geo-titulo').textContent = 'Dentro de ' + dentro.g.nombre;
+          var modoTxt = dentro.g.modo_geo === 'MIXTO' ? 'Mixto'
+            : dentro.g.modo_geo === 'GPS_ABIERTO' ? 'GPS abierto' : 'Radio fijo';
+          $('geo-titulo').textContent = dentro.g.modo_geo === 'GPS_ABIERTO'
+            ? 'Ubicación abierta · ' + dentro.g.nombre
+            : 'Dentro de ' + dentro.g.nombre;
           $('geo-titulo').style.color = 'var(--radix-emerald)';
-          $('geo-detalle').textContent = 'Modo ' + dentro.g.modo_geo + ' · Radio permitido: ' + dentro.g.radio_m + ' m.';
+          $('geo-detalle').textContent = 'Modo ' + modoTxt + ' · Radio permitido: ' + dentro.g.radio_m + ' m.';
           $('geo-dist').textContent = dentro.dist + ' m';
           appState.gpsEstado = { permitido: true, ubicacion: dentro.g.nombre, distancia_m: dentro.dist };
         } else {
@@ -3734,10 +4032,11 @@
 
       function renderColaOffline() {
         var q = appState.queue || [];
+        if ($('card-cola-offline')) $('card-cola-offline').classList.toggle('hidden', q.length === 0);
         $('cola-resumen').textContent = q.length + (q.length === 1 ? ' marcaje pendiente' : ' marcajes pendientes');
         $('btn-sincronizar-cola').disabled = q.length === 0;
         if (q.length === 0) {
-          $('cola-lista').textContent = 'Todo sincronizado con tu expediente en la nube.';
+          $('cola-lista').textContent = '';
           return;
         }
         $('cola-lista').innerHTML = q.map(function(item) {
@@ -3745,14 +4044,43 @@
         }).join('');
       }
 
+      function fechasTurnoActualContigo() {
+        var hor = (appState.cache && appState.cache.horario_asignado) || {};
+        var aMin = function(h) {
+          var p = String(h || '').split(':');
+          return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
+        };
+        var fmt = function(d) {
+          var pad = function(n) { return String(n).padStart(2, '0'); };
+          return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        };
+        var ahora = new Date();
+        var entrada = aMin(hor.hora_entrada || '09:00');
+        var salida = aMin(hor.hora_salida || '18:00');
+        if (salida > entrada) return [fmt(ahora)];
+
+        var inicio = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+        if ((ahora.getHours() * 60 + ahora.getMinutes()) < salida) {
+          inicio.setDate(inicio.getDate() - 1);
+        }
+        var fin = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 1);
+        return [fmt(inicio), fmt(fin)];
+      }
+
       function renderHistorial() {
         var hist = (appState.cache && appState.cache.historial_reciente) || [];
         var cola = (appState.queue || []).map(function(q) {
           return Object.assign({}, q, { sincronizado: false });
         });
-        var todo = cola.concat(hist);
+        var fechasTurno = fechasTurnoActualContigo();
+        var todo = cola.concat(hist).filter(function(m) {
+          return fechasTurno.indexOf(String(m.fecha || '').slice(0, 10)) > -1;
+        }).sort(function(a, b) {
+          return (String(b.fecha || '') + ' ' + String(b.hora || ''))
+            .localeCompare(String(a.fecha || '') + ' ' + String(a.hora || ''));
+        });
         if (todo.length === 0) {
-          $('historial-contenedor').innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Aún no hay marcaciones registradas en tu historial.</p>';
+          $('historial-contenedor').innerHTML = '<p style="font-size:13px;color:var(--radix-muted);">Aún no hay marcajes en el turno de hoy.</p>';
           return;
         }
         $('historial-contenedor').innerHTML = todo.slice(0, 40).map(function(m) {
@@ -3815,7 +4143,108 @@
 
       function conmutarNotificacionesContigo(t){$('lista-mis-autorizaciones').classList.toggle('hidden',t!=='aut');$('lista-mis-pulse').classList.toggle('hidden',t!=='pulse');}
       window.conmutarNotificacionesContigo=conmutarNotificacionesContigo;
-      function renderMisNotificaciones(){var c=appState.cache||{};var a=c.mis_autorizaciones||[];$('lista-mis-autorizaciones').innerHTML=a.length?a.map(function(s){return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">'+(s.nombre_concepto||s.codigo_evento||'Solicitud')+'</div><div style="font-size:12px;color:var(--radix-muted);">'+(s.nombre||'')+' · '+(s.fecha_inicio||'')+' al '+(s.fecha_fin||'')+'</div></div><span class="mono" style="font-size:11px;font-weight:800;">'+s.id_solicitud+'</span></div>';}).join(''):'<p style="font-size:13px;color:var(--radix-muted);">Sin autorizaciones pendientes.</p>';var p=c.mis_notificaciones_pulse||[];$('lista-mis-pulse').innerHTML=p.length?p.map(function(x){return '<div class="list-row"><div><div style="font-weight:700;font-size:13px;">'+x.nombre_proceso+'</div><div style="font-size:12px;color:var(--radix-muted);">'+(x.mensaje_preview||'')+'</div></div><span class="mono" style="font-size:11px;font-weight:800;">'+x.estatus_seguimiento+'</span></div>';}).join(''):'<p style="font-size:13px;color:var(--radix-muted);">Sin mensajes Pulse.</p>';}
+      function payloadSesionContigo(extra) {
+        var c = appState.cache || {};
+        return Object.assign({
+          session_token: c.session_token || '',
+          dispositivo_id: c.dispositivo_id || '',
+          token_empresa: c.empresa ? c.empresa.token_empresa : '',
+          correo: c.colaborador ? c.colaborador.correo : '',
+          id_persona: c.colaborador ? c.colaborador.id_persona : ''
+        }, extra || {});
+      }
+
+      function aplicarRespuestaNotificaciones(res, mensaje) {
+        if (res && appState.cache) {
+          if (Array.isArray(res.mis_autorizaciones)) appState.cache.mis_autorizaciones = res.mis_autorizaciones;
+          if (Array.isArray(res.mis_notificaciones_pulse)) appState.cache.mis_notificaciones_pulse = res.mis_notificaciones_pulse;
+          if (res.session_token) appState.cache.session_token = res.session_token;
+          guardarCacheLocal();
+        }
+        renderMisNotificaciones();
+        mostrarToast(mensaje, 'ok');
+      }
+
+      function responderAutorizacionContigo(idSolicitud, accion) {
+        var esAutorizar = accion === 'autorizar';
+        invocarBackend(
+          esAutorizar ? 'contigo_autorizar_solicitud' : 'contigo_rechazar_solicitud',
+          esAutorizar ? 'contigoAutorizarSolicitudServidor' : 'contigoRechazarSolicitudServidor',
+          payloadSesionContigo({ id_solicitud: idSolicitud })
+        ).then(function(res) {
+          aplicarRespuestaNotificaciones(res, esAutorizar ? 'Solicitud autorizada.' : 'Solicitud rechazada.');
+        }).catch(function(err) {
+          mostrarToast((err && err.message) || 'No se pudo responder la solicitud.', 'error');
+        });
+      }
+      window.responderAutorizacionContigo = responderAutorizacionContigo;
+
+      function responderPulseContigo(folio, accion) {
+        invocarBackend('contigo_responder_pulse', 'contigoResponderPulseServidor',
+          payloadSesionContigo({ folio: folio, accion_pulse: accion })
+        ).then(function(res) {
+          aplicarRespuestaNotificaciones(res, 'Respuesta Pulse registrada.');
+        }).catch(function(err) {
+          mostrarToast((err && err.message) || 'No se pudo responder el mensaje Pulse.', 'error');
+        });
+      }
+      window.responderPulseContigo = responderPulseContigo;
+
+      function botonesPulseContigo(x) {
+        if (['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(x.estatus_seguimiento) > -1 ||
+            x.tipo_seguimiento === 'Informativo') return '';
+        var folio = escHtml(x.folio || '');
+        if (x.tipo_seguimiento === 'Autorizar / Rechazar') {
+          return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+            '<button type="button" class="btn btn-primary" onclick="responderPulseContigo(\'' + folio + '\',\'autorizar\')">Autorizar</button>' +
+            '<button type="button" class="btn btn-outline" onclick="responderPulseContigo(\'' + folio + '\',\'rechazar\')">Rechazar</button></div>';
+        }
+        if (x.tipo_seguimiento === 'Confirmar de Enterado') {
+          return '<div style="margin-top:10px;"><button type="button" class="btn btn-primary" onclick="responderPulseContigo(\'' + folio + '\',\'enterado\')">Enterado</button></div>';
+        }
+        if (x.tipo_seguimiento === 'Actividad Realizada') {
+          return '<div style="margin-top:10px;"><button type="button" class="btn btn-primary" onclick="responderPulseContigo(\'' + folio + '\',\'completar\')">Actividad realizada</button></div>';
+        }
+        return '';
+      }
+
+      function renderMisNotificaciones() {
+        var c = appState.cache || {};
+        var a = c.mis_autorizaciones || [];
+        $('lista-mis-autorizaciones').innerHTML = a.length
+          ? a.map(function(s) {
+              var idSol = escHtml(s.id_solicitud || '');
+              return '<div class="list-row" style="align-items:flex-start;"><div style="min-width:0;">' +
+                '<div style="font-weight:700;font-size:13px;">' + escHtml(s.tipo_evento || s.nombre_concepto || s.codigo_evento || 'Solicitud') + '</div>' +
+                '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(s.nombre || '') +
+                (s.departamento ? ' · ' + escHtml(s.departamento) : '') + '</div>' +
+                '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(s.motivo || '') +
+                ' · <span class="mono">' + escHtml(s.fecha_inicio || '') +
+                (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + escHtml(s.fecha_fin) : '') + '</span></div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+                '<button type="button" class="btn btn-primary" onclick="responderAutorizacionContigo(\'' + idSol + '\',\'autorizar\')">Autorizar</button>' +
+                '<button type="button" class="btn btn-outline" onclick="responderAutorizacionContigo(\'' + idSol + '\',\'rechazar\')">Rechazar</button></div>' +
+                '</div><span class="mono" style="font-size:11px;font-weight:800;">' + idSol + '</span></div>';
+            }).join('')
+          : '<p style="font-size:13px;color:var(--radix-muted);">Sin autorizaciones pendientes.</p>';
+
+        var p = c.mis_notificaciones_pulse || [];
+        $('lista-mis-pulse').innerHTML = p.length
+          ? p.map(function(x) {
+              return '<div class="list-row" style="align-items:flex-start;"><div style="min-width:0;">' +
+                '<div style="font-weight:700;font-size:13px;">' + escHtml(x.nombre_proceso || 'Notificación') + '</div>' +
+                (x.mensaje_preview ? '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(x.mensaje_preview) + '</div>' : '') +
+                '<div style="font-size:12px;color:var(--radix-muted);margin-top:2px;">' + escHtml(x.nombre_origen || '') +
+                (x.fecha ? ' · <span class="mono">' + escHtml(x.fecha) + '</span>' : '') +
+                (x.canal ? ' · ' + escHtml(x.canal) : '') + '</div>' +
+                botonesPulseContigo(x) +
+                '</div><span class="mono" style="font-size:11px;font-weight:800;text-align:right;">' +
+                escHtml(x.estatus_seguimiento || '') + '<br/><span style="color:var(--radix-muted);">#' +
+                escHtml(x.folio || '') + '</span></span></div>';
+            }).join('')
+          : '<p style="font-size:13px;color:var(--radix-muted);">Sin mensajes Pulse.</p>';
+      }
+
       function pintarSesionActiva() {
         var c = appState.cache;
         if (!c || !c.colaborador) return;
@@ -3824,8 +4253,8 @@
 
         var col = c.colaborador;
         $('hdr-logo-inicial').textContent = String(col.nombre || 'R').trim().slice(0, 1).toUpperCase();
-        $('hdr-nombre-colab').textContent = col.nombre;
-        $('hdr-empresa-meta').textContent = (c.empresa ? c.empresa.nombre : '') + ' · ' + (col.puesto || col.departamento);
+        $('hdr-nombre-colab').textContent = (c.perfil_completo && c.perfil_completo.nombres) || String(col.nombre || 'Colaborador').trim().split(/\s+/)[0];
+        $('hdr-empresa-meta').textContent = (c.perfil_completo && c.perfil_completo.puesto) || col.puesto || col.departamento || '';
 
         var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
         $('chk-turno-nombre').textContent = hor.nombre;
@@ -3865,7 +4294,7 @@
           tab = 'inicio';
         }
         appState.tab = tab;
-        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'perfil'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'configuracion', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
@@ -4329,5 +4758,5 @@
       actualizarIndicadorRed();
     })();
   </script>
-<script>function cargarAssetsRadix(){var u=localStorage.getItem('radix_contigo_endpoint_v1');if(!u)return;fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'obtener_assets'})}).then(r=>r.json()).then(d=>{var a=d.assets||{};if(a.fondo_interior||a.portada_login)document.body.style.backgroundImage="url('"+(a.fondo_in|terior||a.portada_login)+"')";var ic=a.contigo||a.icono_512;if(ic)document.querySelectorAll('.brand-mark,.logo,.brand-logo').forEach(e=>e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>");}).catch(()=>{});}window.addEventListener('load',cargarAssetsRadix);</script></body>
+<script>function cargarAssetsRadix(){var u=localStorage.getItem('radix_contigo_endpoint_v1');if(!u)return;fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion:'obtener_assets'})}).then(r=>r.json()).then(d=>{var a=d.assets||{};if(a.fondo_interior||a.portada_login)document.body.style.backgroundImage="url('"+(a.fondo_interior||a.portada_login)+"')";var ic=a.contigo||a.icono_512;if(ic)document.querySelectorAll('.brand-mark,.logo,.brand-logo').forEach(e=>e.innerHTML="<img src='"+ic+"' style='width:100%;height:100%;object-fit:contain'>");}).catch(()=>{});}window.addEventListener('load',cargarAssetsRadix);</script></body>
 </html>
