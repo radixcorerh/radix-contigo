@@ -17,7 +17,7 @@
   <script id="radix-assets-seed" type="application/json"><?!= JSON.stringify(typeof RADIX_ASSETS !== 'undefined' ? RADIX_ASSETS : {}) ?></script>
   <style>
     :root {
-      --radix-ink: #0f172a;|
+      --radix-ink: #0f172a;
       --radix-muted: #64748b;
       --radix-surface: #f8fafc;
       --radix-card: #ffffff;
@@ -724,7 +724,7 @@
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card">
+          <div class="card" id="card-geo">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <div>
                 <div class="section-kicker">Ubicación GPS &amp; Geocerca</div>
@@ -1460,7 +1460,17 @@
         }
       }
 
+      function aplicarLicenciaContigo() {
+        var c = appState.cache || {};
+        var conAsistencia = c.es_asistencia_activa !== false;
+        var conSolicitudes = c.es_solicitudes_activo !== false;
+        document.querySelectorAll('[data-tab="checar"],[data-tab="historial"]').forEach(function(el){ el.style.display = conAsistencia ? '' : 'none'; });
+        document.querySelectorAll('[data-tab="solicitudes"]').forEach(function(el){ el.style.display = conSolicitudes ? '' : 'none'; });
+        var sinGeo = !(c.geocercas && c.geocercas.length) && !c.checada_libre;
+        ['btn-marcar-gps','btn-marcar-facial','card-geo'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display = sinGeo ? 'none' : ''; });
+      }
       function renderInicio() {
+        aplicarLicenciaContigo();
         var c = appState.cache;
         if (!c || !c.colaborador) return;
         var col = c.colaborador;
@@ -1595,7 +1605,7 @@
           $('geo-coords').textContent = '--';
           $('geo-prec').textContent = '--';
           $('geo-dist').textContent = '--';
-          appState.gpsEstado = { permitido: geocercas.length === 0, motivo: 'Sin lectura GPS' };
+          appState.gpsEstado = { permitido: geocercas.length === 0 && Boolean((appState.cache||{}).checada_libre), motivo: 'Sin lectura GPS' };
           return;
         }
 
@@ -1603,7 +1613,7 @@
         $('geo-prec').textContent = '±' + Math.round(coords.accuracy || 15) + ' m';
 
         if (geocercas.length === 0) {
-          $('geo-titulo').textContent = 'Ubicación libre (sin geocercas)';
+          $('geo-titulo').textContent = (appState.cache||{}).checada_libre ? 'Ubicación libre' : 'Sin geocercas asignadas para checar';
           $('geo-titulo').style.color = 'var(--radix-emerald)';
           $('geo-detalle').textContent = 'La empresa no restringe zonas por perímetro; tu coordenada se adjuntará al marcaje.';
           $('geo-dist').textContent = 'Libre';
@@ -2005,6 +2015,9 @@
       }
 
       function cambiarTab(tab) {
+        var _lic = appState.cache || {};
+        if ((tab === 'checar' || tab === 'historial') && _lic.es_asistencia_activa === false) tab = 'inicio';
+        if (tab === 'solicitudes' && _lic.es_solicitudes_activo === false) tab = 'inicio';
         var cfgGaf = (appState.cache && appState.cache.config_gafete) || {};
         if (tab === 'gafete' && cfgGaf.mostrar_contigo_mi_gafete === false) {
           tab = 'inicio';
@@ -3163,7 +3176,7 @@
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card">
+          <div class="card" id="card-geo">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <div>
                 <div class="section-kicker">Ubicación GPS &amp; Geocerca</div>
@@ -3765,7 +3778,17 @@
         }
       }
 
+      function aplicarLicenciaContigo() {
+        var c = appState.cache || {};
+        var conAsistencia = c.es_asistencia_activa !== false;
+        var conSolicitudes = c.es_solicitudes_activo !== false;
+        document.querySelectorAll('[data-tab="checar"],[data-tab="historial"]').forEach(function(el){ el.style.display = conAsistencia ? '' : 'none'; });
+        document.querySelectorAll('[data-tab="solicitudes"]').forEach(function(el){ el.style.display = conSolicitudes ? '' : 'none'; });
+        var sinGeo = !(c.geocercas && c.geocercas.length) && !c.checada_libre;
+        ['btn-marcar-gps','btn-marcar-facial','card-geo'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display = sinGeo ? 'none' : ''; });
+      }
       function renderInicio() {
+        aplicarLicenciaContigo();
         var c = appState.cache;
         if (!c || !c.colaborador) return;
         var col = c.colaborador;
@@ -3899,7 +3922,7 @@
           $('geo-coords').textContent = '--';
           $('geo-prec').textContent = '--';
           $('geo-dist').textContent = '--';
-          appState.gpsEstado = { permitido: geocercas.length === 0, motivo: 'Sin lectura GPS' };
+          appState.gpsEstado = { permitido: geocercas.length === 0 && Boolean((appState.cache||{}).checada_libre), motivo: 'Sin lectura GPS' };
           return;
         }
 
@@ -3907,7 +3930,7 @@
         $('geo-prec').textContent = '±' + Math.round(coords.accuracy || 15) + ' m';
 
         if (geocercas.length === 0) {
-          $('geo-titulo').textContent = 'Ubicación libre (sin geocercas)';
+          $('geo-titulo').textContent = (appState.cache||{}).checada_libre ? 'Ubicación libre' : 'Sin geocercas asignadas para checar';
           $('geo-detalle').textContent = 'La empresa no restringe zonas por perímetro; tu coordenada se adjuntará al marcaje.';
           $('geo-dist').textContent = 'Libre';
           appState.gpsEstado = { permitido: true, ubicacion: 'GPS Móvil', motivo: 'Libre' };
@@ -4289,6 +4312,9 @@
       }
 
       function cambiarTab(tab) {
+        var _lic = appState.cache || {};
+        if ((tab === 'checar' || tab === 'historial') && _lic.es_asistencia_activa === false) tab = 'inicio';
+        if (tab === 'solicitudes' && _lic.es_solicitudes_activo === false) tab = 'inicio';
         var cfgGaf = (appState.cache && appState.cache.config_gafete) || {};
         if (tab === 'gafete' && cfgGaf.mostrar_contigo_mi_gafete === false) {
           tab = 'inicio';
