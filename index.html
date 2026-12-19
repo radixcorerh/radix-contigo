@@ -576,14 +576,11 @@
           <span id="hdr-net-text">En línea</span>
         </span>
         <button type="button" id="btn-avisos-top" data-tab="notificaciones" aria-label="Mis notificaciones" title="Mis notificaciones" style="position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <img data-radix-asset="notificaciones" alt="" referrerpolicy="no-referrer" class="hidden" style="width:22px;height:22px;object-fit:contain;" onload="this.classList.remove('hidden');if(this.nextElementSibling)this.nextElementSibling.style.display='none';" onerror="this.classList.add('hidden');"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           <span id="badge-avisos-top" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;">0</span>
         </button>
         <button type="button" id="btn-config-top" data-tab="configuracion" aria-label="Configuración" title="Configuración" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
-        </button>
-        <button type="button" id="btn-sync-top" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
-          Sincronizar
+          <img data-radix-asset="configuracion" alt="" referrerpolicy="no-referrer" class="hidden" style="width:22px;height:22px;object-fit:contain;" onload="this.classList.remove('hidden');if(this.nextElementSibling)this.nextElementSibling.style.display='none';" onerror="this.classList.add('hidden');"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
         </button>
       </div>
     </header>
@@ -860,6 +857,7 @@
             Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" id="btn-sync-top" class="btn btn-outline">Sincronizar</button>
             <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App</button>
             <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar sesión en este dispositivo</button>
           </div>
@@ -1056,6 +1054,7 @@
         var iconLogo = assets.contigo || assets.icono_512 || assets.logo_radix || '';
         aplicarImagenEnLogo($('login-contigo-logo'), $('login-contigo-fallback'), $('login-brand-mark'), iconLogo);
         aplicarImagenEnLogo($('hdr-logo-img'), $('hdr-logo-inicial'), $('hdr-logo-mark'), iconLogo);
+        document.querySelectorAll('img[data-radix-asset]').forEach(function(img){var u=assets[img.getAttribute('data-radix-asset')];if(u&&img.src!==u)img.src=u;});
         actualizarManifestYFavicon(assets);
       }
 
@@ -3033,14 +3032,11 @@
           <span id="hdr-net-text">En línea</span>
         </span>
         <button type="button" id="btn-avisos-top" data-tab="notificaciones" aria-label="Mis notificaciones" title="Mis notificaciones" style="position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <img data-radix-asset="notificaciones" alt="" referrerpolicy="no-referrer" class="hidden" style="width:22px;height:22px;object-fit:contain;" onload="this.classList.remove('hidden');if(this.nextElementSibling)this.nextElementSibling.style.display='none';" onerror="this.classList.add('hidden');"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           <span id="badge-avisos-top" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;">0</span>
         </button>
         <button type="button" id="btn-config-top" data-tab="configuracion" aria-label="Configuración" title="Configuración" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
-        </button>
-        <button type="button" id="btn-sync-top" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
-          Sincronizar
+          <img data-radix-asset="configuracion" alt="" referrerpolicy="no-referrer" class="hidden" style="width:22px;height:22px;object-fit:contain;" onload="this.classList.remove('hidden');if(this.nextElementSibling)this.nextElementSibling.style.display='none';" onerror="this.classList.add('hidden');"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
         </button>
       </div>
     </header>
@@ -3307,6 +3303,7 @@
             Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" id="btn-sync-top" class="btn btn-outline">Sincronizar</button>
             <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App</button>
             <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar sesión en este dispositivo</button>
           </div>
