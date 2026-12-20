@@ -913,7 +913,9 @@
     (function() {
       var CACHE_KEY = 'radix_contigo_cache_v1';
       var QUEUE_KEY = 'radix_contigo_queue_v1';
-      var DEFAULT_API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw96ahBY8KbiR1RMKysnQx9cXrTJoKE0lPV3bZ6BlHLYNHbVy8vsPZLD9ttK4H6p46j/exec';
+      //var DEFAULT_API_ENDPOINT = 'api.php';
+      var DEFAULT_API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3r6fMmN0B5HmvuByKIix5fB6oxWTkjbic7ojKBdAc2UcGeiwUJlTI3zE7fDmG4kEQ/exec';
+      
       var ASSETS_KEY = 'radix_contigo_assets_v1';
 
       var UMBRAL_FACIAL_CONTIGO = 0.56;
@@ -1491,14 +1493,17 @@
           }).length);
         }
         var leidosPulse = [];
-        try { leidosPulse = JSON.parse(localStorage.getItem('radix_pulse_leidos') || '[]'); } catch (e) {}
-        var noLeidosPulse = (c.mis_notificaciones_pulse || []).filter(function(msg){ return leidosPulse.indexOf(String(msg.folio)) === -1; }).length;
-        var totalAvisos = (c.mis_autorizaciones || []).length + (c.mis_notificaciones_pulse || []).filter(function(msg) { return leidosPulse.indexOf(String(msg.folio)) === -1 || (function(msg) {
+        try {
+          var rawLeidos = JSON.parse(localStorage.getItem('radix_pulse_leidos') || '[]');
+          if (Array.isArray(rawLeidos)) leidosPulse = rawLeidos;
+        } catch (e) {}
+        var totalAvisos = (c.mis_autorizaciones || []).length + (c.mis_notificaciones_pulse || []).filter(function(msg) {
           var tipo = String(msg.tipo_seguimiento || '').trim();
           var estatus = String(msg.estatus_seguimiento || msg.estatus || '').trim();
-          return tipo && tipo !== 'Informativo' &&
+          var requiereAccion = tipo && tipo !== 'Informativo' &&
             ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
-        })(msg); }).length;
+          return leidosPulse.indexOf(String(msg.folio)) === -1 || requiereAccion;
+        }).length;
         if ($('badge-avisos-top')) {
           $('badge-avisos-top').textContent = totalAvisos > 99 ? '99+' : String(totalAvisos);
           $('badge-avisos-top').classList.toggle('hidden', totalAvisos === 0);
@@ -2006,7 +2011,6 @@
         document.querySelectorAll('[data-tab]').forEach(function(btn) {
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
         });
-        if (tab === 'notificaciones') { sincronizarColaOffline(true); try { var foliosLeidos = ((appState.cache && appState.cache.mis_notificaciones_pulse) || []).map(function(m){return String(m.folio);}); localStorage.setItem('radix_pulse_leidos', JSON.stringify(foliosLeidos)); } catch(e){} }
         if (tab === 'checar' && appState.map) {
           setTimeout(function() { appState.map.invalidateSize(); }, 80);
         }
@@ -2165,7 +2169,18 @@
       });
 
       document.querySelectorAll('[data-tab]').forEach(function(b) {
-        b.addEventListener('click', function() { cambiarTab(b.getAttribute('data-tab')); });
+        b.addEventListener('click', function() {
+          var destino = b.getAttribute('data-tab');
+          cambiarTab(destino);
+          if (destino === 'notificaciones') {
+            try {
+              var foliosLeidos = ((appState.cache && appState.cache.mis_notificaciones_pulse) || []).map(function(m) { return String(m.folio); });
+              localStorage.setItem('radix_pulse_leidos', JSON.stringify(foliosLeidos));
+            } catch (e) {}
+            renderInicio();
+            sincronizarColaOffline(true);
+          }
+        });
       });
 
       document.querySelectorAll('#selector-eventos .event-tile').forEach(function(tile) {
@@ -2353,7 +2368,10 @@
             renderInicio();
           }
           $('sol-comentarios').value = '';
-          mostrarToast((res && res.solicitud && res.solicitud.aviso_sin_autorizador) || 'Solicitud enviada a Capital Humano.', (res && res.solicitud && res.solicitud.sin_autorizador) ? 'warn' : 'ok');
+          mostrarToast(
+            (res && res.solicitud && res.solicitud.aviso_sin_autorizador) || 'Solicitud enviada a Capital Humano.',
+            (res && res.solicitud && res.solicitud.sin_autorizador) ? 'warn' : 'ok'
+          );
         }).catch(function(err) {
           btn.disabled = false;
           mostrarToast(err.message || 'No se pudo enviar la solicitud sin red.', 'error');
@@ -2374,6 +2392,7 @@
         cerrarCamaraFacial();
         localStorage.removeItem(CACHE_KEY);
         localStorage.removeItem(QUEUE_KEY);
+        localStorage.removeItem('radix_pulse_leidos');
         appState.cache = null;
         appState.queue = [];
         $('vista-app').classList.add('hidden');
