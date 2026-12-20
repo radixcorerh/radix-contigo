@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Radix Contigo · Asistencia Móvil",
+  "short_name": "Contigo",
+  "description": "Portal móvil para registro de asistencia, gafete digital, solicitudes y notificaciones.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0D3B34",
+  "theme_color": "#0D3B34",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
