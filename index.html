@@ -1046,7 +1046,7 @@
         }
         fetch(DEFAULT_API_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json;charset=utf-8' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ accion: 'obtener_assets' })
         }).then(function(r) {
           if (!r.ok) return null;
@@ -1172,7 +1172,7 @@
           var cuerpo = Object.assign({}, payload || {}, { accion: accionDoPost });
           return fetch(DEFAULT_API_ENDPOINT, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json;charset=utf-8' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(cuerpo)
           }).then(function(r) {
             return r.text().then(function(txt) {
