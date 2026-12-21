@@ -571,11 +571,11 @@
           <span id="hdr-net-text">En línea</span>
         </span>
         <button type="button" id="btn-avisos-top" data-tab="notificaciones" aria-label="Mis notificaciones" title="Mis notificaciones" style="position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <img data-asset="pulse" alt="" style="width:22px;height:22px;object-fit:contain;">
           <span id="badge-avisos-top" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;">0</span>
         </button>
         <button type="button" id="btn-config-top" data-tab="configuracion" aria-label="Configuración" title="Configuración" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg>
+          <img data-asset="configuracion" alt="" style="width:22px;height:22px;object-fit:contain;">
         </button>
         <button type="button" id="btn-sync-top" class="btn btn-outline hidden" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
           Sincronizar
@@ -942,6 +942,12 @@
 
       function $(id) { return document.getElementById(id); }
 
+      // Fecha calendario local YYYY-MM-DD (sin hora). El timestamp, en cambio, va en ISO UTC (toISOString).
+      function fechaCalendarioLocal(d) {
+        var pad = function(n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
       function escHtml(val) {
         return String(val === null || val === undefined ? '' : val)
           .replace(/&/g, '&amp;')
@@ -949,6 +955,20 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function marcarProcesando(btn, texto) {
+        if (!btn) return function() {};
+        if (btn.dataset.procesando === '1') return null;
+        var textoOriginal = btn.textContent;
+        btn.dataset.procesando = '1';
+        btn.disabled = true;
+        if (texto) btn.textContent = texto;
+        return function() {
+          delete btn.dataset.procesando;
+          btn.disabled = false;
+          btn.textContent = textoOriginal;
+        };
       }
 
       function leerSeedAssetsGas() {
@@ -1039,6 +1059,10 @@
         aplicarImagenEnLogo($('login-contigo-logo'), $('login-contigo-fallback'), $('login-brand-mark'), iconLogo);
         aplicarImagenEnLogo($('hdr-logo-img'), $('hdr-logo-inicial'), $('hdr-logo-mark'), iconLogo);
         actualizarManifestYFavicon(assets);
+        document.querySelectorAll('img[data-asset]').forEach(function(img) {
+          var url = urlImagenSegura(assets[img.getAttribute('data-asset')] || '');
+          if (url) img.src = url;
+        });
       }
 
       function cargarAssetsDesdeEndpointSiAplica() {
@@ -1736,21 +1760,17 @@
           var p = String(h || '').split(':');
           return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0);
         };
-        var fmt = function(d) {
-          var pad = function(n) { return String(n).padStart(2, '0'); };
-          return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-        };
         var ahora = new Date();
         var entrada = aMin(hor.hora_entrada || '09:00');
         var salida = aMin(hor.hora_salida || '18:00');
-        if (salida > entrada) return [fmt(ahora)];
+        if (salida > entrada) return [fechaCalendarioLocal(ahora)];
 
         var inicio = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
         if ((ahora.getHours() * 60 + ahora.getMinutes()) < salida) {
           inicio.setDate(inicio.getDate() - 1);
         }
         var fin = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + 1);
-        return [fmt(inicio), fmt(fin)];
+        return [fechaCalendarioLocal(inicio), fechaCalendarioLocal(fin)];
       }
 
       function renderHistorial() {
@@ -1806,7 +1826,7 @@
             selMot.appendChild(opt);
           });
         }
-        var hoy = new Date().toISOString().slice(0, 10);
+        var hoy = fechaCalendarioLocal(new Date());
         if (!$('sol-ini').value) $('sol-ini').value = hoy;
         if (!$('sol-fin').value) $('sol-fin').value = hoy;
 
@@ -1816,7 +1836,11 @@
           return;
         }
         $('lista-solicitudes').innerHTML = sols.map(function(s) {
-          var colEst = s.estatus === 'APROBADO' ? 'var(--radix-emerald)' : s.estatus === 'RECHAZADO' ? 'var(--radix-danger)' : 'var(--radix-amber)';
+          var estUp = String(s.estatus || '').trim().toUpperCase();
+          var colEst = (estUp === 'AUTORIZADA' || estUp === 'APROBADO' || estUp === 'APROBADA') ? 'var(--radix-emerald)'
+            : (estUp === 'RECHAZADA' || estUp === 'RECHAZADO') ? 'var(--radix-danger)'
+            : estUp === 'CANCELADA' ? 'var(--radix-muted)'
+            : 'var(--radix-amber)';
           return '<div class="list-row">' +
             '<div>' +
               '<div style="font-weight:700;font-size:13px;">' + escHtml(s.tipo_evento) + '</div>' +
@@ -1865,30 +1889,41 @@
         mostrarToast(mensaje, tipoToast || 'ok');
       }
 
-      function responderAutorizacionContigo(idSolicitud, accion) {
+      function responderAutorizacionContigo(idSolicitud, accion, btn) {
         var esAutorizar = accion === 'autorizar';
+        var restaurar = marcarProcesando(btn, esAutorizar ? 'Autorizando...' : 'Rechazando...');
+        if (!restaurar) return;
         invocarBackend(
           esAutorizar ? 'contigo_autorizar_solicitud' : 'contigo_rechazar_solicitud',
           esAutorizar ? 'contigoAutorizarSolicitudServidor' : 'contigoRechazarSolicitudServidor',
           payloadSesionContigo({ id_solicitud: idSolicitud })
         ).then(function(res) {
           aplicarRespuestaNotificaciones(res, esAutorizar ? 'Solicitud autorizada.' : 'Solicitud rechazada.');
+          restaurar();
         }).catch(function(err) {
+          restaurar();
           mostrarToast((err && err.message) || 'No se pudo responder la solicitud.', 'error');
         });
       }
       window.responderAutorizacionContigo = responderAutorizacionContigo;
 
-      function responderPulseContigo(folio, accion) {
+      function responderPulseContigo(folio, accion, btn) {
+        var textoProceso = accion === 'autorizar' ? 'Autorizando...'
+          : accion === 'rechazar' ? 'Rechazando...' : 'Registrando...';
+        var restaurar = marcarProcesando(btn, textoProceso);
+        if (!restaurar) return;
         invocarBackend('contigo_responder_pulse', 'contigoResponderPulseServidor',
           payloadSesionContigo({ folio: folio, accion_pulse: accion })
         ).then(function(res) {
           if (res && res.resultado_pulse && res.resultado_pulse.exito === false) {
             aplicarRespuestaNotificaciones(res, res.resultado_pulse.error || 'No se pudo registrar la respuesta Pulse.', 'error');
+            restaurar();
             return;
           }
           aplicarRespuestaNotificaciones(res, 'Respuesta Pulse registrada.', 'ok');
+          restaurar();
         }).catch(function(err) {
+          restaurar();
           mostrarToast((err && err.message) || 'No se pudo responder el mensaje Pulse.', 'error');
         });
       }
@@ -2025,7 +2060,7 @@
 
         var ahora = new Date();
         var pad = function(n) { return String(n).padStart(2, '0'); };
-        var fecha = ahora.getFullYear() + '-' + pad(ahora.getMonth() + 1) + '-' + pad(ahora.getDate());
+        var fecha = fechaCalendarioLocal(ahora);
         var hora = pad(ahora.getHours()) + ':' + pad(ahora.getMinutes()) + ':' + pad(ahora.getSeconds());
 
         var marca = {
@@ -2043,7 +2078,8 @@
         };
 
         var btn = $('btn-marcar-gps');
-        btn.disabled = true;
+        var restaurar = marcarProcesando(btn, 'Registrando marcaje...');
+        if (!restaurar) return;
 
         var c = appState.cache;
         var payload = {
@@ -2057,7 +2093,8 @@
 
         invocarBackend('contigo_marcar', 'contigoRegistrarMarcacionesServidor', payload)
           .then(function(res) {
-            btn.disabled = false;
+            restaurar();
+            btn.textContent = 'Registrar ' + appState.eventoSeleccionado + ' con GPS';
             if (res && res.session_token) appState.cache.session_token = res.session_token;
             if (res && res.assets) aplicarAssetsContigo(res.assets);
             if (res && Array.isArray(res.historial_reciente)) {
@@ -2071,7 +2108,8 @@
             mostrarToast('Marcaje registrado (' + marca.evento + ' · ' + marca.hora + ').', 'ok');
           })
           .catch(function(err) {
-            btn.disabled = false;
+            restaurar();
+            btn.textContent = 'Registrar ' + appState.eventoSeleccionado + ' con GPS';
             var msg = String((err && err.message) || '');
             if (msg === 'MODO_OFFLINE' || msg.toLowerCase().includes('network') || msg.toLowerCase().includes('failed to fetch') || esModoOffline()) {
               appState.queue.unshift(marca);
@@ -2093,6 +2131,16 @@
           if (!silencioso) mostrarToast('Actualmente sin conexión a internet.', 'warn');
           return;
         }
+
+        var restaurarCola = marcarProcesando($('btn-sincronizar-cola'), 'Sincronizando...');
+        if (!restaurarCola) return;
+        var restaurarTop = marcarProcesando($('btn-sync-top'), 'Sincronizando...');
+        if (!restaurarTop) { restaurarCola(); renderColaOffline(); return; }
+        var restaurarSync = function() {
+          restaurarCola();
+          restaurarTop();
+          renderColaOffline();
+        };
 
         var q = appState.queue || [];
         var reqProm = q.length > 0
@@ -2131,7 +2179,9 @@
             pintarSesionActiva();
             if (!silencioso) mostrarToast('Datos y marcajes sincronizados con Radix.', 'ok');
           }
+          restaurarSync();
         }).catch(function(err) {
+          restaurarSync();
           if (!silencioso) mostrarToast(err.message || 'No se pudo sincronizar.', 'error');
         });
       }
@@ -2345,7 +2395,8 @@
         var c = appState.cache;
         if (!c) return;
         var btn = $('btn-enviar-solicitud');
-        btn.disabled = true;
+        var restaurar = marcarProcesando(btn, 'Enviando solicitud...');
+        if (!restaurar) return;
 
         invocarBackend('contigo_solicitud', 'contigoEnviarSolicitudServidor', {
           session_token: c.session_token,
@@ -2359,7 +2410,7 @@
           fecha_fin: $('sol-fin').value,
           comentarios: $('sol-comentarios').value.trim()
         }).then(function(res) {
-          btn.disabled = false;
+          restaurar();
           if (res && res.assets) aplicarAssetsContigo(res.assets);
           if (res && Array.isArray(res.solicitudes)) {
             appState.cache.solicitudes = res.solicitudes;
@@ -2373,7 +2424,7 @@
             (res && res.solicitud && res.solicitud.sin_autorizador) ? 'warn' : 'ok'
           );
         }).catch(function(err) {
-          btn.disabled = false;
+          restaurar();
           mostrarToast(err.message || 'No se pudo enviar la solicitud sin red.', 'error');
         });
       });
@@ -2415,8 +2466,8 @@
         var id = btn.getAttribute('data-notif-id') || '';
         var accion = btn.getAttribute('data-notif-accion') || '';
         if (!id || !accion) return;
-        if (kind === 'aut') responderAutorizacionContigo(id, accion);
-        else if (kind === 'pulse') responderPulseContigo(id, accion);
+        if (kind === 'aut') responderAutorizacionContigo(id, accion, btn);
+        else if (kind === 'pulse') responderPulseContigo(id, accion, btn);
       }
       if ($('lista-mis-autorizaciones')) $('lista-mis-autorizaciones').addEventListener('click', manejarClickNotificacion);
       if ($('lista-mis-pulse')) $('lista-mis-pulse').addEventListener('click', manejarClickNotificacion);
