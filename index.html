@@ -1836,11 +1836,7 @@
           return;
         }
         $('lista-solicitudes').innerHTML = sols.map(function(s) {
-          var estUp = String(s.estatus || '').trim().toUpperCase();
-          var colEst = (estUp === 'AUTORIZADA' || estUp === 'APROBADO' || estUp === 'APROBADA') ? 'var(--radix-emerald)'
-            : (estUp === 'RECHAZADA' || estUp === 'RECHAZADO') ? 'var(--radix-danger)'
-            : estUp === 'CANCELADA' ? 'var(--radix-muted)'
-            : 'var(--radix-amber)';
+          var colEst = s.estatus === 'APROBADO' ? 'var(--radix-emerald)' : s.estatus === 'RECHAZADO' ? 'var(--radix-danger)' : 'var(--radix-amber)';
           return '<div class="list-row">' +
             '<div>' +
               '<div style="font-weight:700;font-size:13px;">' + escHtml(s.tipo_evento) + '</div>' +
