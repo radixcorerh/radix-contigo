@@ -11,7 +11,7 @@
   <meta name="description" content="Portal móvil para registro de asistencia, gafete digital, solicitudes y notificaciones." />
   <title>Radix Contigo · Asistencia Móvil</title>
   <link id="contigo-favicon" rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link id="contigo-manifest-link" rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -820,7 +820,10 @@
                 <label class="field-label" for="sol-comentarios">Comentarios / Detalle</label>
                 <textarea id="sol-comentarios" class="field-textarea" placeholder="Describe brevemente tu solicitud..."></textarea>
               </div>
-              <button type="submit" id="btn-enviar-solicitud" class="btn btn-primary">Enviar Solicitud</button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" id="btn-enviar-solicitud" class="btn btn-primary">Enviar Solicitud</button>
+                <button type="button" id="btn-cancelar-solicitud" class="btn btn-outline">Cancelar</button>
+              </div>
             </form>
           </div>
 
@@ -1467,6 +1470,48 @@
         }
       }
 
+      function esSolicitudPendienteContigo(sol) {
+        var e = String((sol && sol.estatus) || '').trim().toUpperCase();
+        if (!e) return false;
+        if (e.indexOf('RECHAZ') > -1 || e.indexOf('CANCEL') > -1) return false;
+        if ((e.indexOf('APROBAD') > -1 || e.indexOf('AUTORIZAD') > -1) && e.indexOf('PEND') === -1) return false;
+        return e.indexOf('PEND') > -1 || e.indexOf('PROCESO') > -1 || e.indexOf('AUTORIZ') > -1 || e.indexOf('REVISION') > -1 || e.indexOf('REVISIÓN') > -1;
+      }
+      function contarAvisosContigo(c) {
+        var leidos = [];
+        try { var raw = JSON.parse(localStorage.getItem('radix_pulse_leidos') || '[]'); if (Array.isArray(raw)) leidos = raw.map(String); } catch (e) {}
+        var vistos = {}, total = 0;
+        (c.mis_autorizaciones || []).forEach(function(sol) {
+          var k = 'aut:' + String(sol.id_solicitud || sol.folio || '');
+          if (!vistos[k]) { vistos[k] = 1; total++; }
+        });
+        (c.mis_notificaciones_pulse || []).forEach(function(msg) {
+          var tipo = String(msg.tipo_seguimiento || '').trim();
+          var estatus = String(msg.estatus_seguimiento || msg.estatus || '').trim();
+          var requiereAccion = tipo && tipo !== 'Informativo' && ['Completado','Enterado','Autorizado','Rechazado'].indexOf(estatus) === -1;
+          if (leidos.indexOf(String(msg.folio)) === -1 || requiereAccion) {
+            var k = 'pulse:' + String(msg.folio || '');
+            if (!vistos[k]) { vistos[k] = 1; total++; }
+          }
+        });
+        return total;
+      }
+      function pintarBadgeAvisosContigo() {
+        var total = contarAvisosContigo(appState.cache || {});
+        if ($('badge-avisos-top')) {
+          $('badge-avisos-top').textContent = total > 99 ? '99+' : String(total);
+          $('badge-avisos-top').classList.toggle('hidden', total === 0);
+        }
+        return total;
+      }
+      function formatearFechaHoraMexicoContigo(iso) {
+        if (!iso) return '--';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso).slice(0, 16).replace('T', ' ');
+        var partes = {};
+        new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(function(x) { partes[x.type] = x.value; });
+        return partes.year + '-' + partes.month + '-' + partes.day + ' ' + partes.hour + ':' + partes.minute;
+      }
       function renderInicio() {
         var c = appState.cache;
         if (!c || !c.colaborador) return;
@@ -1501,9 +1546,7 @@
           $('home-ultimo-marcaje').textContent = ultimo ? (ultimo.evento + ' · ' + ultimo.fecha + ' ' + ultimo.hora) : 'Sin marcajes en este turno';
         }
         if ($('home-solicitudes-proceso')) {
-          $('home-solicitudes-proceso').textContent = String((c.solicitudes || []).filter(function(sol) {
-            return String(sol.estatus || '').trim().toUpperCase() === 'PENDIENTE';
-          }).length);
+          $('home-solicitudes-proceso').textContent = String((c.solicitudes || []).filter(esSolicitudPendienteContigo).length);
         }
         if ($('home-por-autorizar')) {
           $('home-por-autorizar').textContent = String((c.mis_autorizaciones || []).length);
@@ -1516,26 +1559,11 @@
               ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
           }).length);
         }
-        var leidosPulse = [];
-        try {
-          var rawLeidos = JSON.parse(localStorage.getItem('radix_pulse_leidos') || '[]');
-          if (Array.isArray(rawLeidos)) leidosPulse = rawLeidos;
-        } catch (e) {}
-        var totalAvisos = (c.mis_autorizaciones || []).length + (c.mis_notificaciones_pulse || []).filter(function(msg) {
-          var tipo = String(msg.tipo_seguimiento || '').trim();
-          var estatus = String(msg.estatus_seguimiento || msg.estatus || '').trim();
-          var requiereAccion = tipo && tipo !== 'Informativo' &&
-            ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
-          return leidosPulse.indexOf(String(msg.folio)) === -1 || requiereAccion;
-        }).length;
-        if ($('badge-avisos-top')) {
-          $('badge-avisos-top').textContent = totalAvisos > 99 ? '99+' : String(totalAvisos);
-          $('badge-avisos-top').classList.toggle('hidden', totalAvisos === 0);
-        }
+        pintarBadgeAvisosContigo();
         if ($('home-cola-row')) $('home-cola-row').classList.toggle('hidden', cola.length === 0);
         if ($('home-cola-pendiente')) $('home-cola-pendiente').textContent = String(cola.length);
         if ($('home-sync-fecha')) {
-          $('home-sync-fecha').textContent = c.sincronizado_en ? c.sincronizado_en.slice(0, 16).replace('T', ' ') : '--';
+          $('home-sync-fecha').textContent = formatearFechaHoraMexicoContigo(c.sincronizado_en);
         }
       }
 
@@ -2035,6 +2063,7 @@
           tab = 'inicio';
         }
         appState.tab = tab;
+        pintarBadgeAvisosContigo();
         ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'configuracion', 'perfil'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
@@ -2386,6 +2415,12 @@
         $('modal-qr-overlay').classList.add('hidden');
       });
 
+      if ($('btn-cancelar-solicitud')) {
+        $('btn-cancelar-solicitud').addEventListener('click', function() {
+          $('sol-comentarios').value = '';
+          cambiarTab('inicio');
+        });
+      }
       $('form-solicitud').addEventListener('submit', function(ev) {
         ev.preventDefault();
         var c = appState.cache;
