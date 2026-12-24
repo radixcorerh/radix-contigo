@@ -718,8 +718,8 @@ body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body.tema-oscuro .top
 /* ===== CONTIGO MODO OSCURO NEGRO PURO 2026-12-24 =====
    Oscar: negro puro de fondo, sin matiz; tarjetas gris carbon
    #1c1c1e con borde blanco tenue para separarlas del fondo.
-   En oscuro no se pinta la imagen de Core: fondo #000 limpio
-   (aplicarAssetsContigo la retira y la restaura en claro). */
+   En oscuro se pinta el fondo noche oficial (fondo_noche.webp, misma
+   imagen de Core en version noche) sobre #000; en claro, la de siempre. */
 html:has(body.tema-oscuro){background-color:#000000}
 body.tema-oscuro{background-color:#000000;background-image:none;color:#fff}
 body.tema-oscuro .card:not(.hero),body.tema-oscuro .quick button,body.tema-oscuro .metric-card,body.tema-oscuro .profile-item,body.tema-oscuro .perfil-card,body.tema-oscuro .role-card,body.tema-oscuro .brigada-person,body.tema-oscuro .day-step,body.tema-oscuro .sheet,body.tema-oscuro .bottom-nav,body.tema-oscuro .shift span{background:#1c1c1e;border:1px solid rgba(255,255,255,.14);color:#fff}
@@ -1249,9 +1249,17 @@ body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#3a3a3c,#1c
         var assets = appState.assets || {};
         var bgUrl = urlImagenSegura(assets.portada_login || assets.fondo_interior || '');
         if (document.body.classList.contains('tema-oscuro')) {
-          // Oscar: modo oscuro negro puro, sin imagen ni matiz.
-          document.body.style.backgroundImage = 'none';
+          // Oscar: fondo noche oficial (misma imagen en version noche)
+          // sobre negro puro, sin matiz; si aun no llega el asset, negro liso.
+          var bgNoche = urlImagenSegura(assets.fondo_noche || '');
           document.body.style.backgroundColor = '#000000';
+          document.body.style.backgroundImage = bgNoche
+            ? "linear-gradient(135deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.45) 100%), url('" + bgNoche + "')"
+            : 'none';
+          document.body.style.backgroundSize = 'cover';
+          document.body.style.backgroundPosition = 'center';
+          document.body.style.backgroundRepeat = 'no-repeat';
+          document.body.style.backgroundAttachment = 'scroll';
         } else {
           document.body.style.backgroundColor = '';
           if (!bgUrl) document.body.style.backgroundImage = '';
