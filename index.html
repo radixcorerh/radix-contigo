@@ -730,6 +730,8 @@ body.tema-oscuro .role-tab.active{background:#2c2c2e;color:#fff}
 body.tema-oscuro .event-tile.active,body.tema-oscuro .nav-btn.active,body.tema-oscuro .nav-btn.nav-checar.active{background:rgba(255,255,255,.16)}
 body.tema-oscuro .sheet-overlay{background:rgba(0,0,0,.65)}
 body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#3a3a3c,#1c1c1e)}
+.checar-te-toca-card{background:#f0fdfa}
+body.tema-oscuro .checar-te-toca-card{background:#2c2c2e;border:1px solid rgba(255,255,255,.14);color:#fff}
 </style>
 </head>
 <body>
@@ -860,7 +862,7 @@ body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#3a3a3c,#1c
             </div>
             <div class="shift"><span>Jornada <span id="chk-turno-nombre">--</span> · <span id="chk-turno-horas" class="mono">09:00 – 18:00</span></span></div>
 
-            <div class="card" style="box-shadow:none;background:#f0fdfa;margin-top:14px"><strong id="checar-te-toca">Te toca: Entrada</strong><div class="sub">Contigo sigue tu secuencia del día; si necesitas otro evento, elígelo abajo.</div><div class="sub" id="checar-centro"></div></div><div style="margin-top: 18px;">
+            <div class="card checar-te-toca-card" style="box-shadow:none;margin-top:14px"><strong id="checar-te-toca">Te toca: Entrada</strong><div class="sub">Contigo sigue tu secuencia del día; si necesitas otro evento, elígelo abajo.</div><div class="sub" id="checar-centro"></div></div><div style="margin-top: 18px;">
               <div class="section-kicker" style="margin-bottom: 8px;">Tipo de Evento</div>
               <div class="event-grid" id="selector-eventos">
                 <button type="button" class="event-tile active" data-evento="Entrada">
