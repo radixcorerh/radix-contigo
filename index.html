@@ -504,7 +504,59 @@
     .profile-chip{display:inline-flex;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.13);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;margin:3px 3px 0 0}
     .role-person{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--radix-border)}.role-avatar{width:42px;height:42px;border-radius:14px;background:#dff6f8;color:#0a4f66;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:0 0 auto}.role-avatar img{width:100%;height:100%;object-fit:cover}
     .status-dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:inline-block}.status-dot.on{background:#1db954;box-shadow:0 0 0 4px rgba(29,185,84,.14)}
-  </style>
+  
+/* ===== PARIDAD MAQUETA CONTIGO 2026-12-24 ===== */
+:root{--p-bg:#e9f5f1;--p-card:#fff;--p-ink:#12312c;--p-muted:#5f7a74;--p-line:#dcebe6;--p-deep:#0d3b34;--p-teal:#0ea5a4;--p-soft:#e2f2ee;--green:#1db954;--coral:#e85d4f;--arena:#a9761f;--lav:#6553b8}
+html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30),transparent 65%),radial-gradient(380px 260px at -20% 105%,rgba(29,185,84,.20),transparent 65%),var(--p-bg)!important;color:var(--p-ink)}
+.app-shell{max-width:430px!important}
+.topbar{background:transparent!important;border:0!important;padding:20px 20px 10px!important;backdrop-filter:none!important}
+.brand-row{gap:11px}.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--p-teal),var(--p-deep));font-family:Poppins;font-size:15px;position:relative}
+.brand-title{font-size:16px;color:var(--p-ink)}.brand-sub{font-size:12.5px;color:var(--p-muted);white-space:normal}
+#hdr-net-status{font-size:11px;color:var(--p-muted)}
+#btn-avisos-top,#btn-config-top{width:40px!important;height:40px!important;background:var(--p-card)!important;border-color:var(--p-line)!important}
+.main-content{padding:4px 18px 118px!important}
+.grid-2{display:block!important}.grid-2>*{margin-bottom:13px}
+.card{background:var(--p-card);border:1px solid var(--p-line);border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:none;backdrop-filter:none}
+.card h3{font-size:14px}.section-kicker{font-size:11.5px;letter-spacing:.12em;color:var(--p-muted)}
+.btn{border-radius:14px;padding:13px 18px;font-weight:600;font-size:15px;min-height:48px}
+.btn-primary,.btn-emerald{background:linear-gradient(140deg,#12805f,var(--p-deep))!important;color:#fff}
+.btn-outline{background:var(--p-soft);color:var(--p-ink);border-color:transparent}
+.field-label{font-size:12.5px;color:var(--p-muted)}
+.field-input,.field-select,.field-textarea{background:var(--p-bg);border:1.5px solid var(--p-line);border-radius:13px;padding:12px 13px;font-size:15px;min-height:48px}
+.list-row{border-color:var(--p-line);padding:12px 0}
+.greet{font-family:Poppins;font-size:21px;font-weight:600;margin:8px 2px 2px}.greet-sub{color:var(--p-muted);font-size:13.5px;margin:0 2px 16px}
+.hero{background:linear-gradient(150deg,#10544a,var(--p-deep) 62%);color:#fff;border:0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,164,.55),transparent 70%)}
+.hero .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75;position:relative;z-index:1}
+.hero .big{font-family:Poppins;font-size:25px;font-weight:600;line-height:1.2;margin:6px 0 4px;position:relative;z-index:1}
+.hero p{margin:0;font-size:13.5px;opacity:.85;position:relative;z-index:1}
+.hero .row{display:flex;gap:10px;margin-top:15px;position:relative;z-index:1}
+.btn-white{background:#fff;color:var(--p-deep);flex:1}.btn-ghostw{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);min-width:58px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px}
+.quick button{background:var(--p-card);border:1px solid var(--p-line);border-radius:17px;padding:13px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--p-ink);font-family:inherit;cursor:pointer}
+.quick .qi{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.qi.teal{background:rgba(14,165,164,.14);color:#07807f}.qi.green{background:rgba(29,185,84,.15);color:#128a43}.qi.lav{background:rgba(101,83,184,.14);color:var(--lav)}.qi.arena{background:rgba(169,118,31,.15);color:var(--arena)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.num{font-family:Poppins;font-size:30px;font-weight:600;line-height:1.1;margin:8px 0 2px}.num small{font-size:14px;color:var(--p-muted)}
+.sub{font-size:12.5px;color:var(--p-muted);line-height:1.45}.bar{height:7px;border-radius:99px;background:var(--p-soft);margin-top:11px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p-teal),var(--green))}
+.role-card{border:1.5px solid rgba(14,165,164,.4);background:rgba(14,165,164,.12);border-radius:20px;padding:16px;align-items:center;margin-bottom:13px}
+.role-card strong{font-size:17px}.role-card small{font-size:12.5px}.role-count{background:var(--p-deep);padding:9px 14px;font-size:13px}
+.clock{text-align:center;padding:14px 0 4px}.clock .t{font-family:Poppins;font-size:56px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.clock .d{color:var(--p-muted);font-size:13.5px;margin-top:6px;text-transform:capitalize}
+.shift{display:flex;justify-content:center;gap:8px;margin:14px 0;flex-wrap:wrap}.shift span{background:var(--p-card);border:1px solid var(--p-line);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600}
+.suggest{display:flex;gap:11px;align-items:center;background:rgba(14,165,164,.12);border:1px solid rgba(14,165,164,.35);border-radius:16px;padding:13px 15px;margin:14px 0;font-size:13.5px;line-height:1.45}
+.event-grid{gap:10px}.event-tile{border:1.5px solid var(--p-line);border-radius:16px;padding:13px 14px;min-height:64px}.event-tile.active{border-color:var(--p-teal);background:rgba(14,165,164,.10)}
+.geo{display:flex;gap:15px;align-items:center}.radar{width:82px;height:82px;flex:none;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(29,185,84,.20) 0 26%,rgba(14,165,164,.13) 27% 52%,rgba(14,165,164,.07) 53% 78%,transparent 79%);border:1.5px dashed rgba(14,165,164,.5)}
+.radar:before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:var(--p-deep);transform:translate(-50%,-50%);border:2.5px solid #fff}
+.radar:after{content:"";position:absolute;left:63%;top:30%;width:13px;height:13px;border-radius:50%;background:var(--green);border:2.5px solid #fff}
+.bottom-nav{left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:402px;margin:auto;background:rgba(255,255,255,.94);border:1px solid var(--p-line);border-radius:26px;box-shadow:0 16px 38px rgba(13,59,52,.22);padding:9px 6px 7px;overflow:visible}
+.nav-btn{min-height:52px;border-radius:16px;color:var(--p-muted);font-size:10.5px}.nav-btn.active{color:#07807f;background:rgba(14,165,164,.12);border:0}
+.nav-btn.nav-checar{background:none!important;transform:none;box-shadow:none;color:var(--p-muted);justify-content:flex-end;overflow:visible}
+.nav-btn.nav-checar svg{width:58px;height:58px;padding:15px;border-radius:50%;background:linear-gradient(150deg,#159a6c,var(--p-deep));color:#fff;border:4px solid var(--p-bg);box-shadow:0 12px 26px rgba(13,59,52,.4);margin-top:-38px}
+.nav-btn.nav-checar.active{color:#07807f}.nav-btn.nav-checar.active svg{background:linear-gradient(150deg,var(--p-teal),#0b7c7b)}
+.profile-banner{border-radius:24px;padding:22px;background:linear-gradient(155deg,#10544a,var(--p-deep) 60%)}
+.role-person{border-color:var(--p-line);padding:12px 0}.role-avatar{border-radius:13px}
+.seg{display:flex;background:var(--p-soft);border-radius:13px;padding:4px;gap:4px;margin-bottom:13px}.seg .btn{flex:1}
+@media(min-width:960px){.desktop-nav{display:none!important}.bottom-nav{display:grid!important}.main-content{padding-bottom:118px!important}}
+</style>
 </head>
 <body>
   <div id="contigo-toast" class="toast-bar hidden"></div>
@@ -583,7 +635,7 @@
           <span id="hdr-net-text">En línea</span>
         </span>
         <button type="button" id="btn-avisos-top" data-tab="notificaciones" aria-label="Mis notificaciones" title="Mis notificaciones" style="position:relative;width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
-          <img data-asset="pulse" alt="" style="width:22px;height:22px;object-fit:contain;">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="width:21px;height:21px;display:block;" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span id="badge-avisos-top" class="hidden" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;">0</span>
         </button>
         <button type="button" id="btn-config-top" data-tab="configuracion" aria-label="Configuración" title="Configuración" style="width:38px;height:38px;border-radius:999px;border:1px solid var(--radix-border);background:var(--radix-surface);color:#0D3B34;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
@@ -597,85 +649,28 @@
 
     <main class="main-content">
       <!-- TAB 0: INICIO (PANTALLA DE BIENVENIDA Y RESUMEN) -->
-      <section id="tab-inicio" class="grid-2">
-        <div style="display: flex; flex-direction: column; gap: 16px; order: 1;">
-          <div class="card" style="background: linear-gradient(135deg, #0D3B34 0%, #0EA5A4 100%); color: #ffffff; border: none;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
-              <div>
-                <div class="section-kicker" style="color: #ccfbf1;">Portal del Colaborador</div>
-                <h2 id="home-saludo" style="margin: 6px 0 4px; font-size: 22px; letter-spacing: -0.02em;">Hola</h2>
-                <div id="home-subtitulo" style="font-size: 13px; color: #e2e8f0;">--</div>
-              </div>
-              <span id="home-num-emp" class="mono" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">No. Emp: --</span>
-            </div>
-            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.18); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
-              <div>
-                <div style="color: #ccfbf1; font-size: 11px;">Turno asignado</div>
-                <div id="home-turno" style="font-weight: 700; margin-top: 2px;">--</div>
-              </div>
-              <div>
-                <div style="color: #ccfbf1; font-size: 11px;">Horario</div>
-                <div id="home-horario" class="mono" style="font-weight: 700; margin-top: 2px;">--</div>
-              </div>
-            </div>
-          </div>
-
-          <div id="home-secciones-rol" style="display:flex;flex-direction:column;gap:10px"></div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 16px; order: 2;">
-          <div class="card">
-            <div class="section-kicker">Resumen de Hoy</div>
-            <h3 style="margin: 6px 0 12px; font-size: 16px;">Actividad de hoy</h3>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Turno de hoy</span>
-              <span id="home-resumen-turno" style="font-weight: 700; text-align: right; font-size: 13px;">--</span>
-            </div>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Marcajes del turno</span>
-              <span id="home-marcajes-turno" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
-            </div>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Último marcaje</span>
-              <span id="home-ultimo-marcaje" style="font-weight: 700; text-align: right; font-size: 13px;">Sin marcajes en este turno</span>
-            </div>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Solicitudes en proceso</span>
-              <span id="home-solicitudes-proceso" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
-            </div>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Por autorizar</span>
-              <span id="home-por-autorizar" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
-            </div>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Mensajes Pulse por responder</span>
-              <span id="home-pulse-responder" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
-            </div>
-            <div class="list-row hidden" id="home-cola-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Marcajes por sincronizar</span>
-              <span id="home-cola-pendiente" class="mono" style="font-weight: 700; font-size: 13px;">0</span>
-            </div>
-            <div class="list-row">
-              <span style="color: var(--radix-muted); font-size: 13px;">Última actualización</span>
-              <span id="home-sync-fecha" class="mono" style="font-size: 12px;">--</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tab-rol" class="hidden"><div class="card"><button type="button" class="btn btn-outline" onclick="cambiarTab('inicio')">← Mi vista</button><div class="section-kicker" style="margin-top:16px">Sección por rol</div><h3 id="rol-titulo" style="margin:5px 0 3px;font-size:20px">Mi equipo</h3><p id="rol-subtitulo" style="margin:0;color:var(--radix-muted);font-size:13px"></p><div id="rol-resumen" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0"></div><div id="rol-acciones"></div><div id="rol-lista"></div><div id="rol-marcajes"></div></div></section>
+      <section id="tab-inicio">
+<div class="greet" id="home-saludo">Hola</div><p class="greet-sub" id="home-subtitulo">--</p>
+<div class="card hero"><div class="k">Estatus de hoy</div><div class="big" id="home-estatus-hoy">Aún no registras tu entrada</div><p id="home-estatus-detalle">Tu jornada está por comenzar.</p><div class="row"><button type="button" class="btn btn-white" onclick="cambiarTab('checar')">⌖ Checar entrada</button><button type="button" class="btn btn-ghostw" onclick="cambiarTab('gafete')" aria-label="Gafete QR">▦</button></div>
+<div style="display:none"><span id="home-num-emp"></span><span id="home-turno"></span><span id="home-horario"></span></div></div>
+<div id="home-secciones-rol"></div>
+<div class="quick"><button onclick="cambiarTab('gafete')"><span class="qi teal">▦</span>Gafete QR</button><button onclick="cambiarTab('solicitudes')"><span class="qi green">＋</span>Solicitar</button><button onclick="cambiarTab('solicitudes')"><span class="qi arena">▤</span>Justificante</button><button onclick="cambiarTab('notificaciones')"><span class="qi lav">♧</span>Avisos</button></div>
+<div class="grid2"><div class="card"><h3>Vacaciones</h3><div class="num" id="home-vacaciones-num">—</div><div class="sub" id="home-vacaciones-sub">Consulta tu saldo en Solicitudes</div><div class="bar"><i style="width:35%"></i></div></div>
+<div class="card"><h3>Tu semana</h3><div class="num"><span id="home-marcajes-turno">0</span><small> marcajes</small></div><div class="sub" id="home-ultimo-marcaje">Sin marcajes en este turno</div></div></div>
+<div class="card"><h3>Pendientes que debes</h3><div class="list-row"><span>Solicitudes en proceso</span><strong id="home-solicitudes-proceso">0</strong></div><div class="list-row"><span>Por autorizar</span><strong id="home-por-autorizar">0</strong></div><div class="list-row"><span>Pulse por responder</span><strong id="home-pulse-responder">0</strong></div><div class="list-row hidden" id="home-cola-row"><span>Marcajes por sincronizar</span><strong id="home-cola-pendiente">0</strong></div><div class="list-row"><span>Última actualización</span><span id="home-sync-fecha" class="mono" style="font-size:12px">--</span></div><div style="display:none" id="home-resumen-turno"></div></div>
+</section>
+<section id="tab-rol" class="hidden"><div class="card"><button type="button" class="btn btn-outline" onclick="cambiarTab('inicio')">← Mi vista</button><div class="section-kicker" style="margin-top:16px">Sección por rol</div><h3 id="rol-titulo" style="margin:5px 0 3px;font-size:20px">Mi equipo</h3><p id="rol-subtitulo" style="margin:0;color:var(--radix-muted);font-size:13px"></p><div id="rol-resumen" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0"></div><div id="rol-acciones"></div><div id="rol-lista"></div><div id="rol-marcajes"></div></div></section>
       <!-- TAB 1: CHECAR (GPS + GEOCERCA + OPCIONAL BIOMETRÍA + COLA OFFLINE) -->
       <section id="tab-checar" class="grid-2 hidden">
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
               <div>
-                <div class="section-kicker">Reloj y Turno Asignado</div>
-                <div id="reloj-hora" class="mono" style="font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px;">00:00:00</div>
-                <div id="reloj-fecha" style="font-size: 13px; color: var(--radix-muted); margin-top: 2px;">Cargando fecha...</div>
+                <div class="clock"><div class="section-kicker">Reloj y turno asignado</div>
+                <div id="reloj-hora" class="t">00:00:00</div>
+                <div id="reloj-fecha" class="d">Cargando fecha...</div>
               </div>
-              <div style="text-align: right;">
-                <div class="section-kicker">Jornada</div>
+              </div><div class="shift"><span>
                 <div id="chk-turno-nombre" style="font-size: 13px; font-weight: 700; margin-top: 4px;">--</div>
                 <div id="chk-turno-horas" class="mono" style="font-size: 12px; color: var(--radix-muted);">09:00 – 18:00</div>
               </div>
@@ -713,10 +708,10 @@
 
             <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
               <button type="button" id="btn-marcar-gps" class="btn btn-emerald" style="width: 100%; min-height: 52px; font-size: 15px;">
-                Registrar Entrada con GPS
+                Registrar entrada
               </button>
               <button type="button" id="btn-marcar-facial" class="btn btn-outline hidden" style="width: 100%;">
-                Verificar Rostro (Biometría) y Checar
+                Verificar rostro y checar
               </button>
             </div>
 
@@ -736,11 +731,11 @@
           <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
               <div>
-                <div class="section-kicker">Ubicación GPS &amp; Geocerca</div>
+                <div class="geo"><div class="radar"></div><div><div class="section-kicker">Ubicación y geocerca</div>
                 <div id="geo-titulo" style="font-size: 15px; font-weight: 800; margin-top: 4px;">Obteniendo posición...</div>
               </div>
               <button type="button" id="btn-refrescar-gps" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
-                Actualizar GPS
+                Actualizar ubicación
               </button>
             </div>
 
@@ -797,8 +792,7 @@
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
             <div>
-              <div class="section-kicker">Mis marcajes</div>
-              <h3 style="margin: 4px 0 0; font-size: 16px;">Marcajes del turno actual</h3>
+              <div class="greet">Mis marcajes</div><p class="greet-sub">Tu jornada, tal como quedó registrada</p><h3>Hoy</h3>
             </div>
           </div>
           <div id="historial-contenedor"></div>
@@ -809,8 +803,7 @@
       <section id="tab-solicitudes" class="hidden">
         <div class="grid-2">
           <div class="card">
-            <div class="section-kicker">Nueva Incidencia o Permiso</div>
-            <h3 style="margin: 4px 0 14px; font-size: 16px;">Enviar solicitud a Capital Humano</h3>
+            <div class="greet">Mis solicitudes</div><p class="greet-sub">Vacaciones, permisos e incapacidades</p><h3 style="margin:4px 0 14px">Nueva solicitud</h3>
             <form id="form-solicitud" style="display: flex; flex-direction: column; gap: 12px;">
               <div>
                 <label class="field-label" for="sol-tipo">Tipo de Evento / Incidencia</label>
@@ -843,7 +836,7 @@
 
           <div style="display: flex; flex-direction: column; gap: 16px;">
             <div class="card">
-              <div class="section-kicker">Historial de Solicitudes</div>
+              <h3>En curso y recientes</h3>
               <div id="lista-solicitudes" style="margin-top: 8px;"></div>
             </div>
 
@@ -854,7 +847,7 @@
       <!-- TAB 5: MIS NOTIFICACIONES -->
       <section id="tab-notificaciones" class="hidden">
         <div class="card">
-          <div class="section-kicker">Mis notificaciones</div>
+          <div class="greet">Avisos</div><p class="greet-sub">Autorizaciones y mensajes Pulse</p>
           <div style="display: flex; gap: 8px; margin: 12px 0;">
             <button type="button" id="btn-notif-aut" class="btn btn-primary" onclick="conmutarNotificacionesContigo('aut')">Autorizaciones</button>
             <button type="button" id="btn-notif-pulse" class="btn btn-outline" onclick="conmutarNotificacionesContigo('pulse')">Mensajes Pulse</button>
@@ -866,7 +859,7 @@
       <!-- TAB CONFIGURACIÓN -->
       <section id="tab-configuracion" class="hidden">
         <div class="card" style="max-width: 640px; margin: 0 auto;">
-          <div class="section-kicker">Configuración</div>
+          <div class="greet">Configuración</div><p class="greet-sub">Dispositivo y sesión</p>
           <h3 style="margin: 6px 0 12px; font-size: 16px;">Dispositivo y sesión</h3>
           <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
             Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
@@ -1523,7 +1516,7 @@
 
       var brigadaContigo={inicio:null,ubicados:{}};
       function seccionesRolContigo(){var x=appState.cache&&appState.cache.secciones_contigo;return x&&Array.isArray(x.secciones)?x.secciones:[]}
-      function renderSeccionesRolContigo(){var box=$('home-secciones-rol');if(!box)return;var secs=seccionesRolContigo();box.innerHTML=secs.map(function(sec){var pend=sec.id==='jefe'||sec.id==='rh'?((appState.cache.mis_autorizaciones||[]).length):0;return '<button type="button" class="role-card" onclick="abrirSeccionRolContigo(\''+escHtml(sec.id)+'\')"><span><strong>'+escHtml(sec.titulo)+'</strong><small>'+escHtml(sec.subtitulo||'')+'</small></span><span class="role-count">'+(pend?pend+' por autorizar':((sec.resumen&&sec.resumen.en_sitio)||0)+' en sitio')+' →</span></button>'}).join('')+'<button type="button" class="role-card" onclick="cambiarTab(\'gafete\')"><span><strong>Mi gafete</strong><small>Credencial digital y código QR</small></span><span class="role-count">Abrir →</span></button>'}
+      function renderSeccionesRolContigo(){var box=$('home-secciones-rol');if(!box)return;var secs=seccionesRolContigo();box.innerHTML=secs.map(function(sec){var pend=sec.id==='jefe'||sec.id==='rh'?((appState.cache.mis_autorizaciones||[]).length):0;return '<button type="button" class="role-card" onclick="abrirSeccionRolContigo(\''+escHtml(sec.id)+'\')"><span><strong>'+escHtml(sec.titulo)+'</strong><small>'+escHtml(sec.subtitulo||'')+'</small></span><span class="role-count">'+(pend?pend+' por autorizar':((sec.resumen&&sec.resumen.en_sitio)||0)+' en sitio')+' →</span></button>'}).join('')}
       function abrirSeccionRolContigo(id){var sec=seccionesRolContigo().filter(function(x){return x.id===id})[0];if(!sec)return;appState.seccionRol=sec;$('rol-titulo').textContent=sec.titulo;$('rol-subtitulo').textContent=sec.subtitulo||'';var r=sec.resumen||{};$('rol-resumen').innerHTML=[['En sitio',r.en_sitio||0],['Total',r.total||0],['Sin marcaje',r.sin_marcaje||0]].map(function(x){return '<div style="background:#f0fdfa;border:1px solid #ccfbf1;border-radius:14px;padding:11px;text-align:center"><div class="mono" style="font-size:20px;font-weight:800;color:#042f3e">'+x[1]+'</div><div style="font-size:11px;color:var(--radix-muted)">'+x[0]+'</div></div>'}).join('');
         var acciones='';if(sec.id==='jefe'||sec.id==='rh')acciones='<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px" onclick="cambiarTab(\'notificaciones\')">Autorizaciones y mensajes Pulse · '+((appState.cache.mis_autorizaciones||[]).length)+' por autorizar</button>';
         if(sec.id==='brigadista')acciones=brigadaContigo.inicio?'<button type="button" class="btn btn-emerald" style="width:100%;margin-bottom:12px" onclick="cerrarPaseBrigadaContigo(this)">Cerrar pase y guardar reporte</button>':'<button type="button" class="btn btn-danger-outline" style="width:100%;margin-bottom:12px" onclick="iniciarPaseBrigadaContigo()">Iniciar pase de lista · simulacro o siniestro</button>';
@@ -1545,7 +1538,7 @@
         var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
 
         if ($('home-saludo')) $('home-saludo').textContent = saludo + ', ' + primerNom;
-        if ($('home-subtitulo')) $('home-subtitulo').textContent = (c.empresa ? c.empresa.nombre : '') + ' · ' + (col.puesto || col.departamento || '');
+        if ($('home-subtitulo')) $('home-subtitulo').textContent = 'Jornada ' + (hor.nombre || col.turno || '') + ' · ' + (hor.hora_entrada||'09:00') + ' – ' + (hor.hora_salida||'18:00');
         if ($('home-num-emp')) $('home-num-emp').textContent = 'No. Emp: ' + numEmp;
         if ($('home-turno')) $('home-turno').textContent = hor.nombre || col.turno || '--';
         if ($('home-horario')) $('home-horario').textContent = (hor.hora_entrada || '09:00') + ' – ' + (hor.hora_salida || '18:00');
@@ -1581,8 +1574,7 @@
               ['Completado', 'Enterado', 'Autorizado', 'Rechazado'].indexOf(estatus) === -1;
           }).length);
         }
-        pintarBadgeAvisosContigo();
-        renderSeccionesRolContigo();
+        if($('home-estatus-hoy'))$('home-estatus-hoy').textContent=ultimo?('Último marcaje: '+ultimo.evento):'Aún no registras tu entrada'; if($('home-estatus-detalle'))$('home-estatus-detalle').textContent=ultimo?('Registrado a las '+ultimo.hora+' · '+(ultimo.ubicacion||'Radix Contigo')):('Tu jornada empieza a las '+(hor.hora_entrada||'09:00')+'.'); pintarBadgeAvisosContigo(); renderSeccionesRolContigo();
         if ($('home-cola-row')) $('home-cola-row').classList.toggle('hidden', cola.length === 0);
         if ($('home-cola-pendiente')) $('home-cola-pendiente').textContent = String(cola.length);
         if ($('home-sync-fecha')) {
@@ -1660,7 +1652,7 @@
         if (!coords) {
           $('geo-titulo').textContent = 'Sin señal GPS';
           $('geo-titulo').style.color = 'var(--radix-ink)';
-          $('geo-detalle').textContent = 'Pulsa Actualizar GPS para obtener tu ubicación actual.';
+          $('geo-detalle').textContent = 'Pulsa Actualizar ubicación para obtener tu ubicación actual.';
           $('geo-coords').textContent = '--';
           $('geo-prec').textContent = '--';
           $('geo-dist').textContent = '--';
@@ -2064,7 +2056,7 @@
             appState.eventoSeleccionado = 'Entrada';
             var tileEntrada = document.querySelector('#selector-eventos [data-evento="Entrada"]');
             if (tileEntrada) tileEntrada.classList.add('active');
-            $('btn-marcar-gps').textContent = 'Registrar Entrada con GPS';
+            $('btn-marcar-gps').textContent = 'Registrar entrada';
           }
         });
 
