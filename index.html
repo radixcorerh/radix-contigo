@@ -1017,9 +1017,9 @@ body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#0a4f66,#0e
           <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
             Al cerrar sesión este dispositivo se revoca en el servidor: para volver a entrar se necesita un PIN de activación nuevo de Capital Humano.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App</button>
-            <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline">Cerrar sesión en este dispositivo</button>
+          <div style="display: flex; flex-wrap: nowrap; align-items: stretch; gap: 10px;">
+            <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden" style="flex:1 1 0;min-height:52px;height:auto;text-align:center;">Instalar App</button>
+            <button type="button" id="btn-cerrar-sesion" class="btn btn-danger-outline" style="flex:1 1 0;min-height:52px;height:auto;text-align:center;">Cerrar sesión en este dispositivo</button>
           </div>
         </div>
       </section>
@@ -2150,7 +2150,7 @@ body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#0a4f66,#0e
       window.brilloGafeteContigo=brilloGafeteContigo;
       function solicitarCorreccionMarcajeContigo(){cambiarTab('solicitudes');if($('sol-comentarios'))$('sol-comentarios').value='Solicito corrección de un marcaje: ';mostrarToast('Describe el marcaje a corregir y envía la solicitud.','ok')}
       window.solicitarCorreccionMarcajeContigo=solicitarCorreccionMarcajeContigo;
-      function cerrarSheetContigo(){$('contigo-sheet').innerHTML=''}window.cerrarSheetContigo=cerrarSheetContigo;
+      function cerrarSheetContigo(){$('contigo-sheet').innerHTML=''}window.cerrarSheetContigo=cerrarSheetContigo;window.abrirSheetContigo=abrirSheetContigo;window.mostrarToast=mostrarToast;
       function abrirSheetContigo(html){$('contigo-sheet').innerHTML='<div class="sheet-overlay" onclick="if(event.target===this)cerrarSheetContigo()"><div class="sheet"><button class="btn btn-outline" style="float:right" onclick="cerrarSheetContigo()">Cerrar</button>'+html+'</div></div>'}
       function fichaRapidaContigo(id){var sec=appState.seccionRol||{};var x=(sec.equipo||[]).find(function(p){return String(p.id_persona)===String(id)});if(!x)return;abrirSheetContigo('<h3>'+escHtml(x.nombre)+'</h3><p class="sub">'+escHtml([x.puesto,x.departamento].filter(Boolean).join(' · '))+'</p><div class="list-row"><span>Hoy</span><strong>'+escHtml(x.ultimo_evento||'Sin marcaje')+'</strong></div><div class="list-row"><span>Ubicación</span><strong>'+escHtml(x.ubicacion||'—')+'</strong></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarSheetContigo();cambiarTab(\'notificaciones\')">Ver avisos Pulse</button>')}
       window.fichaRapidaContigo=fichaRapidaContigo;
