@@ -596,7 +596,7 @@ section.hidden,.grid-2.hidden{display:none!important}
 .chip{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;background:#e0f2f2;color:#0a4f66}.chip.warn{background:#fff1f2;color:#be123c}.chip.ok{background:#dcfce7;color:#166534}.chip.amber{background:#fef3c7;color:#92400e}.chip.lav{background:#ede9fe;color:#5b21b6}
 .metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.metric-card{background:#fff;border:1px solid var(--p-line);border-radius:18px;padding:14px}.metric-card b{font:800 24px Poppins,sans-serif;color:var(--p-deep)}.metric-card span{display:block;color:var(--p-muted);font-size:12px;margin-top:2px}
 .bar-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--p-line);font-size:13px}.mini-bar{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:6px}.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0ea5a4);border-radius:99px}
-.profile-menu{display:grid;gap:10px;margin:14px 0}.profile-item{width:100%;text-align:left;background:#fff;border:1px solid var(--p-line);border-radius:18px;padding:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:inherit;cursor:pointer}.profile-item{font-size:15px;line-height:1.45}.profile-item strong{font-family:Poppins,Inter,sans-serif;font-size:15px;font-weight:600;color:var(--p-deep)}.profile-item small{display:block;font-size:12.5px;line-height:1.45;color:var(--p-muted);margin-top:2px}
+.profile-menu{display:grid;gap:10px;margin:14px 0 10px}.profile-item{width:100%;text-align:left;background:#fff;border:1px solid var(--p-line);border-radius:18px;padding:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:inherit;cursor:pointer}.profile-item{font-size:15px;line-height:1.45}.profile-item strong{font-family:Poppins,Inter,sans-serif;font-size:15px;font-weight:600;color:var(--p-deep)}.profile-item small{display:block;font-size:12.5px;line-height:1.45;color:var(--p-muted);margin-top:2px}
 .sheet-overlay{position:fixed;inset:0;background:rgba(4,47,62,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#fff;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px;box-sizing:border-box}.sheet h3{margin:0 0 6px;color:var(--p-deep)}
 .day-line{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.day-step{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:14px;padding:10px;text-align:center;font-size:11px}.day-step b{display:block;font-size:12px;color:var(--p-deep)}.day-step.next{background:#fef3c7;border-color:#fde68a}
 body.tema-oscuro{color:#e6fffb}body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body.tema-oscuro .topbar{background:rgba(10,36,32,.55)!important;color:#e6fffb}body.tema-oscuro .card,body.tema-oscuro .profile-item,body.tema-oscuro .metric-card{background:#12332d;color:#e6fffb;border-color:rgba(127,212,224,.25)}body.tema-oscuro .greet,body.tema-oscuro h3,body.tema-oscuro .brand-title,body.tema-oscuro .role-card strong,body.tema-oscuro .profile-item strong{color:#fff}body.tema-oscuro .brand-sub,body.tema-oscuro .role-card small{color:#b7e4ea}body.tema-oscuro .role-card,body.tema-oscuro .quick button{background:#12332d;color:#e6fffb}body.tema-oscuro .greet-sub,body.tema-oscuro .sub{color:#b7e4ea}
@@ -609,16 +609,16 @@ body.tema-oscuro{color:#e6fffb}body.tema-oscuro .app-shell,body.tema-oscuro .mai
 .sheet .role-card:last-child{margin-bottom:2px}
 body.tema-oscuro .sheet{background:#12332d;color:#e6fffb}
 /* Mi perfil: expediente en tarjetas colapsables + ajustes dentro de Configuración */
-.perfil-card{padding:0;overflow:hidden}
-.perfil-card-head{width:100%;box-sizing:border-box;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px;color:inherit}
-.perfil-card-head .section-kicker{display:block}
-.perfil-card-title{display:block;margin-top:4px;font-family:Poppins,Inter,sans-serif;font-size:15px;font-weight:600;color:var(--p-deep)}#tab-perfil .section-kicker{font-size:12.5px}
+.perfil-card{background:#fff;border:1px solid var(--p-line);border-radius:18px;padding:0;overflow:hidden;margin-bottom:10px}
+.perfil-card-head{width:100%;box-sizing:border-box;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;color:inherit;font-size:15px;line-height:1.45}
+.perfil-card-title{display:block;font-family:Poppins,Inter,sans-serif;font-size:15px;font-weight:600;line-height:1.45;color:var(--p-deep)}
+.perfil-card-sub{display:block;font-size:12.5px;line-height:1.45;color:var(--p-muted);margin-top:2px}
 .perfil-card-side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.perfil-chevron{font-size:22px;line-height:1;color:var(--p-muted);transition:transform .18s ease}
+.perfil-chevron{font-size:15px;line-height:1.45;transition:transform .18s ease}
 .perfil-card-head[aria-expanded="true"] .perfil-chevron{transform:rotate(90deg)}
-.perfil-card-body{padding:0 17px 17px}
+.perfil-card-body{padding:0 15px 15px}
 .config-menu{display:grid;gap:10px;margin:14px 0 18px}
-body.tema-oscuro .perfil-card-title{color:#fff}body.tema-oscuro .metric-card b,body.tema-oscuro .brigada-person,body.tema-oscuro .role-search,body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea{color:#e6fffb}body.tema-oscuro .brigada-person,body.tema-oscuro .role-search,body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea,body.tema-oscuro .bottom-nav,body.tema-oscuro .role-tab{background:#12332d;border-color:rgba(127,212,224,.25)}body.tema-oscuro .bottom-nav button{color:#b7e4ea}
+body.tema-oscuro .perfil-card-title{color:#fff}body.tema-oscuro .perfil-card-sub{color:#b7e4ea}body.tema-oscuro .metric-card b,body.tema-oscuro .brigada-person,body.tema-oscuro .role-search,body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea{color:#e6fffb}body.tema-oscuro .brigada-person,body.tema-oscuro .role-search,body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea,body.tema-oscuro .bottom-nav,body.tema-oscuro .role-tab{background:#12332d;border-color:rgba(127,212,224,.25)}body.tema-oscuro .bottom-nav button{color:#b7e4ea}
 
 /* ===== FONDO E ICONOS OFICIALES CORE + TIPOGRAFIA INSTITUCIONAL 2026-12-24 =====
    Fondo: imagen de la carpeta Drive (RADIX_ASSETS_FOLDER_ID), misma capa ligera
@@ -979,8 +979,8 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
           <div class="card perfil-card">
             <button type="button" class="perfil-card-head" aria-expanded="false" aria-controls="perfil-datos-body" onclick="alternarTarjetaPerfilContigo(this)">
               <span>
-                <span class="section-kicker">Expediente Digital · Solo Lectura</span>
                 <span class="perfil-card-title">Datos del Colaborador</span>
+                <span class="perfil-card-sub">Expediente digital · Solo lectura</span>
               </span>
               <span class="perfil-card-side">
                 <span id="perfil-estatus-badge" style="font-size: 11px; font-weight: 800; color: var(--radix-emerald); background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;">Activo</span>
@@ -993,8 +993,8 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
           <div class="card perfil-card">
             <button type="button" class="perfil-card-head" aria-expanded="false" aria-controls="perfil-historia-body" onclick="alternarTarjetaPerfilContigo(this)">
               <span>
-                <span class="section-kicker">Trayectoria Organizacional</span>
                 <span class="perfil-card-title">Historia Laboral</span>
+                <span class="perfil-card-sub">Trayectoria organizacional</span>
               </span>
               <span class="perfil-card-side"><span class="perfil-chevron" aria-hidden="true">›</span></span>
             </button>
