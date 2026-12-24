@@ -662,6 +662,39 @@ body.tema-oscuro .card:not(.hero),body.tema-oscuro .quick button,body.tema-oscur
 body.tema-oscuro .field-input,body.tema-oscuro .field-select,body.tema-oscuro .field-textarea,body.tema-oscuro .role-search,body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea,body.tema-oscuro .event-tile,body.tema-oscuro .role-tabs,body.tema-oscuro .seg{background:rgba(18,51,45,.55)}
 body.tema-oscuro .event-tile.active{background:rgba(14,165,164,.28)}
 body.tema-oscuro .role-tab.active{background:#12332d}
+
+/* ===== CONTIGO MODO OSCURO: TODAS LAS LETRAS BLANCAS 2026-12-24 =====
+   Oscar: en modo oscuro todas las letras blancas y legibles. Solo conservan
+   tinta oscura los elementos que viven sobre fondo claro por diseño: boton
+   blanco del hero, iniciales sobre avatar/foto claros y la credencial CR80. */
+body.tema-oscuro{--radix-ink:#fff;--radix-muted:#fff;--radix-petrol:#fff;--radix-texto:#fff;--radix-texto-suave:#fff;--radix-verde-titulo:#fff;--p-ink:#fff;--p-muted:#fff;--radix-emerald:#fff;--radix-amber:#fff;--radix-danger:#fff;color:#fff}
+body.tema-oscuro :where(h1,h2,h3,h4,p,span,small,strong,b,label,li,td,th,a,button,input,select,textarea,.brand-title,.brand-sub,.greet,.greet-sub,.sub,.section-kicker,.field-label,.clock .d,.num,.num small,.role-kicker,.role-card strong,.role-card small,.profile-item,.profile-item strong,.profile-item small,.perfil-card-title,.perfil-card-sub,.metric-card b,.metric-card span,.sheet h3,.quick button,.shift span,.event-tile,.suggest,.day-step,.day-step b,.brigada-person,.role-person,.role-tab,.nav-btn,.bottom-nav button):not(#cr80-preview *){color:#fff!important}
+body.tema-oscuro .hero .k,body.tema-oscuro .hero p{opacity:1}
+body.tema-oscuro input::placeholder,body.tema-oscuro textarea::placeholder{color:rgba(255,255,255,.85)!important;opacity:1}
+body.tema-oscuro select option{color:#06384a}
+body.tema-oscuro .btn-outline{background:rgba(18,51,45,.55);border:1px solid rgba(127,212,224,.35)}
+body.tema-oscuro .shift span{background:#12332d;border-color:rgba(127,212,224,.25)}
+body.tema-oscuro .nav-btn.active,body.tema-oscuro .nav-btn.nav-checar.active{background:rgba(14,165,164,.28)}
+body.tema-oscuro .chip{background:rgba(14,165,164,.28);color:#fff!important}
+body.tema-oscuro .chip.ok{background:rgba(29,185,84,.35)}
+body.tema-oscuro .chip.warn{background:rgba(232,93,79,.38)}
+body.tema-oscuro .chip.amber{background:rgba(217,119,6,.42)}
+body.tema-oscuro .chip.lav{background:rgba(101,83,184,.45)}
+body.tema-oscuro #perfil-estatus-badge{background:rgba(29,185,84,.35)!important;border-color:rgba(127,212,224,.4)!important;color:#fff!important}
+body.tema-oscuro .day-step.next{background:rgba(217,119,6,.35);border-color:rgba(251,191,36,.5)}
+body.tema-oscuro .brigada-person.ubicado{background:rgba(29,185,84,.22)}
+body.tema-oscuro .brigada-person.no-localizada{background:rgba(232,93,79,.22)}
+body.tema-oscuro .btn-white,body.tema-oscuro .btn-white *{color:#0a4f66!important}
+body.tema-oscuro .profile-photo,body.tema-oscuro .role-avatar{color:#042f3e!important}
+
+/* ===== CONTIGO HEADER: ICONOS SIN FONDO CIRCULAR 2026-12-24 =====
+   Oscar: los iconos del header sin circulo de fondo; solo el icono oficial
+   sobre la imagen, conservando el area tactil y el badge de avisos. */
+#btn-secciones-top,#btn-avisos-top,#btn-config-top,#btn-tema-top{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important}
+#btn-secciones-top img[data-asset],#btn-config-top img[data-asset],#btn-tema-top img[data-asset]{width:30px;height:30px}
+#btn-avisos-top img[data-asset-oficial]{width:30px!important;height:30px!important}
+body.tema-oscuro .cara-toggle{background:rgba(18,51,45,.55);border-color:rgba(127,212,224,.25)}
+body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#0a4f66,#0ea5a4)}
 </style>
 </head>
 <body>
