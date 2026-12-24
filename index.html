@@ -714,6 +714,19 @@ body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body.tema-oscuro .top
 #badge-secciones-top,#badge-avisos-top{top:0!important;right:0!important}
 .main-content{padding-top:6px!important}
 @media(max-width:380px){.brand-title{font-size:16px!important}#btn-secciones-top,#btn-avisos-top,#btn-config-top,#btn-tema-top{width:38px!important;height:38px!important}#btn-secciones-top img[data-asset],#btn-config-top img[data-asset],#btn-tema-top img[data-asset],#btn-avisos-top img[data-asset-oficial]{width:29px!important;height:29px!important}}
+
+/* ===== CONTIGO MODO OSCURO NEGRO SUAVE 2026-12-24 =====
+   Oscar: en vez del verde oscuro, un negro suave; letras blancas.
+   Superficies neutras #171717/#1c1c1e, velo negro sobre la imagen. */
+body.tema-oscuro{background-color:#111111;color:#fff}
+body.tema-oscuro .card:not(.hero),body.tema-oscuro .quick button,body.tema-oscuro .metric-card,body.tema-oscuro .profile-item,body.tema-oscuro .perfil-card,body.tema-oscuro .role-card,body.tema-oscuro .brigada-person,body.tema-oscuro .day-step,body.tema-oscuro .sheet,body.tema-oscuro .bottom-nav,body.tema-oscuro .shift span{background:#1c1c1e;border-color:rgba(255,255,255,.14);color:#fff}
+body.tema-oscuro .hero{background:linear-gradient(150deg,#262626,#111111 62%)}
+body.tema-oscuro .field-input,body.tema-oscuro .field-select,body.tema-oscuro .field-textarea,body.tema-oscuro .role-search,body.tema-oscuro input,body.tema-oscuro select,body.tema-oscuro textarea,body.tema-oscuro .event-tile,body.tema-oscuro .role-tabs,body.tema-oscuro .seg,body.tema-oscuro .btn-outline,body.tema-oscuro .cara-toggle{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+body.tema-oscuro .field-input:focus,body.tema-oscuro .field-select:focus,body.tema-oscuro .field-textarea:focus,body.tema-oscuro .role-search:focus,body.tema-oscuro input:focus,body.tema-oscuro select:focus,body.tema-oscuro textarea:focus{background:rgba(255,255,255,.14)}
+body.tema-oscuro .role-tab.active{background:#2c2c2e;color:#fff}
+body.tema-oscuro .event-tile.active,body.tema-oscuro .nav-btn.active,body.tema-oscuro .nav-btn.nav-checar.active{background:rgba(255,255,255,.16)}
+body.tema-oscuro .sheet-overlay{background:rgba(0,0,0,.65)}
+body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#3a3a3c,#1c1c1e)}
 </style>
 </head>
 <body>
@@ -1236,7 +1249,7 @@ body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body.tema-oscuro .top
           // Misma imagen y capa ligera que fondo_interior en Core (01_Mod_Core_Bridge_UI):
           // se ve el agua con hojas, no una plasta de color.
           var velo = document.body.classList.contains('tema-oscuro')
-            ? "linear-gradient(135deg, rgba(7, 30, 32, 0.72) 0%, rgba(10, 44, 45, 0.66) 100%)"
+            ? "linear-gradient(135deg, rgba(0, 0, 0, 0.82) 0%, rgba(17, 17, 17, 0.76) 100%)"
             : "linear-gradient(135deg, rgba(235, 250, 244, 0.22) 0%, rgba(203, 239, 232, 0.16) 100%)";
           document.body.style.backgroundImage = velo + ", url('" + bgUrl + "')";
           document.body.style.backgroundSize = 'cover';
