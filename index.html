@@ -1400,7 +1400,50 @@ body.tema-oscuro .checar-te-toca-card{background:#2c2c2e;border:1px solid rgba(2
         }
       });
 
+      // Dispositivo único: si el servidor dice que este equipo ya no es
+      // el activo (se activó otro con PIN nuevo o se revocó), esta sesión
+      // local se cierra de inmediato y regresa a activación. Sin esto, el
+      // equipo anterior seguía "adentro" con su caché aunque cada
+      // operación ya era rechazada en servidor.
+      var expulsandoDispositivoContigo = false;
+      function esErrorDispositivoInactivoContigo(err) {
+        var msg = String((err && err.message) || err || '');
+        return /ya no está activo en Radix Contigo|dispositivo.*revocado|Sesión expirada o incompleta/i.test(msg);
+      }
+      function expulsarDispositivoInactivoContigo(err) {
+        if (expulsandoDispositivoContigo || !appState.cache) return false;
+        expulsandoDispositivoContigo = true;
+        try { cerrarCamaraFacial(); } catch (e) {}
+        try {
+          localStorage.removeItem(CACHE_KEY);
+          localStorage.removeItem(QUEUE_KEY);
+          localStorage.removeItem('radix_contigo_bloqueo_v1');
+          localStorage.removeItem('radix_pulse_leidos');
+        } catch (e) {}
+        appState.cache = null;
+        appState.queue = [];
+        appState.confirmCerrar = false;
+        if ($('btn-cerrar-sesion')) $('btn-cerrar-sesion').textContent = 'Cerrar sesión en este dispositivo';
+        bloqueoDesbloqueado = false;
+        if ($('vista-app')) $('vista-app').classList.add('hidden');
+        if ($('vista-bloqueo')) $('vista-bloqueo').classList.add('hidden');
+        if ($('vista-login')) $('vista-login').classList.remove('hidden');
+        var errBox = $('login-error');
+        if (errBox) {
+          errBox.textContent = 'Este dispositivo ya no está activo en Radix Contigo. Solicita un PIN nuevo a Capital Humano para activar este equipo.';
+          errBox.classList.remove('hidden');
+        }
+        mostrarToast('Este dispositivo ya no está activo. Se activó otro equipo.', 'error');
+        setTimeout(function() { expulsandoDispositivoContigo = false; }, 800);
+        return true;
+      }
       function invocarBackend(accionDoPost, fnGas, payload) {
+        return invocarBackendInternoContigo(accionDoPost, fnGas, payload).catch(function(err) {
+          if (esErrorDispositivoInactivoContigo(err)) expulsarDispositivoInactivoContigo(err);
+          throw err;
+        });
+      }
+      function invocarBackendInternoContigo(accionDoPost, fnGas, payload) {
         if (esModoOffline()) {
           return Promise.reject(new Error('MODO_OFFLINE'));
         }
@@ -2726,6 +2769,9 @@ body.tema-oscuro .checar-te-toca-card{background:#2c2c2e;border:1px solid rgba(2
           mostrarBloqueoContigo(false, null);
         }
         bloqueoOcultoEn = 0;
+        if (bloqueoDesbloqueado && appState.cache && appState.cache.colaborador) {
+          sincronizarColaOffline(true);
+        }
       });
 
       $('form-login-contigo').addEventListener('submit', function(ev) {
@@ -3067,7 +3113,7 @@ body.tema-oscuro .checar-te-toca-card{background:#2c2c2e;border:1px solid rgba(2
 
       window.addEventListener('online', function() {
         actualizarIndicadorRed();
-        if (appState.queue.length > 0) sincronizarColaOffline(true);
+        if (appState.cache && appState.cache.colaborador) sincronizarColaOffline(true);
       });
       window.addEventListener('offline', actualizarIndicadorRed);
 
