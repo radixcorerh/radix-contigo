@@ -732,6 +732,15 @@ body.tema-oscuro .sheet-overlay{background:rgba(0,0,0,.65)}
 body.tema-oscuro .cara-pill.active{background:linear-gradient(135deg,#3a3a3c,#1c1c1e)}
 .checar-te-toca-card{background:#f0fdfa}
 body.tema-oscuro .checar-te-toca-card{background:#2c2c2e;border:1px solid rgba(255,255,255,.14);color:#fff}
+/* Dispositivo y sesion: instalar y cerrar sesion se distinguen por color
+   en claro y oscuro, con texto blanco legible en ambos. */
+#btn-instalar-pwa{background:linear-gradient(140deg,#0a4f66,#0ea5a4)!important;border:1px solid #0a4f66!important;color:#fff!important}
+#btn-cerrar-sesion{background:#c2413a!important;border:1px solid #a9322c!important;color:#fff!important}
+#btn-instalar-pwa:hover:not(:disabled){background:linear-gradient(140deg,#083f52,#0b8f8e)!important}
+#btn-cerrar-sesion:hover:not(:disabled){background:#a9322c!important}
+#btn-instalar-pwa:focus-visible,#btn-cerrar-sesion:focus-visible{outline:3px solid rgba(14,165,164,.45);outline-offset:2px}
+body.tema-oscuro #btn-instalar-pwa{background:linear-gradient(140deg,#0d627a,#0ea5a4)!important;border-color:rgba(127,212,224,.55)!important}
+body.tema-oscuro #btn-cerrar-sesion{background:#b42318!important;border-color:rgba(255,170,160,.55)!important}
 </style>
 </head>
 <body>
