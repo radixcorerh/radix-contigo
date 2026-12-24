@@ -556,6 +556,32 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
 .role-person{border-color:var(--p-line);padding:12px 0}.role-avatar{border-radius:13px}
 .seg{display:flex;background:var(--p-soft);border-radius:13px;padding:4px;gap:4px;margin-bottom:13px}.seg .btn{flex:1}
 @media(min-width:960px){.desktop-nav{display:none!important}.bottom-nav{display:grid!important}.main-content{padding-bottom:118px!important}}
+
+/* ===== ONE-TO-ONE INICIO/CHECAR vs MAQUETA 2026-12-24 ===== */
+.topbar{position:static!important;z-index:auto}
+.brand-row{display:flex;align-items:center;min-width:0;flex:1}
+#hdr-logo-img{display:none!important}
+#hdr-logo-mark{overflow:visible!important;flex:0 0 auto}
+#hdr-logo-mark:after{content:"";position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2.5px solid var(--p-bg)}
+#hdr-net-status{display:none!important}
+.brand-title{font-family:Poppins,Inter,sans-serif;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .btn svg,.quick .qi svg{width:20px;height:20px;flex:0 0 auto}
+.hero .btn-ghostw svg{width:22px;height:22px}
+.card-title-ico{display:flex;align-items:center;gap:7px}
+.card-title-ico svg{width:17px;height:17px;color:#07807f;flex:0 0 auto}
+.role-card{gap:13px;text-align:left}
+.role-ico{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#0b7c7b,var(--p-deep));color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.role-ico svg{width:24px;height:24px}
+.role-copy{flex:1;min-width:0}
+.role-kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--p-muted);margin-bottom:2px}
+.role-enter{background:var(--p-deep);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13px;flex:0 0 auto}
+#tab-checar .clock{padding:8px 0 2px}
+#tab-checar .clock .t{font-size:54px}
+#tab-checar .shift{margin:12px 0 2px}
+.geo-head{display:flex;gap:15px;align-items:center}
+.geo-head .geo-copy{flex:1;min-width:0}
+.nav-btn svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -651,12 +677,12 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
       <!-- TAB 0: INICIO (PANTALLA DE BIENVENIDA Y RESUMEN) -->
       <section id="tab-inicio">
 <div class="greet" id="home-saludo">Hola</div><p class="greet-sub" id="home-subtitulo">--</p>
-<div class="card hero"><div class="k">Estatus de hoy</div><div class="big" id="home-estatus-hoy">Aún no registras tu entrada</div><p id="home-estatus-detalle">Tu jornada está por comenzar.</p><div class="row"><button type="button" class="btn btn-white" onclick="cambiarTab('checar')">⌖ Checar entrada</button><button type="button" class="btn btn-ghostw" onclick="cambiarTab('gafete')" aria-label="Gafete QR">▦</button></div>
+<div class="card hero"><div class="k">Estatus de hoy</div><div class="big" id="home-estatus-hoy">Aún no registras tu entrada</div><p id="home-estatus-detalle">Tu jornada está por comenzar.</p><div class="row"><button type="button" class="btn btn-white" onclick="cambiarTab('checar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6.5M9 14c0 3-.7 5-2 7M6.5 10.5A6 6 0 0 1 18 12c0 2-.2 3.8-.7 5.5M5 8a8 8 0 0 1 14 3M12 14v3"/></svg>Checar entrada</button><button type="button" class="btn btn-ghostw" onclick="cambiarTab('gafete')" aria-label="Gafete QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></button></div>
 <div style="display:none"><span id="home-num-emp"></span><span id="home-turno"></span><span id="home-horario"></span></div></div>
 <div id="home-secciones-rol"></div>
-<div class="quick"><button onclick="cambiarTab('gafete')"><span class="qi teal">▦</span>Gafete QR</button><button onclick="cambiarTab('solicitudes')"><span class="qi green">＋</span>Solicitar</button><button onclick="cambiarTab('solicitudes')"><span class="qi arena">▤</span>Justificante</button><button onclick="cambiarTab('notificaciones')"><span class="qi lav">♧</span>Avisos</button></div>
-<div class="grid2"><div class="card"><h3>Vacaciones</h3><div class="num" id="home-vacaciones-num">—</div><div class="sub" id="home-vacaciones-sub">Consulta tu saldo en Solicitudes</div><div class="bar"><i style="width:35%"></i></div></div>
-<div class="card"><h3>Tu semana</h3><div class="num"><span id="home-marcajes-turno">0</span><small> marcajes</small></div><div class="sub" id="home-ultimo-marcaje">Sin marcajes en este turno</div></div></div>
+<div class="quick"><button onclick="cambiarTab('gafete')"><span class="qi teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span>Gafete QR</button><button onclick="cambiarTab('solicitudes')"><span class="qi green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Solicitar</button><button onclick="cambiarTab('solicitudes')"><span class="qi arena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>Justificante</button><button onclick="cambiarTab('notificaciones')"><span class="qi lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 16H6c1.2-1.4 2-3 2-6a4 4 0 0 1 8 0c0 3 .8 4.6 2 6z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span>Avisos</button></div>
+<div class="grid2"><div class="card"><h3 class="card-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5L11 11l3.5-6.5c.6-1 2.3-.7 2.4.5L17 11l4 1-1 2-4.5-.5L13 18l-2-.5 1-4z"/></svg>Vacaciones</h3><div class="num" id="home-vacaciones-num">—</div><div class="sub" id="home-vacaciones-sub">Consulta tu saldo en Solicitudes</div><div class="bar"><i style="width:35%"></i></div></div>
+<div class="card"><h3 class="card-title-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tu semana</h3><div class="num"><span id="home-marcajes-turno">0</span><small> marcajes</small></div><div class="sub" id="home-ultimo-marcaje">Sin marcajes en este turno</div></div></div>
 <div class="card"><h3>Pendientes que debes</h3><div class="list-row"><span>Solicitudes en proceso</span><strong id="home-solicitudes-proceso">0</strong></div><div class="list-row"><span>Por autorizar</span><strong id="home-por-autorizar">0</strong></div><div class="list-row"><span>Pulse por responder</span><strong id="home-pulse-responder">0</strong></div><div class="list-row hidden" id="home-cola-row"><span>Marcajes por sincronizar</span><strong id="home-cola-pendiente">0</strong></div><div class="list-row"><span>Última actualización</span><span id="home-sync-fecha" class="mono" style="font-size:12px">--</span></div><div style="display:none" id="home-resumen-turno"></div></div>
 </section>
 <section id="tab-rol" class="hidden"><div class="card"><button type="button" class="btn btn-outline" onclick="cambiarTab('inicio')">← Mi vista</button><div class="section-kicker" style="margin-top:16px">Sección por rol</div><h3 id="rol-titulo" style="margin:5px 0 3px;font-size:20px">Mi equipo</h3><p id="rol-subtitulo" style="margin:0;color:var(--radix-muted);font-size:13px"></p><div id="rol-resumen" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0"></div><div id="rol-acciones"></div><div id="rol-lista"></div><div id="rol-marcajes"></div></div></section>
@@ -664,17 +690,11 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
       <section id="tab-checar" class="grid-2 hidden">
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
-              <div>
-                <div class="clock"><div class="section-kicker">Reloj y turno asignado</div>
-                <div id="reloj-hora" class="t">00:00:00</div>
-                <div id="reloj-fecha" class="d">Cargando fecha...</div>
-              </div>
-              </div><div class="shift"><span>
-                <div id="chk-turno-nombre" style="font-size: 13px; font-weight: 700; margin-top: 4px;">--</div>
-                <div id="chk-turno-horas" class="mono" style="font-size: 12px; color: var(--radix-muted);">09:00 – 18:00</div>
-              </div>
+            <div class="clock"><div class="section-kicker">Reloj y turno asignado</div>
+              <div id="reloj-hora" class="t">00:00:00</div>
+              <div id="reloj-fecha" class="d">Cargando fecha...</div>
             </div>
+            <div class="shift"><span>Jornada <span id="chk-turno-nombre">--</span> · <span id="chk-turno-horas" class="mono">09:00 – 18:00</span></span></div>
 
             <div style="margin-top: 18px;">
               <div class="section-kicker" style="margin-bottom: 8px;">Tipo de Evento</div>
@@ -729,12 +749,10 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-              <div>
-                <div class="geo"><div class="radar"></div><div><div class="section-kicker">Ubicación y geocerca</div>
+            <div class="geo-head"><div class="radar"></div><div class="geo-copy"><div class="section-kicker">Ubicación y geocerca</div>
                 <div id="geo-titulo" style="font-size: 15px; font-weight: 800; margin-top: 4px;">Obteniendo posición...</div>
               </div>
-              <button type="button" id="btn-refrescar-gps" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;">
+              <button type="button" id="btn-refrescar-gps" class="btn btn-outline" style="min-height: 38px; padding: 6px 12px; font-size: 12px;flex:0 0 auto;">
                 Actualizar ubicación
               </button>
             </div>
@@ -908,7 +926,7 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
     </div>
 
     <!-- BARRA INFERIOR THUMB-ZONE (MÓVIL) -->
-    <nav id="contigo-bottom-nav" class="bottom-nav" aria-label="Navegación móvil"><button type="button" class="nav-btn active" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button><button type="button" class="nav-btn" data-tab="solicitudes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Solicitudes</span></button><button type="button" class="nav-btn nav-checar" data-tab="checar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Checar</span></button><button type="button" class="nav-btn" data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Marcajes</span></button><button type="button" class="nav-btn" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Mi perfil</span></button></nav>
+    <nav id="contigo-bottom-nav" class="bottom-nav" aria-label="Navegación móvil"><button type="button" class="nav-btn active" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button><button type="button" class="nav-btn" data-tab="solicitudes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Solicitudes</span></button><button type="button" class="nav-btn nav-checar" data-tab="checar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6.5M9 14c0 3-.7 5-2 7M6.5 10.5A6 6 0 0 1 18 12c0 2-.2 3.8-.7 5.5M5 8a8 8 0 0 1 14 3M12 14v3"/></svg><span>Checar</span></button><button type="button" class="nav-btn" data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Marcajes</span></button><button type="button" class="nav-btn" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Mi perfil</span></button></nav>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1516,7 +1534,7 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
 
       var brigadaContigo={inicio:null,ubicados:{}};
       function seccionesRolContigo(){var x=appState.cache&&appState.cache.secciones_contigo;return x&&Array.isArray(x.secciones)?x.secciones:[]}
-      function renderSeccionesRolContigo(){var box=$('home-secciones-rol');if(!box)return;var secs=seccionesRolContigo();box.innerHTML=secs.map(function(sec){var pend=sec.id==='jefe'||sec.id==='rh'?((appState.cache.mis_autorizaciones||[]).length):0;return '<button type="button" class="role-card" onclick="abrirSeccionRolContigo(\''+escHtml(sec.id)+'\')"><span><strong>'+escHtml(sec.titulo)+'</strong><small>'+escHtml(sec.subtitulo||'')+'</small></span><span class="role-count">'+(pend?pend+' por autorizar':((sec.resumen&&sec.resumen.en_sitio)||0)+' en sitio')+' →</span></button>'}).join('')}
+      function renderSeccionesRolContigo(){var box=$('home-secciones-rol');if(!box)return;var secs=seccionesRolContigo();var meta={jefe:['Tu sección de jefe','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.4c1.7.7 2.7 2.2 3 4.6"/></svg>'],rh:['Tu sección de Capital Humano','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>'],brigadista:['Tu sección de brigada','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.8-2.7-1.7-4C15.5 7.5 15 9 14 9.5 14.5 7 13.5 4.8 12 3z"/><path d="M6.5 13.5A6 6 0 1 0 18 15"/></svg>'],monitor:['Tu sección de monitor','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>']};box.innerHTML=secs.map(function(sec){var pend=sec.id==='jefe'||sec.id==='rh'?((appState.cache.mis_autorizaciones||[]).length):0;var r=sec.resumen||{};var m=meta[sec.id]||['Tu sección',meta.jefe[1]];var detalle=sec.subtitulo||'';if(r.total){detalle='Cobertura de hoy '+Math.round(((r.en_sitio||0)/r.total)*100)+'%'+(pend?' · '+pend+' autorizaciones pendientes':' · '+(r.en_sitio||0)+' en sitio')}else if(pend){detalle=pend+' autorizaciones pendientes'}return '<button type="button" class="role-card" onclick="abrirSeccionRolContigo(\''+escHtml(sec.id)+'\')"><span class="role-ico">'+m[1]+'</span><span class="role-copy"><span class="role-kicker">'+m[0]+'</span><strong>'+escHtml(sec.titulo)+'</strong><small>'+escHtml(detalle)+'</small></span><span class="role-enter">Entrar</span></button>'}).join('')}
       function abrirSeccionRolContigo(id){var sec=seccionesRolContigo().filter(function(x){return x.id===id})[0];if(!sec)return;appState.seccionRol=sec;$('rol-titulo').textContent=sec.titulo;$('rol-subtitulo').textContent=sec.subtitulo||'';var r=sec.resumen||{};$('rol-resumen').innerHTML=[['En sitio',r.en_sitio||0],['Total',r.total||0],['Sin marcaje',r.sin_marcaje||0]].map(function(x){return '<div style="background:#f0fdfa;border:1px solid #ccfbf1;border-radius:14px;padding:11px;text-align:center"><div class="mono" style="font-size:20px;font-weight:800;color:#042f3e">'+x[1]+'</div><div style="font-size:11px;color:var(--radix-muted)">'+x[0]+'</div></div>'}).join('');
         var acciones='';if(sec.id==='jefe'||sec.id==='rh')acciones='<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px" onclick="cambiarTab(\'notificaciones\')">Autorizaciones y mensajes Pulse · '+((appState.cache.mis_autorizaciones||[]).length)+' por autorizar</button>';
         if(sec.id==='brigadista')acciones=brigadaContigo.inicio?'<button type="button" class="btn btn-emerald" style="width:100%;margin-bottom:12px" onclick="cerrarPaseBrigadaContigo(this)">Cerrar pase y guardar reporte</button>':'<button type="button" class="btn btn-danger-outline" style="width:100%;margin-bottom:12px" onclick="iniciarPaseBrigadaContigo()">Iniciar pase de lista · simulacro o siniestro</button>';
@@ -2040,9 +2058,9 @@ html,body{background:radial-gradient(420px 240px at 110% -5%,rgba(14,165,164,.30
         $('vista-app').classList.remove('hidden');
 
         var col = c.colaborador;
-        $('hdr-logo-inicial').textContent = String(col.nombre || 'R').trim().slice(0, 1).toUpperCase();
+        $('hdr-logo-inicial').textContent = String(col.nombre || 'R').trim().split(/\s+/).slice(0,2).map(function(x){return x.charAt(0)}).join('').toUpperCase();
         $('hdr-nombre-colab').textContent = (c.perfil_completo && c.perfil_completo.nombres) || String(col.nombre || 'Colaborador').trim().split(/\s+/)[0];
-        $('hdr-empresa-meta').textContent = (c.perfil_completo && c.perfil_completo.puesto) || col.puesto || col.departamento || '';
+        var _p=c.perfil_completo||{};var _rol=(seccionesRolContigo()[0]||{}).id;var _rolTxt={jefe:'Jefe',rh:'Capital Humano',brigadista:'Brigadista',monitor:'Monitor'}[_rol]||'';$('hdr-empresa-meta').textContent=[_p.puesto||col.puesto,_p.departamento||col.departamento,_rolTxt].filter(Boolean).join(' · ');
 
         var hor = c.horario_asignado || { nombre: col.turno || 'Estándar', hora_entrada: '09:00', hora_salida: '18:00' };
         $('chk-turno-nombre').textContent = hor.nombre;
