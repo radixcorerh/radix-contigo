@@ -1634,7 +1634,7 @@ body.tema-oscuro,body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body
         if($('perfil-banner-nombre'))$('perfil-banner-nombre').textContent=p.nombre||col.nombre||'Colaborador';
         if($('perfil-banner-puesto'))$('perfil-banner-puesto').textContent=[p.puesto||col.puesto,p.departamento||col.departamento].filter(Boolean).join(' · ');
         if($('perfil-banner-chips'))$('perfil-banner-chips').innerHTML=['Plaza '+(p.id_plaza||'—'),'Colaborador '+numEmp+' · '+(p.empresa||(c.empresa?c.empresa.nombre:''))].map(function(x){return '<span class="profile-chip">'+escHtml(x)+'</span>'}).join('');
-        if($('perfil-banner-meta'))$('perfil-banner-meta').textContent='Jefe directo: '+(p.jefe_directo||'Capital Humano')+' · Ingreso: '+(p.fecha_ingreso||'—');
+        if($('perfil-banner-meta'))$('perfil-banner-meta').textContent=[p.jefe_directo?'Jefe directo: '+p.jefe_directo:'','Ingreso: '+(p.fecha_ingreso||'—')].filter(Boolean).join(' · ');
         if($('perfil-foto'))$('perfil-foto').innerHTML=(col.foto||p.foto)?'<img src="'+escHtml(col.foto||p.foto)+'" alt="">':escHtml(inicialesGafeteContigo(p.nombre||col.nombre));
         var campos = [
           ['No. Empleado', numEmp, true],
@@ -1645,7 +1645,6 @@ body.tema-oscuro,body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body
           ['Turno', p.turno || col.turno || '--', false],
           ['Tipo de Nómina', p.tipo_nomina || col.tipo_nomina || '--', false],
           ['Fecha de Ingreso', p.fecha_ingreso || '--', true],
-          ['Jefe Directo', p.jefe_directo || '--', false],
           ['Correo Electrónico', p.correo || col.correo || '--', true],
           ['Teléfono / Celular', p.celular || '--', true],
           ['RFC', p.rfc || '--', true],
@@ -1654,6 +1653,7 @@ body.tema-oscuro,body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body
           ['Contacto de Emergencia', [p.contacto_emergencia, p.telefono_emergencia].filter(Boolean).join(' · ') || '--', false]
         ];
 
+        if (p.jefe_directo) campos.splice(8, 0, ['Jefe Directo', p.jefe_directo, false]);
         var boxDatos = $('perfil-datos-lista');
         if (boxDatos) {
           boxDatos.innerHTML = campos.map(function(row) {
