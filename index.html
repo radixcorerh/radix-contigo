@@ -648,6 +648,21 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
   <div id="contigo-toast" class="toast-bar hidden"></div>
 
   <!-- VISTA 1: LOGIN CON 3 CREDENCIALES (TOKEN EMPRESA + CORREO + PIN 6 DÍGITOS) -->
+  <!-- BLOQUEO AL REABRIR: biometría del móvil o PIN de desbloqueo -->
+  <div id="vista-bloqueo" class="app-shell hidden" style="justify-content:center;padding:20px 16px;position:fixed;inset:0;z-index:80;">
+    <div style="max-width:420px;width:100%;margin:0 auto;">
+      <div class="card" style="padding:24px;text-align:center;">
+        <div class="brand-title" style="font-size:18px;">Radix Contigo</div>
+        <p id="bloqueo-texto" style="font-size:13px;color:var(--radix-muted);line-height:1.5;margin:10px 0 16px;">Desbloquea con la biometría de tu móvil o tu PIN de desbloqueo.</p>
+        <button type="button" id="btn-bloqueo-biometria" class="btn btn-primary hidden" style="width:100%;margin-bottom:12px;">Usar huella / Face ID</button>
+        <label class="field-label" for="inp-bloqueo-pin" style="text-align:left;display:block;">PIN de desbloqueo</label>
+        <input id="inp-bloqueo-pin" class="field-input mono" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="current-password" style="text-align:center;letter-spacing:.4em;" />
+        <div id="bloqueo-error" class="hidden" style="font-size:12px;font-weight:700;color:var(--radix-danger);margin-top:10px;"></div>
+        <button type="button" id="btn-bloqueo-entrar" class="btn btn-primary" style="width:100%;margin-top:14px;">Entrar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="vista-login" class="app-shell" style="justify-content: center; padding: 20px 16px;">
     <div style="max-width: 420px; width: 100%; margin: 0 auto;">
       <div class="card" style="padding: 24px;">
@@ -938,15 +953,16 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
       <!-- TAB CONFIGURACIÓN -->
       <section id="tab-configuracion" class="hidden">
         <div class="card" style="max-width: 640px; margin: 0 auto;">
-          <div class="greet">Configuración</div><p class="greet-sub">Privacidad, tema, ayuda, dispositivo y sesión</p>
+          <div class="greet">Configuración</div><p class="greet-sub">Privacidad, bloqueo, tema, ayuda, dispositivo y sesión</p>
           <div class="config-menu">
             <button type="button" class="profile-item" onclick="abrirSheetContigo('<h3>Privacidad y datos</h3><p class=sub>Notificaciones y derechos ARCO sobre tus datos. Capital Humano atiende cualquier solicitud.</p>')"><span><strong>Privacidad y datos</strong><small>Notificaciones · derechos ARCO</small></span><span>›</span></button>
+            <button type="button" class="profile-item" onclick="configurarBloqueoContigo()"><span><strong>Bloqueo al reabrir</strong><small>Biometría del móvil o PIN de desbloqueo</small></span><span>›</span></button>
             <button type="button" class="profile-item" onclick="alternarTemaContigo()"><span><strong>Tema oscuro</strong><small>Para turnos nocturnos</small></span><span>›</span></button>
             <button type="button" class="profile-item" onclick="abrirSheetContigo('<h3>Ayuda</h3><p class=sub>Guías y contacto con Capital Humano.</p>')"><span><strong>Ayuda</strong><small>Guías y contacto con Capital Humano</small></span><span>›</span></button>
           </div>
           <h3 style="margin: 6px 0 12px; font-size: 16px;">Dispositivo y sesión</h3>
           <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
-            Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
+            Al cerrar sesión este dispositivo se revoca en el servidor: para volver a entrar se necesita un PIN de activación nuevo de Capital Humano.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <button type="button" id="btn-instalar-pwa" class="btn btn-outline hidden">Instalar App</button>
@@ -1336,9 +1352,25 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
         });
       }
 
+      // Minimización en reposo: lo sensible vive solo en memoria tras
+      // sincronizar; en localStorage no quedan descriptor facial, token
+      // del QR, celular, contacto de emergencia ni tipo de sangre.
+      function cachePersistibleContigo(cache) {
+        if (!cache) return cache;
+        var copia = JSON.parse(JSON.stringify(cache));
+        if (copia.colaborador) {
+          delete copia.colaborador.descriptor_facial;
+          delete copia.colaborador.qr_payload;
+          delete copia.colaborador.token;
+        }
+        if (copia.perfil_completo) {
+          ['celular','contacto_emergencia','telefono_emergencia','tipo_sangre','fecha_nacimiento'].forEach(function(k){ delete copia.perfil_completo[k]; });
+        }
+        return copia;
+      }
       function guardarCacheLocal() {
         try {
-          if (appState.cache) localStorage.setItem(CACHE_KEY, JSON.stringify(appState.cache));
+          if (appState.cache) localStorage.setItem(CACHE_KEY, JSON.stringify(cachePersistibleContigo(appState.cache)));
           localStorage.setItem(QUEUE_KEY, JSON.stringify(appState.queue || []));
           if (window.__RADIX_CONTIGO_SANDBOX__ && window.parent && window.parent !== window) {
             window.parent.postMessage({
@@ -1988,10 +2020,43 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
               '<div style="font-weight:700;font-size:13px;">' + escHtml(s.tipo_evento) + '</div>' +
               '<div style="font-size:12px;color:var(--radix-muted);">' + escHtml(s.motivo) + ' · <span class="mono">' + escHtml(s.fecha_inicio) + (s.fecha_fin && s.fecha_fin !== s.fecha_inicio ? ' al ' + escHtml(s.fecha_fin) : '') + '</span></div>' +
             '</div>' +
-            '<span class="mono" style="font-size:11px;font-weight:800;color:' + colEst + ';">' + escHtml(String(s.estatus||'').replace('APROBADO','Autorizada').replace('PENDIENTE','En revisión')) + '</span>' +
-          '</div>';
+            '<span style="text-align:right;"><span class="mono" style="font-size:11px;font-weight:800;color:' + colEst + ';">' + escHtml(String(s.estatus||'').replace('APROBADO','Autorizada').replace('PENDIENTE','En revisión').replace('CANCELADA','Cancelada')) + '</span>' +
+            (s.estatus==='PENDIENTE'&&s.id_solicitud?'<br/><button type="button" class="btn btn-outline" style="min-height:30px;padding:3px 10px;font-size:11px;margin-top:6px;" onclick="cancelarSolicitudPropiaContigo(\''+escHtml(s.id_solicitud)+'\',this)">Cancelar solicitud</button>':'') +
+            '</span></div>';
         }).join('');
       }
+
+      function cancelarSolicitudPropiaContigo(idSolicitud, btn) {
+        if (!btn || btn.dataset.confirmar !== '1') {
+          if (btn) {
+            btn.dataset.confirmar = '1';
+            btn.textContent = 'Confirmar cancelación';
+            setTimeout(function(){ if (btn) { delete btn.dataset.confirmar; btn.textContent = 'Cancelar solicitud'; } }, 4000);
+          }
+          return;
+        }
+        var restaurar = marcarProcesando(btn, 'Cancelando...');
+        if (!restaurar) return;
+        invocarBackend('contigo_cancelar_solicitud', 'contigoCancelarSolicitudServidor',
+          payloadSesionContigo({ id_solicitud: idSolicitud }))
+          .then(function(res) {
+            restaurar();
+            if (appState.cache) {
+              if (Array.isArray(res.solicitudes)) appState.cache.solicitudes = res.solicitudes;
+              if (Array.isArray(res.saldos_solicitudes)) appState.cache.saldos_solicitudes = res.saldos_solicitudes;
+              if (res.session_token) appState.cache.session_token = res.session_token;
+              guardarCacheLocal();
+            }
+            renderSolicitudes();
+            renderInicio();
+            mostrarToast('Solicitud cancelada. Ya no está en revisión.', 'ok');
+          })
+          .catch(function(err) {
+            restaurar();
+            mostrarToast((err && err.message) || 'No se pudo cancelar la solicitud.', 'error');
+          });
+      }
+      window.cancelarSolicitudPropiaContigo = cancelarSolicitudPropiaContigo;
 
       function conmutarNotificacionesContigo(t) {
         var esAut = t !== 'pulse';
@@ -2036,8 +2101,40 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
       function abrirSheetContigo(html){$('contigo-sheet').innerHTML='<div class="sheet-overlay" onclick="if(event.target===this)cerrarSheetContigo()"><div class="sheet"><button class="btn btn-outline" style="float:right" onclick="cerrarSheetContigo()">Cerrar</button>'+html+'</div></div>'}
       function fichaRapidaContigo(id){var sec=appState.seccionRol||{};var x=(sec.equipo||[]).find(function(p){return String(p.id_persona)===String(id)});if(!x)return;abrirSheetContigo('<h3>'+escHtml(x.nombre)+'</h3><p class="sub">'+escHtml([x.puesto,x.departamento].filter(Boolean).join(' · '))+'</p><div class="list-row"><span>Hoy</span><strong>'+escHtml(x.ultimo_evento||'Sin marcaje')+'</strong></div><div class="list-row"><span>Ubicación</span><strong>'+escHtml(x.ubicacion||'—')+'</strong></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarSheetContigo();cambiarTab(\'notificaciones\')">Ver avisos Pulse</button>')}
       window.fichaRapidaContigo=fichaRapidaContigo;
-      function avisoEquipoContigo(){abrirSheetContigo('<h3>Aviso Pulse a tu equipo</h3><p class="sub">El aviso se prepara para tu equipo; el envío masivo se confirma desde Pulse en Core para no duplicar mensajes.</p><textarea id="aviso-equipo-texto" class="field-textarea" placeholder="Mensaje para tu equipo"></textarea><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="cerrarSheetContigo();mostrarToast(\'Aviso no enviado: falta conectar el envío Pulse a tu equipo.\',\'error\')">Preparar aviso</button>')}
+      function avisoEquipoContigo(){
+        var secs=seccionesRolContigo();
+        var secJefe=secs.filter(function(x){return x.id==='jefe'})[0];
+        var secRh=secs.filter(function(x){return x.id==='rh'})[0];
+        if(!secJefe&&!secRh){mostrarToast('Solo jefes y Capital Humano envían avisos Pulse.','error');return}
+        window._avisoClaveContigo='av-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+        var opciones='';
+        if(secJefe)opciones+='<option value="equipo">Mis dependientes directos ('+((secJefe.equipo||[]).length)+' personas)</option>';
+        if(secRh)opciones+='<option value="empresa">Toda la empresa · Capital Humano ('+((secRh.equipo||[]).length)+' personas)</option>';
+        abrirSheetContigo('<h3>Aviso Pulse</h3><p class="sub">Aviso operativo registrado en Pulse: llega por correo Radix y Telegram si la persona lo tiene configurado, y queda en sus Avisos de Contigo. No es chat.</p>'
+          +'<label class="field-label" for="aviso-alcance">Alcance</label><select id="aviso-alcance" class="field-select">'+opciones+'</select>'
+          +'<label class="field-label" for="aviso-equipo-texto" style="margin-top:12px;display:block;">Mensaje</label><textarea id="aviso-equipo-texto" class="field-textarea" maxlength="500" placeholder="Ej. Hoy salimos a las 14:00 por cierre de planta."></textarea>'
+          +'<button type="button" id="btn-enviar-aviso-pulse" class="btn btn-primary" style="width:100%;margin-top:12px" onclick="enviarAvisoPulseContigo(this)">Enviar aviso Pulse</button>');
+      }
       window.avisoEquipoContigo=avisoEquipoContigo;
+      function enviarAvisoPulseContigo(btn){
+        var texto=($('aviso-equipo-texto')||{}).value||'';
+        texto=texto.trim();
+        if(texto.length<3){mostrarToast('Escribe el aviso para tu equipo.','error');return}
+        var alcance=($('aviso-alcance')||{}).value||'equipo';
+        var restaurar=marcarProcesando(btn,'Enviando aviso Pulse...');
+        if(!restaurar)return;
+        invocarBackend('contigo_aviso_pulse','contigoAvisoPulseServidor',payloadSesionContigo({mensaje:texto,alcance:alcance,clave_envio:window._avisoClaveContigo||''}))
+          .then(function(res){
+            restaurar();
+            cerrarSheetContigo();
+            var extra=[];
+            if(res.sin_canal)extra.push(res.sin_canal+' sin correo/Telegram');
+            if(res.fallidos)extra.push(res.fallidos+' no llegaron');
+            mostrarToast('Aviso Pulse enviado a '+res.enviados+' de '+res.destinatarios+' personas'+(extra.length?' · '+extra.join(' · '):'')+'.','ok');
+          })
+          .catch(function(err){restaurar();mostrarToast((err&&err.message)||'No se pudo enviar el aviso.','error')});
+      }
+      window.enviarAvisoPulseContigo=enviarAvisoPulseContigo;
       function renderPerfilMenuContigo(){var box=$('perfil-menu');if(!box)return;var secs=seccionesRolContigo();var aut=(appState.cache&&appState.cache.mis_autorizaciones||[]).length;box.innerHTML='<button class="profile-item" onclick="cambiarTab(\'gafete\')"><span><strong>Mi gafete QR</strong><small>Acceso a instalaciones</small></span><span>›</span></button><button class="profile-item" onclick="cambiarTab(\'solicitudes\')"><span><strong>Mis solicitudes</strong><small>'+aut+' por autorizar</small></span><span>›</span></button>'+(secs.some(function(x){return x.id==='jefe'||x.id==='rh'})?'<button class="profile-item" onclick="avisoEquipoContigo()"><span><strong>Aviso Pulse a mi equipo</strong><small>Aviso a dependientes directos</small></span><span>›</span></button>':'')}
       function personaRolHtml(x,sec){var estado=x.en_sitio?'<span class="chip ok">Dentro</span>':(/sin marcaje/i.test(x.ultimo_evento||'')?'<span class="chip warn">Sin checar</span>':'<span class="chip">Fuera</span>');return '<button type="button" class="brigada-person" onclick="fichaRapidaContigo(\''+escHtml(x.id_persona)+'\')"><span style="display:flex;gap:11px;align-items:center;min-width:0"><span class="role-avatar">'+(x.foto?'<img src="'+escHtml(x.foto)+'" alt="">':escHtml(inicialesGafeteContigo(x.nombre)))+'</span><span><strong>'+escHtml(x.nombre)+'</strong><br><span class="sub">'+escHtml([x.puesto,x.departamento].filter(Boolean).join(' · '))+'<br>'+escHtml(x.ultimo_evento||'')+(x.hora_ultimo_pase?' · '+escHtml(String(x.hora_ultimo_pase).slice(11,16)):'')+'</span></span></span>'+estado+'</button>'}
       function listaPersonasRol(sec,filtro){var q=(appState.rolBusqueda||'').toLowerCase();var arr=(sec.equipo||[]).filter(function(x){return (!q||String(x.nombre+' '+x.puesto+' '+x.departamento).toLowerCase().indexOf(q)>-1)&&(!filtro||filtro(x))});return '<input class="role-search" placeholder="Buscar persona, puesto o área" value="'+escHtml(appState.rolBusqueda||'')+'" oninput="buscarRolContigo(this.value)">'+(arr.map(function(x){return personaRolHtml(x,sec)}).join('')||'<p class="sub">Sin personas para este filtro.</p>')}
@@ -2056,6 +2153,128 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
       window.iniciarPaseBrigadaContigo=iniciarPaseBrigadaContigo;
       function cerrarPaseBrigadaContigo(btn){if(window._brigadaTimer){clearInterval(window._brigadaTimer);window._brigadaTimer=null}var ubicados=Object.keys(brigadaContigo.ubicados).filter(function(k){return brigadaContigo.ubicados[k]==='ubicado'});var seg=Math.max(0,Math.round((Date.now()-brigadaContigo.inicio.getTime())/1000));var restaurar=marcarProcesando(btn,'Guardando reporte...');invocarBackend('contigo_reporte_brigada','contigoReporteBrigadaServidor',payloadSesionContigo({fecha_inicio:brigadaContigo.inicio.toISOString(),duracion_texto:Math.floor(seg/60)+' min '+(seg%60)+' s',ubicados:ubicados,tipo_pase:brigadaContigo.tipo||'simulacro'})).then(function(res){restaurar();brigadaContigo={inicio:null,ubicados:{}};window.brigadaContigo=brigadaContigo;mostrarToast('Reporte guardado · Folio '+res.folio+' · '+res.total_ubicados+' ubicados, '+res.total_faltantes+' faltantes.','ok');abrirSeccionRolContigo('brigadista')}).catch(function(err){restaurar();mostrarToast(err.message||'No se pudo guardar el reporte.','error')})}
       window.cerrarPaseBrigadaContigo=cerrarPaseBrigadaContigo;
+
+
+      // ===== BLOQUEO AL REABRIR (biometría del móvil / PIN local) =====
+      // La biometría es la del teléfono de cada persona (WebAuthn,
+      // authenticator de plataforma: huella/Face ID). Es compuerta
+      // local de desbloqueo; la sesión sigue validándose en servidor
+      // por dispositivo único. El PIN de desbloqueo es distinto al PIN
+      // de activación de un solo uso: se guarda solo su hash con sal.
+      var LOCK_KEY = 'radix_contigo_bloqueo_v1';
+      var bloqueoDesbloqueado = false;
+      var bloqueoIntentos = 0;
+      var bloqueoEsperaHasta = 0;
+      var bloqueoOcultoEn = 0;
+      var bloqueoAlDesbloquear = null;
+      var bloqueoModoCrear = false;
+
+      function leerBloqueoContigo() {
+        try { var r = JSON.parse(localStorage.getItem(LOCK_KEY) || 'null'); return (r && r.pinHash) ? r : null; } catch (e) { return null; }
+      }
+      function guardarBloqueoContigo(datos) {
+        try { localStorage.setItem(LOCK_KEY, JSON.stringify(datos)); } catch (e) {}
+      }
+      function bytesABase64Url(bytes) {
+        var bin = ''; new Uint8Array(bytes).forEach(function(b){ bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      }
+      function base64UrlABytes(txt) {
+        var b64 = String(txt).replace(/-/g,'+').replace(/_/g,'/');
+        while (b64.length % 4) b64 += '=';
+        var bin = atob(b64); var out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+      function hashPinDesbloqueo(pin, sal) {
+        var texto = sal + '|' + pin;
+        if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+          return crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)).then(function(buf){ return bytesABase64Url(buf); });
+        }
+        var h = 5381; for (var i = 0; i < texto.length; i++) h = ((h << 5) + h + texto.charCodeAt(i)) >>> 0;
+        return Promise.resolve('h' + h.toString(36));
+      }
+      function biometriaDisponibleContigo() {
+        return Boolean(window.PublicKeyCredential && navigator.credentials && navigator.credentials.get);
+      }
+      function registrarBiometriaContigo() {
+        var col = (appState.cache && appState.cache.colaborador) || {};
+        var idTxt = String(col.id_persona || col.correo || 'colaborador');
+        var userId = new TextEncoder().encode(idTxt);
+        return navigator.credentials.create({ publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rp: { name: 'Radix Contigo' },
+          user: { id: userId, name: String(col.correo || idTxt), displayName: String(col.nombre || 'Colaborador') },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+          timeout: 60000
+        }}).then(function(cred) {
+          if (!cred || !cred.rawId) throw new Error('Sin credencial');
+          return bytesABase64Url(cred.rawId);
+        });
+      }
+      function verificarBiometriaContigo(credId) {
+        return navigator.credentials.get({ publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          allowCredentials: [{ type: 'public-key', id: base64UrlABytes(credId) }],
+          userVerification: 'required',
+          timeout: 60000
+        }}).then(function(cred) { if (!cred) throw new Error('Cancelado'); return true; });
+      }
+      function errorBloqueoContigo(msg) {
+        var el = $('bloqueo-error');
+        if (el) { el.textContent = msg || ''; el.classList.toggle('hidden', !msg); }
+      }
+      function mostrarBloqueoContigo(modoCrear, alDesbloquear) {
+        bloqueoModoCrear = Boolean(modoCrear);
+        bloqueoAlDesbloquear = alDesbloquear || null;
+        var datos = leerBloqueoContigo();
+        $('vista-bloqueo').classList.remove('hidden');
+        $('vista-app').classList.add('hidden');
+        $('vista-login').classList.add('hidden');
+        errorBloqueoContigo('');
+        if ($('inp-bloqueo-pin')) $('inp-bloqueo-pin').value = '';
+        if (bloqueoModoCrear) {
+          $('bloqueo-texto').textContent = 'Protege Contigo en tu móvil: crea un PIN de desbloqueo de 4 a 6 dígitos. Al reabrir te pedirá tu huella/Face ID o este PIN.';
+          $('btn-bloqueo-entrar').textContent = 'Crear PIN y entrar';
+          $('btn-bloqueo-biometria').classList.add('hidden');
+        } else {
+          $('bloqueo-texto').textContent = 'Desbloquea con la biometría de tu móvil o tu PIN de desbloqueo.';
+          $('btn-bloqueo-entrar').textContent = 'Entrar';
+          var conBio = Boolean(datos && datos.credId && biometriaDisponibleContigo());
+          $('btn-bloqueo-biometria').classList.toggle('hidden', !conBio);
+          if (conBio) setTimeout(function(){ intentarBiometriaContigo(); }, 350);
+        }
+      }
+      function completarDesbloqueoContigo() {
+        bloqueoDesbloqueado = true;
+        bloqueoIntentos = 0;
+        $('vista-bloqueo').classList.add('hidden');
+        var cb = bloqueoAlDesbloquear; bloqueoAlDesbloquear = null;
+        if (cb) cb();
+        else if (appState.cache && appState.cache.colaborador) { pintarSesionActiva(); sincronizarColaOffline(true); }
+      }
+      function intentarBiometriaContigo() {
+        var datos = leerBloqueoContigo();
+        if (!datos || !datos.credId) return;
+        verificarBiometriaContigo(datos.credId).then(completarDesbloqueoContigo)
+          .catch(function(){ errorBloqueoContigo('Biometría no confirmada. Usa tu PIN de desbloqueo.'); });
+      }
+      function crearPinDesbloqueoContigo(pin) {
+        var sal = bytesABase64Url(crypto.getRandomValues(new Uint8Array(16)));
+        return hashPinDesbloqueo(pin, sal).then(function(hash) {
+          var datos = { pinHash: hash, sal: sal, credId: '' };
+          guardarBloqueoContigo(datos);
+          if (!biometriaDisponibleContigo()) return datos;
+          return registrarBiometriaContigo().then(function(credId) {
+            datos.credId = credId; guardarBloqueoContigo(datos); return datos;
+          }).catch(function(){ return datos; });
+        });
+      }
+      function configurarBloqueoContigo() {
+        mostrarBloqueoContigo(true, function(){ pintarSesionActiva(); mostrarToast('Bloqueo actualizado.','ok'); });
+      }
+      window.configurarBloqueoContigo = configurarBloqueoContigo;
 
       function payloadSesionContigo(extra) {
         var c = appState.cache || {};
@@ -2378,6 +2597,35 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
         });
       }
 
+      $('btn-bloqueo-biometria').addEventListener('click', intentarBiometriaContigo);
+      $('btn-bloqueo-entrar').addEventListener('click', function() {
+        var pin = $('inp-bloqueo-pin').value.trim();
+        if (!/^\d{4,6}$/.test(pin)) { errorBloqueoContigo('El PIN de desbloqueo es de 4 a 6 dígitos.'); return; }
+        if (bloqueoModoCrear) {
+          crearPinDesbloqueoContigo(pin).then(completarDesbloqueoContigo);
+          return;
+        }
+        if (Date.now() < bloqueoEsperaHasta) { errorBloqueoContigo('Demasiados intentos. Espera unos segundos.'); return; }
+        var datos = leerBloqueoContigo();
+        if (!datos) { mostrarBloqueoContigo(true, bloqueoAlDesbloquear); return; }
+        hashPinDesbloqueo(pin, datos.sal).then(function(hash) {
+          if (hash === datos.pinHash) { completarDesbloqueoContigo(); return; }
+          bloqueoIntentos++;
+          if (bloqueoIntentos >= 5) { bloqueoEsperaHasta = Date.now() + 30000; bloqueoIntentos = 0; errorBloqueoContigo('Demasiados intentos. Espera 30 segundos.'); }
+          else errorBloqueoContigo('PIN incorrecto.');
+        });
+      });
+      $('inp-bloqueo-pin').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') $('btn-bloqueo-entrar').click(); });
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) { bloqueoOcultoEn = Date.now(); return; }
+        if (bloqueoDesbloqueado && bloqueoOcultoEn && Date.now() - bloqueoOcultoEn > 120000 &&
+            appState.cache && appState.cache.colaborador && leerBloqueoContigo()) {
+          bloqueoDesbloqueado = false;
+          mostrarBloqueoContigo(false, null);
+        }
+        bloqueoOcultoEn = 0;
+      });
+
       $('form-login-contigo').addEventListener('submit', function(ev) {
         ev.preventDefault();
         var errBox = $('login-error');
@@ -2400,8 +2648,13 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
           appState.gafeteCara = 'frente';
           appState.cache = res;
           guardarCacheLocal();
-          pintarSesionActiva();
-          mostrarToast('Bienvenido a Radix Contigo.', 'ok');
+          if (leerBloqueoContigo()) {
+            bloqueoDesbloqueado = true;
+            pintarSesionActiva();
+            mostrarToast('Bienvenido a Radix Contigo.', 'ok');
+          } else {
+            mostrarBloqueoContigo(true, function(){ pintarSesionActiva(); mostrarToast('Bienvenido a Radix Contigo.', 'ok'); });
+          }
         }).catch(function(err) {
           btn.disabled = false;
           btn.textContent = 'Activar Radix Contigo';
@@ -2631,24 +2884,44 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
         var btn = $('btn-cerrar-sesion');
         if (!appState.confirmCerrar) {
           appState.confirmCerrar = true;
-          btn.textContent = 'Confirmar salida del dispositivo';
+          btn.textContent = 'Confirmar: revocar este dispositivo';
           setTimeout(function() {
             appState.confirmCerrar = false;
             if (btn) btn.textContent = 'Cerrar sesión en este dispositivo';
-          }, 3500);
+          }, 4000);
           return;
         }
-        cerrarCamaraFacial();
-        localStorage.removeItem(CACHE_KEY);
-        localStorage.removeItem(QUEUE_KEY);
-        localStorage.removeItem('radix_pulse_leidos');
-        appState.cache = null;
-        appState.queue = [];
-        $('vista-app').classList.add('hidden');
-        $('vista-login').classList.remove('hidden');
-        btn.textContent = 'Cerrar sesión en este dispositivo';
-        appState.confirmCerrar = false;
-        aplicarAssetsContigo();
+        var salirLocal = function() {
+          cerrarCamaraFacial();
+          localStorage.removeItem(CACHE_KEY);
+          localStorage.removeItem(QUEUE_KEY);
+          localStorage.removeItem(LOCK_KEY);
+          localStorage.removeItem('radix_pulse_leidos');
+          appState.cache = null;
+          appState.queue = [];
+          bloqueoDesbloqueado = false;
+          $('vista-app').classList.add('hidden');
+          $('vista-bloqueo').classList.add('hidden');
+          $('vista-login').classList.remove('hidden');
+          btn.textContent = 'Cerrar sesión en este dispositivo';
+          appState.confirmCerrar = false;
+          aplicarAssetsContigo();
+        };
+        if (appState.confirmCerrar === 'solo-local') { salirLocal(); return; }
+        var restaurar = marcarProcesando(btn, 'Revocando dispositivo...');
+        invocarBackend('contigo_cerrar_sesion', 'contigoCerrarSesionServidor', payloadSesionContigo({}))
+          .then(function() {
+            restaurar();
+            salirLocal();
+            mostrarToast('Sesión cerrada y dispositivo revocado. Para volver, Capital Humano te da un PIN nuevo.', 'ok');
+          })
+          .catch(function(err) {
+            restaurar();
+            appState.confirmCerrar = 'solo-local';
+            btn.textContent = 'Salir solo de este equipo (sin revocar)';
+            mostrarToast('No se pudo revocar en el servidor (' + ((err && err.message) || 'sin conexión') + '). Toca de nuevo para salir solo de este equipo.', 'error');
+            setTimeout(function(){ if (appState.confirmCerrar === 'solo-local') { appState.confirmCerrar = false; btn.textContent = 'Cerrar sesión en este dispositivo'; } }, 6000);
+          });
       });
 
       window.addEventListener('beforeinstallprompt', function(e) {
@@ -2727,8 +3000,12 @@ h1{font-size:22px}h2{font-size:18px}.card h3{font-size:15px}
       pintarIconoTemaContigo();
       cargarCacheLocal();
       if (appState.cache && appState.cache.colaborador) {
-        pintarSesionActiva();
-        sincronizarColaOffline(true);
+        // Reabrir nunca entra directo: biometría/PIN primero. Sesiones
+        // anteriores sin bloqueo configurado crean su PIN aquí.
+        mostrarBloqueoContigo(!leerBloqueoContigo(), function() {
+          pintarSesionActiva();
+          sincronizarColaOffline(true);
+        });
       }
       actualizarIndicadorRed();
     })();
