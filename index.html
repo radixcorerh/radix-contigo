@@ -608,6 +608,17 @@ body.tema-oscuro,body.tema-oscuro .app-shell,body.tema-oscuro .main-content,body
 .sheet .role-card{margin-bottom:13px;width:100%}
 .sheet .role-card:last-child{margin-bottom:2px}
 body.tema-oscuro .sheet{background:#0a3542;color:#e6fffb}
+/* Mi perfil: expediente en tarjetas colapsables + ajustes dentro de Configuración */
+.perfil-card{padding:0;overflow:hidden}
+.perfil-card-head{width:100%;box-sizing:border-box;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px;color:inherit}
+.perfil-card-head .section-kicker{display:block}
+.perfil-card-title{display:block;margin-top:4px;font-size:16px;font-weight:800;color:var(--p-deep)}
+.perfil-card-side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.perfil-chevron{font-size:22px;line-height:1;color:var(--p-muted);transition:transform .18s ease}
+.perfil-card-head[aria-expanded="true"] .perfil-chevron{transform:rotate(90deg)}
+.perfil-card-body{padding:0 17px 17px}
+.config-menu{display:grid;gap:10px;margin:14px 0 18px}
+body.tema-oscuro .perfil-card-title{color:#fff}
 </style>
 </head>
 <body>
@@ -904,7 +915,12 @@ body.tema-oscuro .sheet{background:#0a3542;color:#e6fffb}
       <!-- TAB CONFIGURACIÓN -->
       <section id="tab-configuracion" class="hidden">
         <div class="card" style="max-width: 640px; margin: 0 auto;">
-          <div class="greet">Configuración</div><p class="greet-sub">Dispositivo y sesión</p>
+          <div class="greet">Configuración</div><p class="greet-sub">Privacidad, tema, ayuda, dispositivo y sesión</p>
+          <div class="config-menu">
+            <button type="button" class="profile-item" onclick="abrirSheetContigo('<h3>Privacidad y datos</h3><p class=sub>Notificaciones y derechos ARCO sobre tus datos. Capital Humano atiende cualquier solicitud.</p>')"><span><strong>Privacidad y datos</strong><small>Notificaciones · derechos ARCO</small></span><span>›</span></button>
+            <button type="button" class="profile-item" onclick="alternarTemaContigo()"><span><strong>Tema oscuro</strong><small>Para turnos nocturnos</small></span><span>›</span></button>
+            <button type="button" class="profile-item" onclick="abrirSheetContigo('<h3>Ayuda</h3><p class=sub>Guías y contacto con Capital Humano.</p>')"><span><strong>Ayuda</strong><small>Guías y contacto con Capital Humano</small></span><span>›</span></button>
+          </div>
           <h3 style="margin: 6px 0 12px; font-size: 16px;">Dispositivo y sesión</h3>
           <p style="font-size: 12px; color: var(--radix-muted); margin: 6px 0 12px; line-height: 1.5;">
             Tus catálogos, credencial QR y geocercas están guardados localmente en este dispositivo.
@@ -921,21 +937,29 @@ body.tema-oscuro .sheet{background:#0a3542;color:#e6fffb}
       <section id="tab-perfil" class="hidden">
         <div id="perfil-banner" class="profile-banner"><div id="perfil-foto" class="profile-photo">--</div><div style="min-width:0"><div style="color:#7fd4e0;font-size:11px;font-weight:800;letter-spacing:.07em">MI PERFIL · FICHA DE COLABORADOR</div><h3 id="perfil-banner-nombre" style="margin:4px 0 2px;font-size:21px">--</h3><div id="perfil-banner-puesto" style="color:#c4eaf2;font-size:13px">--</div><div id="perfil-banner-chips"></div><div id="perfil-banner-meta" style="color:#c4eaf2;font-size:12px;margin-top:8px"></div></div></div>
         <div id="perfil-menu" class="profile-menu"></div><div class="grid-2">
-          <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-              <div>
-                <div class="section-kicker">Expediente Digital · Solo Lectura</div>
-                <h3 style="margin: 4px 0 0; font-size: 16px;">Datos del Colaborador</h3>
-              </div>
-              <span id="perfil-estatus-badge" style="font-size: 11px; font-weight: 800; color: var(--radix-emerald); background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;">Activo</span>
-            </div>
-            <div id="perfil-datos-lista"></div>
+          <div class="card perfil-card">
+            <button type="button" class="perfil-card-head" aria-expanded="false" aria-controls="perfil-datos-body" onclick="alternarTarjetaPerfilContigo(this)">
+              <span>
+                <span class="section-kicker">Expediente Digital · Solo Lectura</span>
+                <span class="perfil-card-title">Datos del Colaborador</span>
+              </span>
+              <span class="perfil-card-side">
+                <span id="perfil-estatus-badge" style="font-size: 11px; font-weight: 800; color: var(--radix-emerald); background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;">Activo</span>
+                <span class="perfil-chevron" aria-hidden="true">›</span>
+              </span>
+            </button>
+            <div id="perfil-datos-body" class="perfil-card-body hidden"><div id="perfil-datos-lista"></div></div>
           </div>
 
-          <div class="card">
-            <div class="section-kicker">Trayectoria Organizacional</div>
-            <h3 style="margin: 4px 0 14px; font-size: 16px;">Historia Laboral</h3>
-            <div id="perfil-historia-lista"></div>
+          <div class="card perfil-card">
+            <button type="button" class="perfil-card-head" aria-expanded="false" aria-controls="perfil-historia-body" onclick="alternarTarjetaPerfilContigo(this)">
+              <span>
+                <span class="section-kicker">Trayectoria Organizacional</span>
+                <span class="perfil-card-title">Historia Laboral</span>
+              </span>
+              <span class="perfil-card-side"><span class="perfil-chevron" aria-hidden="true">›</span></span>
+            </button>
+            <div id="perfil-historia-body" class="perfil-card-body hidden"><div id="perfil-historia-lista"></div></div>
           </div>
         </div>
       </section>
@@ -1963,6 +1987,8 @@ body.tema-oscuro .sheet{background:#0a3542;color:#e6fffb}
       window.iniciarPaseBrigadaContigo = iniciarPaseBrigadaContigo;
       window.cerrarPaseBrigadaContigo = cerrarPaseBrigadaContigo;
       window.brigadaContigo = brigadaContigo;
+      function alternarTarjetaPerfilContigo(btn){var body=$(btn.getAttribute('aria-controls'));if(!body)return;var abrir=body.classList.contains('hidden');body.classList.toggle('hidden',!abrir);btn.setAttribute('aria-expanded',abrir?'true':'false')}
+      window.alternarTarjetaPerfilContigo = alternarTarjetaPerfilContigo;
 
 
       /* ===== Paridad maqueta: helpers y pantallas completas ===== */
@@ -1986,7 +2012,7 @@ body.tema-oscuro .sheet{background:#0a3542;color:#e6fffb}
       window.fichaRapidaContigo=fichaRapidaContigo;
       function avisoEquipoContigo(){abrirSheetContigo('<h3>Aviso Pulse a tu equipo</h3><p class="sub">El aviso se prepara para tu equipo; el envío masivo se confirma desde Pulse en Core para no duplicar mensajes.</p><textarea id="aviso-equipo-texto" class="field-textarea" placeholder="Mensaje para tu equipo"></textarea><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="cerrarSheetContigo();mostrarToast(\'Aviso listo para enviar desde Pulse.\',\'ok\')">Preparar aviso</button>')}
       window.avisoEquipoContigo=avisoEquipoContigo;
-      function renderPerfilMenuContigo(){var box=$('perfil-menu');if(!box)return;var secs=seccionesRolContigo();var aut=(appState.cache&&appState.cache.mis_autorizaciones||[]).length;box.innerHTML='<h3>Mi perfil</h3>'+'<button class="profile-item" onclick="cambiarTab(\'gafete\')"><span><strong>Mi gafete QR</strong><small>Acceso a instalaciones</small></span><span>›</span></button><button class="profile-item" onclick="cambiarTab(\'solicitudes\')"><span><strong>Mis solicitudes</strong><small>'+aut+' por autorizar</small></span><span>›</span></button>'+(secs.some(function(x){return x.id==='jefe'||x.id==='rh'})?'<button class="profile-item" onclick="avisoEquipoContigo()"><span><strong>Aviso Pulse a mi equipo</strong><small>Sin entrar a Core</small></span><span>›</span></button>':'')+'<button class="profile-item" onclick="abrirSheetContigo(\'<h3>Privacidad y datos</h3><p class=sub>Notificaciones y derechos ARCO sobre tus datos. Capital Humano atiende cualquier solicitud.</p>\')"><span><strong>Privacidad y datos</strong><small>Notificaciones · derechos ARCO</small></span><span>›</span></button><button class="profile-item" onclick="alternarTemaContigo()"><span><strong>Tema oscuro</strong><small>Para turnos nocturnos</small></span><span>›</span></button><button class="profile-item" onclick="abrirSheetContigo(\'<h3>Ayuda</h3><p class=sub>Guías y contacto con Capital Humano.</p>\')"><span><strong>Ayuda</strong><small>Guías y contacto con Capital Humano</small></span><span>›</span></button><button class="profile-item" onclick="cambiarTab(\'configuracion\')"><span><strong>Configuración y sesión</strong><small>Dispositivo, instalar app y cerrar sesión</small></span><span>›</span></button>'}
+      function renderPerfilMenuContigo(){var box=$('perfil-menu');if(!box)return;var secs=seccionesRolContigo();var aut=(appState.cache&&appState.cache.mis_autorizaciones||[]).length;box.innerHTML='<h3>Mi perfil</h3>'+'<button class="profile-item" onclick="cambiarTab(\'gafete\')"><span><strong>Mi gafete QR</strong><small>Acceso a instalaciones</small></span><span>›</span></button><button class="profile-item" onclick="cambiarTab(\'solicitudes\')"><span><strong>Mis solicitudes</strong><small>'+aut+' por autorizar</small></span><span>›</span></button>'+(secs.some(function(x){return x.id==='jefe'||x.id==='rh'})?'<button class="profile-item" onclick="avisoEquipoContigo()"><span><strong>Aviso Pulse a mi equipo</strong><small>Sin entrar a Core</small></span><span>›</span></button>':'')}
       function personaRolHtml(x,sec){var estado=x.en_sitio?'<span class="chip ok">Dentro</span>':(/sin marcaje/i.test(x.ultimo_evento||'')?'<span class="chip warn">Sin checar</span>':'<span class="chip">Fuera</span>');return '<button type="button" class="brigada-person" onclick="fichaRapidaContigo(\''+escHtml(x.id_persona)+'\')"><span style="display:flex;gap:11px;align-items:center;min-width:0"><span class="role-avatar">'+(x.foto?'<img src="'+escHtml(x.foto)+'" alt="">':escHtml(inicialesGafeteContigo(x.nombre)))+'</span><span><strong>'+escHtml(x.nombre)+'</strong><br><span class="sub">'+escHtml([x.puesto,x.departamento].filter(Boolean).join(' · '))+'<br>'+escHtml(x.ultimo_evento||'')+(x.hora_ultimo_pase?' · '+escHtml(String(x.hora_ultimo_pase).slice(11,16)):'')+'</span></span></span>'+estado+'</button>'}
       function listaPersonasRol(sec,filtro){var q=(appState.rolBusqueda||'').toLowerCase();var arr=(sec.equipo||[]).filter(function(x){return (!q||String(x.nombre+' '+x.puesto+' '+x.departamento).toLowerCase().indexOf(q)>-1)&&(!filtro||filtro(x))});return '<input class="role-search" placeholder="Buscar persona, puesto o área" value="'+escHtml(appState.rolBusqueda||'')+'" oninput="buscarRolContigo(this.value)">'+(arr.map(function(x){return personaRolHtml(x,sec)}).join('')||'<p class="sub">Sin personas para este filtro.</p>')}
       function autorizacionesRolHtml(sec){var a=(appState.cache&&appState.cache.mis_autorizaciones)||[];var titulo=sec.id==='rh'?'Autorizaciones RH':'Autorizaciones';var sub=sec.id==='rh'?'Segunda firma: ya autorizó su jefe':'Decide con el contexto a la vista';if(!a.length)return '<h3>'+titulo+'</h3><p class="sub">'+sub+'</p><div class="metric-card"><b>Todo resuelto</b><span>No tienes autorizaciones pendientes. Pulse te avisará cuando llegue una nueva.</span></div>';return '<h3>'+titulo+'</h3><p class="sub">'+sub+'</p>'+a.map(function(s){var id=escHtml(s.id_solicitud||'');return '<div class="metric-card"><strong>'+escHtml(s.tipo_evento||s.nombre_concepto||'Solicitud')+'</strong><span>'+escHtml(s.nombre||'')+(s.departamento?' · '+escHtml(s.departamento):'')+'</span><span>'+escHtml(s.motivo||'')+' · '+escHtml(s.fecha_inicio||'')+(s.fecha_fin&&s.fecha_fin!==s.fecha_inicio?' al '+escHtml(s.fecha_fin):'')+'</span><span>Contexto: revisa cobertura y saldo en la ficha antes de decidir.</span><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" data-notif-kind="aut" data-notif-id="'+id+'" data-notif-accion="autorizar">Autorizar</button><button class="btn btn-outline" data-notif-kind="aut" data-notif-id="'+id+'" data-notif-accion="rechazar">Rechazar</button></div></div>'}).join('')}
