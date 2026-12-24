@@ -492,6 +492,18 @@
       margin-top: 10px;
       background: #e2e8f0;
     }
+
+    .bottom-nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid rgba(13,59,52,.14);border-radius:24px;box-shadow:0 18px 42px rgba(4,47,62,.22);grid-template-columns:repeat(5,1fr);padding:7px;background:rgba(255,255,255,.96)}
+    .nav-btn{border-radius:16px;min-height:54px;gap:2px}.nav-btn svg{width:21px;height:21px}.nav-btn span{font-size:10px}
+    .nav-btn.nav-checar{background:linear-gradient(145deg,#042f3e,#0a4f66 58%,#0ea5a4);color:#fff;transform:translateY(-13px);min-height:64px;border-radius:20px;box-shadow:0 12px 26px rgba(10,79,102,.35)}
+    .nav-btn.nav-checar.active{color:#fff}.main-content{padding-bottom:112px}
+    .role-card{width:100%;text-align:left;border:1px solid rgba(14,165,164,.28);background:linear-gradient(135deg,#fff,#ecfeff);border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-family:inherit}
+    .role-card strong{font-family:Poppins,Inter,sans-serif;color:#042f3e}.role-card small{display:block;color:var(--radix-muted);margin-top:3px}.role-count{background:#042f3e;color:#fff;border-radius:999px;padding:4px 10px;font-weight:800;font-size:12px;height:fit-content}
+    .profile-banner{background:linear-gradient(120deg,#042f3e,#0a4f66 58%,#0e6b7a);color:#fff;border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center;box-shadow:0 16px 36px rgba(4,47,62,.24);margin-bottom:16px}
+    .profile-photo{width:82px;height:110px;border-radius:16px;object-fit:cover;object-position:top;background:#a8e0ea;color:#042f3e;display:flex;align-items:center;justify-content:center;font:700 28px Poppins;flex:0 0 auto;overflow:hidden}.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .profile-chip{display:inline-flex;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.13);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;margin:3px 3px 0 0}
+    .role-person{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--radix-border)}.role-avatar{width:42px;height:42px;border-radius:14px;background:#dff6f8;color:#0a4f66;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:0 0 auto}.role-avatar img{width:100%;height:100%;object-fit:cover}
+    .status-dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:inline-block}.status-dot.on{background:#1db954;box-shadow:0 0 0 4px rgba(29,185,84,.14)}
   </style>
 </head>
 <body>
@@ -608,6 +620,7 @@
             </div>
           </div>
 
+          <div id="home-secciones-rol" style="display:flex;flex-direction:column;gap:10px"></div>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 16px; order: 2;">
@@ -650,6 +663,7 @@
         </div>
       </section>
 
+      <section id="tab-rol" class="hidden"><div class="card"><button type="button" class="btn btn-outline" onclick="cambiarTab('inicio')">← Mi vista</button><div class="section-kicker" style="margin-top:16px">Sección por rol</div><h3 id="rol-titulo" style="margin:5px 0 3px;font-size:20px">Mi equipo</h3><p id="rol-subtitulo" style="margin:0;color:var(--radix-muted);font-size:13px"></p><div id="rol-resumen" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0"></div><div id="rol-acciones"></div><div id="rol-lista"></div><div id="rol-marcajes"></div></div></section>
       <!-- TAB 1: CHECAR (GPS + GEOCERCA + OPCIONAL BIOMETRÍA + COLA OFFLINE) -->
       <section id="tab-checar" class="grid-2 hidden">
         <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -867,6 +881,7 @@
 
       <!-- TAB 6: MI PERFIL LABORAL + HISTORIA LABORAL (SOLO LECTURA) -->
       <section id="tab-perfil" class="hidden">
+        <div id="perfil-banner" class="profile-banner"><div id="perfil-foto" class="profile-photo">--</div><div style="min-width:0"><div style="color:#7fd4e0;font-size:11px;font-weight:800;letter-spacing:.07em">MI PERFIL · FICHA DE COLABORADOR</div><h3 id="perfil-banner-nombre" style="margin:4px 0 2px;font-size:21px">--</h3><div id="perfil-banner-puesto" style="color:#c4eaf2;font-size:13px">--</div><div id="perfil-banner-chips"></div><div id="perfil-banner-meta" style="color:#c4eaf2;font-size:12px;margin-top:8px"></div></div></div>
         <div class="grid-2">
           <div class="card">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
@@ -900,14 +915,7 @@
     </div>
 
     <!-- BARRA INFERIOR THUMB-ZONE (MÓVIL) -->
-    <nav id="contigo-bottom-nav" class="bottom-nav" aria-label="Navegación móvil">
-      <button type="button" class="nav-btn active" data-tab="inicio"><span>Inicio</span></button>
-      <button type="button" class="nav-btn" data-tab="checar"><span>Checar</span></button>
-      <button type="button" class="nav-btn" data-tab="gafete"><span>Mi Gafete</span></button>
-      <button type="button" class="nav-btn" data-tab="historial"><span>Mis marcajes</span></button>
-      <button type="button" class="nav-btn" data-tab="solicitudes"><span>Solicitudes</span></button>
-      <button type="button" class="nav-btn" data-tab="perfil"><span>Mi Perfil</span></button>
-    </nav>
+    <nav id="contigo-bottom-nav" class="bottom-nav" aria-label="Navegación móvil"><button type="button" class="nav-btn active" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button><button type="button" class="nav-btn" data-tab="solicitudes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Solicitudes</span></button><button type="button" class="nav-btn nav-checar" data-tab="checar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Checar</span></button><button type="button" class="nav-btn" data-tab="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Marcajes</span></button><button type="button" class="nav-btn" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Mi perfil</span></button></nav>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1512,6 +1520,20 @@
         new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(function(x) { partes[x.type] = x.value; });
         return partes.year + '-' + partes.month + '-' + partes.day + ' ' + partes.hour + ':' + partes.minute;
       }
+
+      var brigadaContigo={inicio:null,ubicados:{}};
+      function seccionesRolContigo(){var x=appState.cache&&appState.cache.secciones_contigo;return x&&Array.isArray(x.secciones)?x.secciones:[]}
+      function renderSeccionesRolContigo(){var box=$('home-secciones-rol');if(!box)return;var secs=seccionesRolContigo();box.innerHTML=secs.map(function(sec){var pend=sec.id==='jefe'||sec.id==='rh'?((appState.cache.mis_autorizaciones||[]).length):0;return '<button type="button" class="role-card" onclick="abrirSeccionRolContigo(\''+escHtml(sec.id)+'\')"><span><strong>'+escHtml(sec.titulo)+'</strong><small>'+escHtml(sec.subtitulo||'')+'</small></span><span class="role-count">'+(pend?pend+' por autorizar':((sec.resumen&&sec.resumen.en_sitio)||0)+' en sitio')+' →</span></button>'}).join('')+'<button type="button" class="role-card" onclick="cambiarTab(\'gafete\')"><span><strong>Mi gafete</strong><small>Credencial digital y código QR</small></span><span class="role-count">Abrir →</span></button>'}
+      function abrirSeccionRolContigo(id){var sec=seccionesRolContigo().filter(function(x){return x.id===id})[0];if(!sec)return;appState.seccionRol=sec;$('rol-titulo').textContent=sec.titulo;$('rol-subtitulo').textContent=sec.subtitulo||'';var r=sec.resumen||{};$('rol-resumen').innerHTML=[['En sitio',r.en_sitio||0],['Total',r.total||0],['Sin marcaje',r.sin_marcaje||0]].map(function(x){return '<div style="background:#f0fdfa;border:1px solid #ccfbf1;border-radius:14px;padding:11px;text-align:center"><div class="mono" style="font-size:20px;font-weight:800;color:#042f3e">'+x[1]+'</div><div style="font-size:11px;color:var(--radix-muted)">'+x[0]+'</div></div>'}).join('');
+        var acciones='';if(sec.id==='jefe'||sec.id==='rh')acciones='<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px" onclick="cambiarTab(\'notificaciones\')">Autorizaciones y mensajes Pulse · '+((appState.cache.mis_autorizaciones||[]).length)+' por autorizar</button>';
+        if(sec.id==='brigadista')acciones=brigadaContigo.inicio?'<button type="button" class="btn btn-emerald" style="width:100%;margin-bottom:12px" onclick="cerrarPaseBrigadaContigo(this)">Cerrar pase y guardar reporte</button>':'<button type="button" class="btn btn-danger-outline" style="width:100%;margin-bottom:12px" onclick="iniciarPaseBrigadaContigo()">Iniciar pase de lista · simulacro o siniestro</button>';
+        $('rol-acciones').innerHTML=acciones;
+        $('rol-lista').innerHTML=(sec.equipo||[]).map(function(x){var ini=inicialesGafeteContigo(x.nombre);var check=sec.id==='brigadista'&&brigadaContigo.inicio?'<label style="font-weight:800;color:#047857"><input type="checkbox" '+(brigadaContigo.ubicados[x.id_persona]?'checked':'')+' onchange="window.brigadaContigo.ubicados[\''+escHtml(x.id_persona)+'\']=this.checked"> Ubicado</label>':'<span class="status-dot '+(x.en_sitio?'on':'')+'"></span>';return '<div class="role-person"><div class="role-avatar">'+(x.foto?'<img src="'+escHtml(x.foto)+'" alt="">':escHtml(ini))+'</div><div style="flex:1;min-width:0"><strong style="font-size:13px">'+escHtml(x.nombre)+'</strong><div style="font-size:11px;color:var(--radix-muted)">'+escHtml([x.puesto,x.departamento].filter(Boolean).join(' · '))+'</div><div style="font-size:11px;color:var(--radix-muted)">'+escHtml(x.ultimo_evento||'')+(x.hora_ultimo_pase?' · '+escHtml(String(x.hora_ultimo_pase).slice(11,16)):'')+'</div></div>'+check+'</div>'}).join('')||'<p style="color:var(--radix-muted);font-size:13px">Sin personas en sitio para mostrar.</p>';
+        $('rol-marcajes').innerHTML=(sec.marcajes&&sec.marcajes.length)?'<h4 style="margin:18px 0 6px">Marcajes de hoy</h4>'+sec.marcajes.slice(0,20).map(function(m){return '<div class="list-row"><span style="font-size:12px"><strong>'+escHtml(m.nombre)+'</strong><br><span style="color:var(--radix-muted)">'+escHtml(m.tipo)+' · '+escHtml(m.ubicacion||m.dispositivo||'')+'</span></span><span class="mono" style="font-size:12px;font-weight:700">'+escHtml(m.hora)+'</span></div>'}).join(''):'';
+        cambiarTab('rol')}
+      function iniciarPaseBrigadaContigo(){brigadaContigo={inicio:new Date(),ubicados:{}};window.brigadaContigo=brigadaContigo;abrirSeccionRolContigo('brigadista');mostrarToast('Pase de lista iniciado. Marca a cada persona ubicada.','ok')}
+      function cerrarPaseBrigadaContigo(btn){var sec=appState.seccionRol;var ubicados=Object.keys(brigadaContigo.ubicados).filter(function(k){return brigadaContigo.ubicados[k]});var seg=Math.max(0,Math.round((Date.now()-brigadaContigo.inicio.getTime())/1000));var restaurar=marcarProcesando(btn,'Guardando reporte...');invocarBackend('contigo_reporte_brigada','contigoReporteBrigadaServidor',payloadSesionContigo({fecha_inicio:brigadaContigo.inicio.toISOString(),duracion_texto:Math.floor(seg/60)+' min '+(seg%60)+' s',ubicados:ubicados})).then(function(res){restaurar();brigadaContigo={inicio:null,ubicados:{}};window.brigadaContigo=brigadaContigo;mostrarToast('Reporte guardado · Folio '+res.folio+' · '+res.total_ubicados+' ubicados, '+res.total_faltantes+' faltantes.','ok');abrirSeccionRolContigo('brigadista')}).catch(function(err){restaurar();mostrarToast(err.message||'No se pudo guardar el reporte.','error')})}
+
       function renderInicio() {
         var c = appState.cache;
         if (!c || !c.colaborador) return;
@@ -1560,6 +1582,7 @@
           }).length);
         }
         pintarBadgeAvisosContigo();
+        renderSeccionesRolContigo();
         if ($('home-cola-row')) $('home-cola-row').classList.toggle('hidden', cola.length === 0);
         if ($('home-cola-pendiente')) $('home-cola-pendiente').textContent = String(cola.length);
         if ($('home-sync-fecha')) {
@@ -1578,6 +1601,11 @@
           $('perfil-estatus-badge').textContent = p.estatus || 'Activo';
         }
 
+        if($('perfil-banner-nombre'))$('perfil-banner-nombre').textContent=p.nombre||col.nombre||'Colaborador';
+        if($('perfil-banner-puesto'))$('perfil-banner-puesto').textContent=[p.puesto||col.puesto,p.departamento||col.departamento].filter(Boolean).join(' · ');
+        if($('perfil-banner-chips'))$('perfil-banner-chips').innerHTML=['Plaza '+(p.id_plaza||'—'),'Colaborador '+numEmp+' · '+(p.empresa||(c.empresa?c.empresa.nombre:''))].map(function(x){return '<span class="profile-chip">'+escHtml(x)+'</span>'}).join('');
+        if($('perfil-banner-meta'))$('perfil-banner-meta').textContent='Jefe directo: '+(p.jefe_directo||'Capital Humano')+' · Ingreso: '+(p.fecha_ingreso||'—');
+        if($('perfil-foto'))$('perfil-foto').innerHTML=(col.foto||p.foto)?'<img src="'+escHtml(col.foto||p.foto)+'" alt="">':escHtml(inicialesGafeteContigo(p.nombre||col.nombre));
         var campos = [
           ['No. Empleado', numEmp, true],
           ['Nombre Completo', p.nombre || col.nombre || '--', false],
@@ -1889,6 +1917,11 @@
         }
       }
       window.conmutarNotificacionesContigo = conmutarNotificacionesContigo;
+      window.cambiarTab = cambiarTab;
+      window.abrirSeccionRolContigo = abrirSeccionRolContigo;
+      window.iniciarPaseBrigadaContigo = iniciarPaseBrigadaContigo;
+      window.cerrarPaseBrigadaContigo = cerrarPaseBrigadaContigo;
+      window.brigadaContigo = brigadaContigo;
 
       function payloadSesionContigo(extra) {
         var c = appState.cache || {};
@@ -2064,7 +2097,7 @@
         }
         appState.tab = tab;
         pintarBadgeAvisosContigo();
-        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'configuracion', 'perfil'].forEach(function(t) {
+        ['inicio', 'checar', 'gafete', 'historial', 'solicitudes', 'notificaciones', 'configuracion', 'perfil', 'rol'].forEach(function(t) {
           var sec = $('tab-' + t);
           if (sec) sec.classList.toggle('hidden', t !== tab);
         });
